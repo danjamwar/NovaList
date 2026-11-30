@@ -1247,7 +1247,54 @@
       if (recursive) x.children.forEach(c => visit(c, cnt));
     };
     visit(s, 1 / (s.number || 1));
+    // Keywords given by something else (a Leader's "weapons have [LETHAL HITS]", an enhancement, a detachment
+    // rule) are shown in gold on the weapons; add their rule text to the unit's rules as well.
+    if (recursive && eff) {
+      const added = new Map();   // rule name -> sources
+      for (const p of profiles) {
+        if (!(p.changed || []).length) continue;
+        const pt = cat.profileTypes.get(p.typeId);
+        for (const k of p.changed) {
+          const cn = ((pt && pt.characteristicTypes || []).find(c => c.id === k) || {}).name || '';
+          if (!/keyword/i.test(cn)) continue;
+          const split = (x) => String(x || '').split(/,\s*|,\u00a0/).map(t => t.trim()).filter(t => t && t !== '-');
+          const was = new Set(split(p.base && p.base[k]).map(t => t.toLowerCase()));
+          split(p.chars[k]).filter(t => !was.has(t.toLowerCase())).forEach(t => {
+            const r = ruleForKeyword(cat, t);
+            if (!r) return;
+            if (!added.has(r)) added.set(r, new Set());
+            (p.ann || []).forEach(a => added.get(r).add(a));
+          });
+        }
+      }
+      // unit keywords added the same way (e.g. a Leader giving the unit INFILTRATORS)
+      const ec = isSel(s) && eff.cats ? eff.cats.get(s) : null;
+      if (ec) for (const id of ec) { if (ev(s).cats.has(id)) continue; const r = ruleForKeyword(cat, cat.catName(id) || ''); if (r && !added.has(r)) added.set(r, new Set()); }
+      for (const [r, from] of added) {
+        const ex = rules.find(x => x.name.toLowerCase() === r.name.toLowerCase());
+        if (ex) continue;   // the unit already has this rule
+        rules.push({ name: r.name, description: r.description || '', added: true, from: [...from] });
+      }
+    }
     return { profiles, rules };
+  }
+  // The shared rule behind a weapon or unit keyword: "Sustained Hits 1" -> Sustained Hits,
+  // "Lethal Hits: non-Vehicle" -> Lethal Hits, "Anti-PSYKER 4+" -> Anti, "Feel No Pain 5+" -> Feel No Pain 5+
+  function ruleForKeyword(cat, kw) {
+    if (!cat._ruleNames) {
+      const m = new Map();
+      for (const f of [cat.sys, ...cat.cats]) (f.sharedRules || []).forEach(r => { const k = r.name.toLowerCase().trim(); if (!m.has(k)) m.set(k, r); });
+      cat._ruleNames = m;
+    }
+    const m = cat._ruleNames;
+    let k = String(kw).replace(/[\[\]]/g, '').trim().toLowerCase();
+    if (!k) return null;
+    const tries = [k];
+    const noQual = k.split(':')[0].trim(); tries.push(noQual);
+    let x = noQual; for (let i = 0; i < 3; i++) { x = x.replace(/\s+(?:d?\d+\+?|d\d+|\d+"|\*)$/i, '').trim(); tries.push(x); }
+    if (/^anti-/.test(noQual)) tries.push('anti');
+    for (const t of tries) if (m.has(t)) return m.get(t);
+    return null;
   }
 
   // ---------------------------------------------------------------- (de)serialisation

@@ -911,8 +911,10 @@
     }
     if (profiles.some(p => (p.changed || []).length)) html += `<div class="sheet-sec muted small">Values in <span class="modded-key">gold</span> are changed by abilities, wargear, enhancements, attached characters or your detachment.</div>`;
     if (rules.length) {
-      if (opts.ruleNamesOnly) html += `<div class="sheet-sec kw-line"><b>Rules:</b> ${esc(rules.map(r => r.name).join(', '))}</div>`;
-      else html += `<div class="sheet-sec"><h4>Rules</h4>${rules.map(r => `<details class="rule"><summary>${esc(r.name)}</summary><div>${fmt(r.description)}</div></details>`).join('')}</div>`;
+      const from = (r) => r.added ? ` title="Given by ${esc(r.from && r.from.length ? r.from.join(', ') : 'an ability, enhancement, attached character or your detachment')}"` : '';
+      const label = (r) => r.added ? `<span class="modded"${from(r)}>${esc(r.name)}</span>${r.from && r.from.length ? ` <span class="muted small">(from ${esc(r.from.join(', '))})</span>` : ''}` : esc(r.name);
+      if (opts.ruleNamesOnly) html += `<div class="sheet-sec kw-line"><b>Rules:</b> ${rules.map(label).join(', ')}</div>`;
+      else html += `<div class="sheet-sec"><h4>Rules</h4>${rules.map(r => `<details class="rule"><summary>${label(r)}</summary><div>${fmt(r.description)}</div></details>`).join('')}</div>`;
     }
     const att = E.attachedTarget(s), led = E.attachedLeaders(s);
     if (att) html += `<div class="sheet-sec kw-line"><b>Attached to:</b> ${esc(E.ev(att).name)}</div>`;

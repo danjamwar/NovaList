@@ -486,3 +486,5 @@ td.dmg, td.modded, td[title^="Changed"], .fd-icon, .ann, .mk[title], .dp-cost, .
 .btn.xs { padding: 2px 8px; font-size: 12px; }
 .unit-note { background: #1f2630; border: 1px solid #34465c; border-radius: 6px; padding: 8px 10px; margin: 8px 0; font-size: 13px; color: #cfe0f5; }
 .unit-note .muted { font-size: 12px; }
+.rule summary .modded, .kw-line .modded { color: var(--accent2); font-weight: 700; }
+@media print { .rule summary .modded, .kw-line .modded { color: #000; text-decoration: underline; } }
