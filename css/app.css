@@ -488,3 +488,7 @@ td.dmg, td.modded, td[title^="Changed"], .fd-icon, .ann, .mk[title], .dp-cost, .
 .unit-note .muted { font-size: 12px; }
 .rule summary .modded, .kw-line .modded { color: var(--accent2); font-weight: 700; }
 @media print { .rule summary .modded, .kw-line .modded { color: #000; text-decoration: underline; } }
+.rule-ref { text-decoration: underline dotted; text-underline-offset: 3px; cursor: help; color: var(--accent2); }
+#rule-tip { position: fixed; z-index: 81; width: min(420px, 92vw); max-height: 60vh; overflow: auto; background: #0d0f13; color: var(--text); border: 1px solid var(--accent); border-radius: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.45; box-shadow: 0 6px 20px rgba(0,0,0,.5); }
+#rule-tip .rt-head { margin-bottom: 6px; }
+@media print { .rule-ref { color: inherit; text-decoration: none; } #rule-tip { display: none; } }

@@ -49,7 +49,16 @@
     let s = esc(t || '');
     s = s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\^\^(.+?)\^\^/g, '<span class="kw">$1</span>');
     s = s.replace(/\n/g, '<br>');
+    // core rule references like "(10.05)": hover/tap shows the wording from rules/core-rules.js
+    s = s.replace(/\((\d{1,2}\.\d{2})\)/g, (m, ref) => coreRule(ref) ? `<span class="rule-ref" data-ref="${ref}">${m}</span>` : m);
     return s;
+  }
+  function coreRule(ref) {
+    const r = (window.CORE_RULES || {})[ref];
+    const text = r && String(r.text || '').trim();
+    if (text) return { title: r.title || '', text };
+    if (window.CORE_RULES_SHOW_EMPTY) return { title: (r && r.title) || '', text: '', empty: true };
+    return null;
   }
   function plain(t) { return String(t || '').replace(/\*\*|\^\^/g, ''); }
 
@@ -227,7 +236,7 @@
     try {
       const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
       if (reg) reg.update().catch(() => {});
-      const list = new Set(['index.html', 'editor.html', 'help.html', 'css/app.css', 'css/editor.css', 'js/engine.js', 'js/listio.js', 'js/app.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js', 'data/manifest.js']);
+      const list = new Set(['index.html', 'editor.html', 'help.html', 'css/app.css', 'css/editor.css', 'js/engine.js', 'js/listio.js', 'js/app.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js', 'data/manifest.js', 'rules/core-rules.js']);
       const man = await (await fetch('data/manifest.js', { cache: 'no-cache' })).text();
       for (const x of man.matchAll(/"file"\s*:\s*"([^"]+)"/g)) list.add('data/' + x[1]);
       const c = await caches.open('novalist-v1');
@@ -1151,6 +1160,39 @@
     showTip(el);
   }, true);
   document.addEventListener('scroll', hideTip, true);
+
+  // core rule popups: hover on a computer, tap on a phone or tablet
+  let ruleTipFor = null;
+  function hideRuleTip() { const t = document.getElementById('rule-tip'); if (t) t.remove(); ruleTipFor = null; }
+  function showRuleTip(el) {
+    if (ruleTipFor === el) return;
+    hideRuleTip();
+    const ref = el.dataset.ref, r = coreRule(ref); if (!r) return;
+    const t = document.createElement('div'); t.id = 'rule-tip';
+    t.innerHTML = `<div class="rt-head"><b>${esc(r.title)}</b> <span class="muted">${esc(ref)}</span></div>` +
+      (r.empty ? `<div class="muted">No wording added yet – paste it into <code>rules/core-rules.js</code>.</div>` : `<div class="rt-body">${fmt(r.text).replace(/<span class="rule-ref"[^>]*>(.*?)<\/span>/g, '$1')}</div>`);
+    document.body.appendChild(t); ruleTipFor = el;
+    const b = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+    const x = Math.min(Math.max(8, b.left + b.width / 2 - w / 2), innerWidth - w - 8);
+    let y = b.bottom + 8; if (y + h > innerHeight - 8) y = Math.max(8, b.top - h - 8);
+    t.style.left = x + 'px'; t.style.top = y + 'px';
+  }
+  const canHover = window.matchMedia && matchMedia('(hover: hover)').matches;
+  document.addEventListener('mouseover', (ev) => {
+    if (!canHover) return;
+    const el = ev.target.closest && ev.target.closest('.rule-ref');
+    const inTip = ev.target.closest && ev.target.closest('#rule-tip');
+    if (el || inTip) { clearTimeout(ruleTipHide); ruleTipHide = null; if (el) showRuleTip(el); return; }
+    // a short delay, so the mouse can move from the reference into the popup (to scroll long text)
+    if (ruleTipFor && !ruleTipHide) ruleTipHide = setTimeout(() => { ruleTipHide = null; hideRuleTip(); }, 350);
+  });
+  let ruleTipHide = null;
+  document.addEventListener('click', (ev) => {
+    const el = ev.target.closest && ev.target.closest('.rule-ref');
+    if (el) { ev.preventDefault(); ev.stopPropagation(); if (ruleTipFor === el && !canHover) hideRuleTip(); else { ruleTipFor = null; showRuleTip(el); } return; }
+    if (!(ev.target.closest && ev.target.closest('#rule-tip'))) hideRuleTip();
+  }, true);
+  document.addEventListener('scroll', (ev) => { if (!(ev.target.closest && ev.target.closest('#rule-tip'))) hideRuleTip(); }, true);
 
   // phones: after switching tab, start at the top of the page
   function phoneTop() { if (window.matchMedia && matchMedia('(max-width: 600px)').matches) { const m = $('#main'); if (m) m.scrollTop = 0; } }

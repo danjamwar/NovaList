@@ -10,7 +10,7 @@ const CORE = [
   './', 'index.html', 'editor.html', 'help.html', 'manifest.webmanifest',
   'css/app.css', 'css/editor.css',
   'js/engine.js', 'js/listio.js', 'js/app.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js',
-  'data/manifest.js',
+  'data/manifest.js', 'rules/core-rules.js',
   'icons/app-192.png', 'icons/app-512.png', 'icons/app-maskable-512.png', 'icons/apple-touch-icon.png',
   'icons/Disruption.png', 'icons/PriorityAssets.png', 'icons/PurgeTheFoe.png', 'icons/Reconnaissance.png', 'icons/TakeAndHold.png',
 ];
