@@ -15,6 +15,8 @@
   const MAX_AGE = 48 * 3600 * 1000;
 
   let es = null, code = null, slot = null, data = null, handler = null;
+  let offset = 0;                  // server clock minus this device's clock (from our own heartbeat writes)
+  let beat = null;                 // heartbeat timer: tells the other phone we're still here
   let status = 'off';              // off | connecting | live | error
   let lastError = '';
   let retry = null;
@@ -79,12 +81,21 @@
   window.addEventListener('online', () => { if (code && (!es || es.readyState === 2)) listen(); });
   document.addEventListener('visibilitychange', () => { if (code && document.visibilityState === 'visible' && (!es || es.readyState === 2)) listen(); });
 
+  // ---- heartbeat: every 25 s while the page is visible, so the other phone can show "online / last seen"
+  async function heartbeat() {
+    if (!code || !slot || document.visibilityState === 'hidden') return;
+    try { const ts = await req('/' + slot + '/seen', 'PUT', { '.sv': 'timestamp' }); if (typeof ts === 'number') offset = ts - Date.now(); } catch (e) { /* shown via the connection status */ }
+  }
+  function startBeat() { clearInterval(beat); heartbeat(); beat = setInterval(heartbeat, 25000); }
+  function stopBeat() { clearInterval(beat); beat = null; }
+  document.addEventListener('visibilitychange', () => { if (code && document.visibilityState === 'visible') heartbeat(); });
+
   // ---- public
   async function create(me) {
     code = newCode(); slot = 'a';
-    me.id = deviceId();
-    await req('', 'PUT', { created: { '.sv': 'timestamp' }, v: 1, a: Object.assign({}, me, { t: { '.sv': 'timestamp' } }) });
-    data = null; listen();
+    me.id = me.id || deviceId();
+    await req('', 'PUT', { created: { '.sv': 'timestamp' }, v: 1, a: Object.assign({}, me, { t: { '.sv': 'timestamp' }, seen: { '.sv': 'timestamp' } }) });
+    data = null; listen(); startBeat();
     return { code, slot };
   }
   async function join(c, me) {
@@ -93,20 +104,26 @@
     const g = await req('', 'GET');
     if (!g) { code = null; throw new Error('No game found with that code. Check it and try again.'); }
     if (g.created && Date.now() - g.created > MAX_AGE) { code = null; throw new Error('That game is more than 48 hours old and has been locked.'); }
-    const id = deviceId();
+    const id = me.id || deviceId();
     if (g.a && g.a.id === id) slot = 'a';
     else if (g.b && g.b.id === id) slot = 'b';
     else if (!g.b) slot = 'b';
     else if (!g.a) slot = 'a';
     else { code = null; throw new Error('That game already has two players.'); }
     me.id = id;
-    await req('/' + slot, 'PUT', Object.assign({}, me, { t: { '.sv': 'timestamp' } }));
-    data = g; listen();
+    await req('/' + slot, 'PUT', Object.assign({}, me, { t: { '.sv': 'timestamp' }, seen: { '.sv': 'timestamp' } }));
+    data = g; listen(); startBeat();
     return { code, slot, game: g };
   }
   // reconnect to a game this device was already in (e.g. after reopening play mode)
-  function resume(c, s) { code = cleanCode(c); slot = s; data = null; listen(); }
-  function leave() { stopListening(); code = null; slot = null; data = null; status = 'off'; lastError = ''; notify(); }
+  function resume(c, s) { code = cleanCode(c); slot = s; data = null; listen(); startBeat(); }
+  // stop listening on this device (e.g. leaving play mode); the game still counts us as a player
+  function leave() { stopListening(); stopBeat(); code = null; slot = null; data = null; status = 'off'; lastError = ''; notify(); }
+  // leave the game for good: tell the other phone, then stop
+  async function quit() {
+    if (code && slot) { try { await req('/' + slot + '/left', 'PUT', { '.sv': 'timestamp' }); } catch (e) { /* they'll see us as offline instead */ } }
+    leave();
+  }
 
   // writes are queued per path so a burst of taps sends only the latest value
   const pending = new Map(); let flushT = null;
@@ -122,12 +139,14 @@
       catch (e) { lastError = e.message; status = 'error'; notify(); pending.set(path, j); clearTimeout(flushT); flushT = setTimeout(flush, 5000); return; }
     }
   }
-  function pushPlayer(me) { me.id = deviceId(); queue('/' + slot, Object.assign({}, me, { t: { '.sv': 'timestamp' } })); }
+  // (re)writing our whole seat also clears any earlier "left" mark – we're back
+  function pushPlayer(me) { me.id = me.id || deviceId(); queue('/' + slot, Object.assign({}, me, { t: { '.sv': 'timestamp' }, seen: { '.sv': 'timestamp' } })); }
   function pushState(state) { queue('/' + slot + '/state', state); queue('/' + slot + '/t', { '.sv': 'timestamp' }); }
   function pushClock(clock) { queue('/clock', clock); }
 
   window.Live = {
-    create, join, resume, leave, pushPlayer, pushState, pushClock,
+    create, join, resume, leave, quit, pushPlayer, pushState, pushClock,
+    serverNow: () => Date.now() + offset,
     onChange(fn) { handler = fn; },
     info: () => ({ code, slot, status, error: lastError, data, other: slot === 'a' ? 'b' : slot === 'b' ? 'a' : null }),
     deviceId, cleanCode, showCode, active: () => !!code,

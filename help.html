@@ -334,7 +334,9 @@ th { color: var(--muted); font-weight: 600; font-size: 13.5px; }
   <li><b>Round and phase:</b> the battle round, phase and whose turn it is stay in step. Whoever presses <b>Next phase</b> moves both phones.</li>
   <li><b>Their army:</b> the <b>Your army / opponent</b> buttons above the unit list switch to their army. You see their units, models and wounds left, markers such as Battle-shocked, and their datasheets, all updating as they track them. You can read it but not change it. Each player only looks after their own army.</li>
   <li><b>Reconnecting:</b> if a phone locks, loses signal or the page reloads, it reconnects by itself when Play mode is opened again and catches up.</li>
-  <li><b>Leaving:</b> press <span class="ui">📡</span> → <b>Leave live game</b> to stop sharing. Your own game carries on as normal.</li>
+  <li><b>Is your opponent still there?</b> A dot beside their name shows it: <span class="opp-dot on"></span> green = online, <span class="opp-dot off"></span> grey = not connected right now (hover or tap it for “last seen 3 min ago”), <span class="opp-dot left"></span> red = they left the game. A locked phone or lost signal shows grey. Their phone catches up when it's back.</li>
+  <li><b>Take over:</b> if their phone stops updating, press <b>✎ Take over</b> beside their name to track their CP and VP yourself. <b>↺ Live scores</b> switches back to the scores from their phone.</li>
+  <li><b>Leaving:</b> press <span class="ui">📡</span> → <b>Leave live game</b> to stop sharing. Your own game carries on as normal. The other player sees “… left the live game”, and their scoreboard unlocks so they can carry on by hand. If you left by mistake, join again with the same code (on the same device) within 48 hours.</li>
 </ul>
 <div class="note">Games are stored on a small online database (Firebase) only so the two phones can see each other. A game can only be opened with its code, and it locks 48 hours after it was started. Only list and game details are shared: your name, your list, and your wounds, markers and scores.</div>
 
