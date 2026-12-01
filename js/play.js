@@ -946,7 +946,7 @@
     } else {
       body = `<h3>📡 Live game</h3>
         <p class="muted">Share this game with your opponent's phone so you both see each other's army, wounds and score as you play. Needs an internet connection; both players use NovaList.</p>
-        <label class="lv-l">Your name <input id="lv-name" maxlength="30" placeholder="e.g. Dan" value="${A.esc(pname)}"></label>
+        <label class="lv-l">Your name <input id="lv-name" maxlength="30" placeholder="e.g. John" value="${A.esc(pname)}"></label>
         <div class="lv-cols">
           <div class="lv-col"><h4>Start a game</h4><p class="muted small">Get a code to give your opponent.</p><button class="btn primary" data-lv="create">Start live game</button></div>
           <div class="lv-col"><h4>Join a game</h4><p class="muted small">Type the code your opponent gave you.</p><input id="lv-code" maxlength="12" placeholder="K7QX4M2P" value="${A.esc(typed.code !== undefined ? typed.code : (prefill || ''))}" autocapitalize="characters" autocomplete="off"><button class="btn primary" data-lv="join">Join</button></div>
