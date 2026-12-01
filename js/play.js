@@ -13,8 +13,10 @@
   const KEY = (id) => 'olb.game.' + id;
 
   // ------------------------------------------------------------------ roster helpers
-  const roster = () => A.S().roster;
-  const cat = () => A.S().catalog;
+  let CTX = null;          // while drawing the opponent's army: { roster, catalog }
+  let RO = false;          // read-only drawing (opponent's army)
+  const roster = () => CTX ? CTX.roster : A.S().roster;
+  const cat = () => CTX ? CTX.catalog : A.S().catalog;
   const name = (s) => s.customName || E.ev(s).name;
   function units() {
     const r = roster(), out = [];
@@ -82,7 +84,11 @@
     return null;
   }
   function save() { try { localStorage.setItem(KEY(roster().id), JSON.stringify(G)); } catch (e) { /* ignore */ } }
-  function change(fn) { history.push(JSON.stringify(G)); if (history.length > 80) history.shift(); fn(); save(); render(); }
+  function change(fn) {
+    history.push(JSON.stringify(G)); if (history.length > 80) history.shift();
+    const c0 = clockKey();
+    fn(); save(); liveSync(c0); render();
+  }
   function U(key) { if (!G.units[key]) G.units[key] = { m: {}, marks: {}, once: {} }; return G.units[key]; }
   function mstate(key, mk) { const u = U(key); if (!u.m[mk]) u.m[mk] = { lost: 0, dmg: 0 }; return u.m[mk]; }
 
@@ -107,13 +113,17 @@
     if (!A) throw new Error('the list builder is not ready yet');
     if (!roster()) return;
     G = load() || blank();
-    remCache = null; remExpanded.clear(); dmgCache.clear();
+    remCache = null; remExpanded.clear(); dmgCache = new WeakMap();
     initReserves();
     history = []; sel = null; tab = 'unit';
     const cs = cards(); if (cs.length) sel = cs[0].key;
     document.body.classList.add('playing');
     keepAwake(true);
+    view = 'me'; OPP = null; oppSel = null; oppTab = 'unit';
+    if (G.live && window.Live) { Live.resume(G.live.code, G.live.slot); Live.pushPlayer(mePayload()); }
     render();
+    let pend = null; try { pend = sessionStorage.getItem('olb.join'); sessionStorage.removeItem('olb.join'); } catch (e) { /* ignore */ }
+    if (pend && !G.live) openLive(pend);
   }
   // keep the screen on while play mode is open (phones and tablets would otherwise dim and lock mid-game)
   let wakeLock = null;
@@ -126,7 +136,7 @@
     } catch (e) { wakeLock = null; /* not supported here, or the battery saver refused */ }
   }
   document.addEventListener('visibilitychange', () => { if (G && document.visibilityState === 'visible') keepAwake(true); });
-  function close() { document.body.classList.remove('playing'); keepAwake(false); G = null; A.back(); }
+  function close() { if (window.Live) Live.leave(); closeLive(); document.body.classList.remove('playing'); keepAwake(false); G = null; A.back(); }
 
   function render() {
     if (!G) return;
@@ -134,11 +144,17 @@
     const cs = cards();
     if (sel && !cs.some(c => c.key === sel)) sel = cs.length ? cs[0].key : null;
     const keep = {}; ['.pl-list', '.pl-detail'].forEach(k => { const el = $(k); if (el) keep[k] = el.scrollTop; });
+    const oppOn = view === 'opp' && OPP && OPP.roster;
+    const sideTabs = G.live ? `<div class="pl-sides"><button class="${!oppOn ? 'on' : ''}" data-act="pl-view" data-v="me">Your army</button><button class="${oppOn ? 'on' : ''}" data-act="pl-view" data-v="opp" ${OPP && OPP.roster ? '' : 'disabled'} title="${OPP && OPP.roster ? '' : 'Waiting for your opponent to join'}">${A.esc(OPP && OPP.roster ? G.opp.name : 'Opponent')}${OPP && OPP.loading ? ' …' : ''}</button></div>` : '';
+    const listPart = oppOn ? `<div class="pl-ro">${withOpp(() => listHtml(cards()))}</div>` : listHtml(cs);
+    const detailPart = oppOn
+      ? `${G.ended ? endBannerHtml() : ''}<div class="pl-ro"><div class="pl-ro-note">👁 ${A.esc(G.opp.name)}'s army – updates live as they track it.</div>${withOpp(() => { const ocs = cards(); if (oppSel && !ocs.some(c => c.key === oppSel)) oppSel = null; if (!oppSel && ocs.length) oppSel = ocs[0].key; return oppTab === 'army' ? armyHtml() : detailHtml(ocs.find(c => c.key === oppSel)); })}</div>`
+      : `${G.ended ? endBannerHtml() : ''}${remindersHtml()}${reservesHtml(cs)}${bsStepHtml(cs)}${tab === 'army' ? armyHtml() : detailHtml(cs.find(c => c.key === sel))}`;
     $('#main').innerHTML = `<div class="play">
       ${scoreboard()}
       <div class="pl-body">
-        <aside class="pl-list">${listHtml(cs)}</aside>
-        <section class="pl-detail">${G.ended ? endBannerHtml() : ''}${remindersHtml()}${reservesHtml(cs)}${bsStepHtml(cs)}${tab === 'army' ? armyHtml() : detailHtml(cs.find(c => c.key === sel))}</section>
+        <aside class="pl-list">${sideTabs}${listPart}</aside>
+        <section class="pl-detail">${detailPart}</section>
       </div>${G.ended && G.showEnd ? endModalHtml() : ''}${woundOpen ? woundHtml() : ''}${scoresOpen ? scoresHtml() : ''}</div>`;
     Object.keys(keep).forEach(k => { const el = $(k); if (el) el.scrollTop = keep[k]; });
   }
@@ -148,6 +164,7 @@
       <span class="pill sub tb-hide-phone">${E.rosterCost(r, cat().ptsType)} pts</span><span class="spacer"></span>
       <button class="btn sm tb-hide-phone" data-act="pl-scores" title="Victory points scored in each battle round">📊 Scores</button>
       <button class="btn sm tb-hide-phone" data-act="pl-wound-chart" title="Wound roll reminder">🎲 Wound roll</button>
+      ${window.Live ? `<button class="btn sm live-btn ${G.live ? 'on ' + liveStatus() : ''}" data-act="pl-live" title="Share this game live with your opponent">📡<span class="tb-long-phone"> ${G.live ? A.esc(G.live.code) : 'Live'}</span></button>` : ''}
       <button class="btn sm" data-act="pl-undo" ${history.length ? '' : 'disabled'} title="Undo last game change">↶<span class="tb-long-phone"> Undo</span></button>
       <button class="btn sm tb-hide-phone" data-act="pl-reset">New game</button>
       <button class="btn sm primary tb-hide-phone" data-act="pl-exit">✕ Exit play mode</button>
@@ -155,12 +172,15 @@
       ${menuOpen ? `<div class="tb-menu">
         <button class="btn" data-act="pl-scores">📊 Score by round</button>
         <button class="btn" data-act="pl-wound-chart">🎲 Wound roll</button>
+        ${window.Live ? `<button class="btn" data-act="pl-live">📡 ${G.live ? 'Live game ' + A.esc(G.live.code) : 'Live game – share or join'}</button>` : ''}
         <button class="btn" data-act="pl-army">📜 Army &amp; detachment rules</button>
         <button class="btn" data-act="pl-reset">New game</button>
         <button class="btn primary" data-act="pl-exit">✕ Exit play mode</button></div>` : ''}`;
   }
   function counter(side, field, label) {
-    return `<div class="ctr"><span class="ctr-l">${label}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="-1">−</button><span class="ctr-v">${G[side][field]}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="1">+</button></div>`;
+    const lock = side === 'opp' && oppLinked();
+    const dis = lock ? 'disabled title="Your opponent updates this on their phone"' : '';
+    return `<div class="ctr"><span class="ctr-l">${label}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="-1" ${dis}>−</button><span class="ctr-v">${G[side][field]}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="1" ${dis}>+</button></div>`;
   }
   function scoreboard() {
     const tot = (x) => x.pri + x.sec;
@@ -182,7 +202,7 @@
         <div class="rnd-actions">${G.ended ? '<button class="btn sm primary" data-act="pl-endshow">🏁 Game over – results</button>' : `<button class="btn sm primary" data-act="pl-next">${lastPhaseOfGame() ? 'End battle 🏁' : 'Next phase ▸'}</button>`}
           ${!G.ended && G.phase === 0 ? '<button class="btn sm" data-act="pl-cpboth" title="Each player gains 1 CP at the start of the Command phase">+1 CP each</button>' : ''}</div>
       </div>
-      <div class="side opp ${G.turn === 'opp' ? 'active' : ''}"><div class="side-h"><input class="opp-name" data-act-input="pl-oppname" value="${A.esc(G.opp.name)}"> <span class="vp-total">${tot(G.opp)} VP</span></div>
+      <div class="side opp ${G.turn === 'opp' ? 'active' : ''}"><div class="side-h"><input class="opp-name" data-act-input="pl-oppname" value="${A.esc(G.opp.name)}" ${oppLinked() ? 'readonly title="Your opponent\'s name, from their phone"' : ''}>${oppLinked() ? ' <span class="live-tag">LIVE</span>' : ''} <span class="vp-total">${tot(G.opp)} VP</span></div>
         <div class="ctrs">${counter('opp', 'cp', 'CP')}${counter('opp', 'pri', 'Primary')}${counter('opp', 'sec', 'Secondary')}</div></div>
       ${mini}
     </div>`;
@@ -203,14 +223,14 @@
       const sts = c.members.map(status);
       const allDead = sts.every(x => x.dead);
       const emb = embIn(c.key);
-      const html = `<div class="pl-card ${c.key === sel && tab === 'unit' ? 'sel' : ''} ${allDead ? 'dead' : ''} ${emb && !allDead ? 'embarked' : ''}" data-act="pl-sel" data-k="${A.esc(c.key)}">
+      const html = `<div class="pl-card ${c.key === (RO ? oppSel : sel) && (RO ? oppTab : tab) === 'unit' ? 'sel' : ''} ${allDead ? 'dead' : ''} ${emb && !allDead ? 'embarked' : ''}" data-act="pl-sel" data-k="${A.esc(c.key)}">
         <div class="pc-name">${c.members.map((u, i) => `${i ? '<span class="muted"> + </span>' : ''}${A.esc(name(u.s))}`).join('')}</div>
         <div class="pc-stat">${c.members.map((u, i) => { const st = sts[i]; return `<span class="pc-m ${st.dead ? 'dead' : st.half ? 'half' : ''}">${st.single ? `${st.wNow}/${st.wStart} W` : `${st.alive}/${st.start} models`}${st.dead ? ' – destroyed' : st.half ? ' – half-strength or less' : ''}</span>`; }).join('')}</div>
         <div class="pc-marks">${!allDead && c.members.some(u => damagedNow(u)) ? '<span class="mk dmg">Damaged</span>' : ''}${emb && !allDead ? `<span class="mk emb">🚚 Embarked${cardByKey(emb) ? ' in ' + cardName(cardByKey(emb)) : ''}</span>` : ''}${inResSelf(c.key) && !emb && !allDead ? '<span class="mk res">In reserves</span>' : ''}${!allDead && isTransport(c) && embarkedIn(c.key).length ? `<span class="mk emb">🚚 ${embarkedIn(c.key).length} embarked</span>` : ''}${markChips(c.members[0].key)}</div>
       </div>`;
       (allDead ? dead : inRes(c.key) ? reserve : alive).push(html);
     });
-    return `<button class="pl-army ${tab === 'army' ? 'sel' : ''}" data-act="pl-army">📜 Army &amp; detachment rules</button>
+    return `<button class="pl-army ${(RO ? oppTab : tab) === 'army' ? 'sel' : ''}" data-act="pl-army">📜 Army &amp; detachment rules</button>
       ${alive.join('')}${reserve.length ? `<div class="pl-dead-h">In strategic reserves</div>${reserve.join('')}` : ''}${dead.length ? `<div class="pl-dead-h">Destroyed</div>${dead.join('')}` : ''}`;
   }
   function trackerHtml(u, idx, c) {
@@ -233,7 +253,7 @@
         ${(() => { const d = damagedNow(u); return d ? `<span class="mk dmg" title="${A.esc(d.text)}">Damaged (${d.lo}-${d.hi} W)</span>` : ''; })()}
         ${st.dead ? '' : `<button class="btn sm danger" data-act="pl-destroy" data-k="${A.esc(u.key)}">Destroyed</button>`}</div>
       ${rows}
-      ${idx || st.dead ? '' : locationHtml(c ? c.key : u.key, c ? c.members : [u])}
+      ${idx || st.dead || RO ? '' : locationHtml(c ? c.key : u.key, c ? c.members : [u])}
       ${idx ? '' : `<div class="mk-row">${c && c.members.length > 1 ? '<span class="muted small">Whole unit:</span>' : ''}<button class="mkb ${marks.bs ? 'on bad' : ''}" data-act="pl-mark" data-k="${A.esc(u.key)}" data-m="bs">Battle-shocked</button>
         ${TURN_MARKS.map(([k, l]) => `<button class="mkb ${marks[k] ? 'on' : ''}" data-act="pl-mark" data-k="${A.esc(u.key)}" data-m="${k}">${l}</button>`).join('')}</div>`}
       ${once.length ? `<div class="mk-row"><span class="muted small">Once per battle:</span>${once.map(n => `<button class="mkb once ${used[n] ? 'used' : ''}" data-act="pl-once" data-k="${A.esc(u.key)}" data-n="${A.esc(n)}">${used[n] ? '✓ ' : ''}${A.esc(n)}</button>`).join('')}</div>` : ''}
@@ -248,9 +268,9 @@
   // ------------------------------------------------------------------ "Damaged" brackets
   // e.g. "Damaged: 1-6 wounds remaining – each time this model makes an attack, subtract 1 from the Hit roll"
   // or the core "Damaged X" ability (damaged at X or fewer wounds: -1 to hit).
-  const dmgCache = new Map();
+  let dmgCache = new WeakMap();
   function damagedRules(u) {
-    if (dmgCache.has(u.key)) return dmgCache.get(u.key);
+    if (dmgCache.has(u.s)) return dmgCache.get(u.s);
     const info = E.collectInfo(u.s, true);
     const out = [];
     const add = (nm, text) => {
@@ -272,7 +292,7 @@
     };
     info.profiles.filter(p => /^Damaged/i.test(p.name)).forEach(p => add(p.name, Object.values(p.chars).join(' ')));
     info.rules.filter(r => /^Damaged/i.test(r.name)).forEach(r => add(r.name, r.description));
-    dmgCache.set(u.key, out);
+    dmgCache.set(u.s, out);
     return out;
   }
   // wounds left on the model the bracket applies to: a single-model unit, or the unit's one big model
@@ -727,9 +747,17 @@
     if (menuOpen && (!el || el.dataset.act !== 'pl-more')) { menuOpen = false; const m = document.querySelector('#topbar-roster .tb-menu'); if (m) m.remove(); }
     if (!el || !/^pl-/.test(el.dataset.act)) return;
     const a = el.dataset.act, k = el.dataset.k;
+    // the opponent's army is read-only: only choosing a unit / their army rules works there
+    if (el.closest('.pl-ro')) {
+      if (a === 'pl-sel') { oppSel = k; oppTab = 'unit'; render(); const d = $('.pl-detail'); if (d) d.scrollTop = 0; }
+      else if (a === 'pl-army') { oppTab = 'army'; render(); }
+      return;
+    }
     if (el.tagName === 'A') ev.preventDefault();
     switch (a) {
       case 'pl-exit': close(); break;
+      case 'pl-view': view = el.dataset.v === 'opp' && OPP && OPP.roster ? 'opp' : 'me'; render(); { const d = $('.pl-detail'); if (d) d.scrollTop = 0; } break;
+      case 'pl-live': menuOpen = false; openLive(); break;
       case 'pl-wound-chart': woundOpen = true; render(); break;
       case 'pl-more': menuOpen = !menuOpen; renderTop(); break;
       case 'pl-scoretoggle': scoreOpen = !scoreOpen; render(); break;
@@ -740,7 +768,7 @@
       case 'pl-wr-box': break;
       case 'pl-wr': if (k === 's') wS = Math.max(1, Math.min(30, wS + Number(el.dataset.n))); else wT = Math.max(1, Math.min(30, wT + Number(el.dataset.n))); render(); break;
       case 'pl-undo': if (history.length) { G = JSON.parse(history.pop()); save(); render(); } break;
-      case 'pl-reset': if (confirm('Start a new game? This clears all wounds, scores, markers and reserves.')) { history = []; G = blank(); initReserves(); save(); render(); } break;
+      case 'pl-reset': if (confirm('Start a new game? This clears all wounds, scores, markers and reserves.')) { const lv = G.live; history = []; G = blank(); if (lv) G.live = lv; initReserves(); save(); if (lv) { Live.pushState(stateOf()); pushClock('set'); } render(); } break;
       case 'pl-sel': sel = k; tab = 'unit'; render(); $('.pl-detail').scrollTop = 0; break;
       case 'pl-army': tab = 'army'; render(); break;
       case 'pl-add': change(() => {
@@ -750,14 +778,14 @@
       }); break;
       case 'pl-scores': scoresOpen = true; render(); break;
       case 'pl-scores-close': if (el.classList.contains('icon') || ev.target === el) { scoresOpen = false; render(); } break;
-      case 'pl-cpboth': change(() => { G.me.cp++; G.opp.cp++; }); break;
+      case 'pl-cpboth': change(() => { G.me.cp++; if (!oppLinked()) G.opp.cp++; }); break;
       case 'pl-round': change(() => { G.round = Math.max(1, Math.min(Math.max(9, lastRound()), G.round + Number(el.dataset.n))); if (G.round <= lastRound() && G.ended && Number(el.dataset.n) < 0) { G.ended = false; G.showEnd = false; } }); break;
       case 'pl-overtime': change(startOvertime); break;
       case 'pl-endclose': change(() => { G.showEnd = false; }); break;
       case 'pl-endshow': change(() => { G.showEnd = true; }); break;
       case 'pl-turn': change(() => { G.turn = G.turn === 'me' ? 'opp' : 'me'; if (G.round === 1 && G.phase === 0) G.first = G.turn; }); break;
       case 'pl-phase': change(() => { G.phase = Number(el.dataset.i); }); break;
-      case 'pl-next': { pendingToast = ''; change(nextPhase); if (pendingToast) A.toast(pendingToast, 8000); break; }
+      case 'pl-next': { pendingToast = ''; nextOp = 'next'; change(nextPhase); nextOp = 'set'; if (pendingToast) A.toast(pendingToast, 8000); break; }
       case 'pl-res': change(() => setReserve(k, el.dataset.v === '1')); break;
       case 'pl-disembark': change(() => embark(k, null)); break;
       case 'pl-arrive': change(() => { arrive(k); if (el.dataset.cp === '1') G.me.cp = Math.max(0, G.me.cp - 1); }); break;
@@ -807,6 +835,166 @@
   });
   function findGroup(k, gk) { const u = units().find(x => x.key === k); return u ? modelGroups(u).find(g => g.key === gk) : null; }
 
-  function closeQuiet() { document.body.classList.remove('playing'); keepAwake(false); G = null; }
+  // ------------------------------------------------------------------ live game (js/live.js)
+  let view = 'me', OPP = null, oppSel = null, oppTab = 'unit', nextOp = 'set';
+  const oppLinked = () => !!(G && G.live && OPP && OPP.present);
+  function liveStatus() { const i = window.Live ? Live.info() : {}; return i.status === 'live' ? 'ok' : i.status === 'error' ? 'bad' : 'wait'; }
+  // draw something for the opponent's army: their list, catalogue and game state stand in for ours
+  function withOpp(fn) {
+    const saved = { G, CTX, RO, dmg: dmgCache };
+    G = OPP.G; CTX = { roster: OPP.roster, catalog: OPP.catalog }; RO = true; dmgCache = OPP.dmg;
+    try { return fn(); } finally { G = saved.G; CTX = saved.CTX; RO = saved.RO; dmgCache = saved.dmg; }
+  }
+  function stateOf() { return { me: { cp: G.me.cp, pri: G.me.pri, sec: G.me.sec }, units: G.units || {}, ended: !!G.ended }; }
+  function mePayload() {
+    let pname = ''; try { pname = localStorage.getItem('olb.playerName') || ''; } catch (e) { /* ignore */ }
+    const r = roster();
+    return { name: pname || r.name, rosterName: r.name, faction: cat().cats[0].name, catId: r.catalogueId, roster: E.serialize(r), state: stateOf() };
+  }
+  // round / phase / whose turn, with players as 'a' / 'b' rather than 'me' / 'opp'
+  const clockKey = () => G ? [G.round, G.phase, G.turn, G.first, lastRound(), !!G.ended].join('|') : '';
+  function pushClock(op) {
+    if (!G.live) return;
+    const other = G.live.slot === 'a' ? 'b' : 'a';
+    const seq = Date.now();
+    G.live.seq = seq; save();
+    Live.pushClock({ round: G.round, phase: G.phase, active: G.turn === 'me' ? G.live.slot : other, first: G.first === 'me' ? G.live.slot : other, lastRound: lastRound(), ended: !!G.ended, op, by: G.live.slot, seq });
+  }
+  function liveSync(c0) {
+    if (!G.live || !window.Live || !Live.active()) return;
+    Live.pushState(stateOf());
+    if (clockKey() !== c0) pushClock(nextOp);
+  }
+  function applyClock(c) {
+    const turn = c.active === G.live.slot ? 'me' : 'opp', first = c.first === G.live.slot ? 'me' : 'opp';
+    const same = () => G.round === c.round && G.phase === c.phase && G.turn === turn;
+    if (same() && !!G.ended === !!c.ended) return;
+    if (c.op === 'next') {
+      // the same step on this phone, so its end-of-turn effects (markers, reserves) happen here too
+      const before = JSON.stringify(G);
+      const wasEnded = G.ended;
+      pendingToast = ''; nextPhase();
+      if (same() && !!G.ended === !!c.ended) { if (pendingToast) A.toast(pendingToast, 8000); if (G.ended && !wasEnded) G.showEnd = true; return; }
+      G = JSON.parse(before);
+    }
+    G.round = c.round; G.phase = c.phase; G.turn = turn; G.first = first; G.lastRound = c.lastRound || G.lastRound; G.begun = true;
+    if (c.ended && !G.ended) G.showEnd = true;
+    G.ended = !!c.ended;
+  }
+  async function loadOpp(p) {
+    const json = JSON.stringify(p.roster);
+    if (OPP && OPP.json === json) return;
+    OPP = Object.assign(OPP || {}, { json, loading: true });
+    try {
+      const catalog = await E.openCatalog(p.catId);
+      const { roster: r } = E.deserialize(catalog, p.roster);
+      OPP.roster = r; OPP.catalog = catalog; OPP.dmg = new WeakMap(); OPP.loading = false;
+    } catch (e) { OPP.loading = false; OPP.roster = null; A.toast('Couldn\'t load your opponent\'s army: ' + e.message, 8000); }
+    if (G) render();
+  }
+  let renderT = null;
+  function onLive(data) {
+    if (!G) return;
+    if (!G.live) { renderTop(); return; }
+    const other = G.live.slot === 'a' ? 'b' : 'a';
+    const p = data && data[other];
+    if (p && p.id === Live.deviceId()) { /* same phone in both seats (testing) – still fine */ }
+    if (p) {
+      OPP = OPP || {}; OPP.present = true; OPP.t = p.t;
+      OPP.G = Object.assign({ units: {}, me: {}, opp: {} }, { units: (p.state && p.state.units) || {}, me: (p.state && p.state.me) || {}, round: G.round, phase: G.phase, turn: 'me' });
+      G.opp.name = p.name || p.rosterName || 'Opponent';
+      const m = (p.state && p.state.me) || {};
+      ['cp', 'pri', 'sec'].forEach(f => {
+        if (typeof m[f] !== 'number') return;
+        const d = m[f] - (G.opp[f] || 0);
+        if (d) { G.opp[f] = m[f]; if (f !== 'cp') logScore('opp', f, d); }
+      });
+      if (p.roster) loadOpp(p);
+    }
+    const c = data && data.clock;
+    if (c && c.by !== G.live.slot && c.seq > (G.live.seq || 0)) { G.live.seq = c.seq; applyClock(c); }
+    save();
+    clearTimeout(renderT); renderT = setTimeout(() => { if (G) render(); refreshLive(); }, 60);
+  }
+  if (window.Live) Live.onChange(onLive);
+
+  // ---- the Live game window (kept outside #main so live updates don't redraw it while you type)
+  function closeLive() { const m = document.getElementById('live-modal'); if (m) m.remove(); }
+  function refreshLive() { if (document.getElementById('live-modal')) openLive(null, true); }
+  function openLive(prefill, keep) {
+    const old = document.getElementById('live-modal');
+    const typed = old ? { name: (old.querySelector('#lv-name') || {}).value, code: (old.querySelector('#lv-code') || {}).value } : {};
+    closeLive();
+    if (!window.Live) return;
+    const i = Live.info();
+    let pname = ''; try { pname = localStorage.getItem('olb.playerName') || ''; } catch (e) { /* ignore */ }
+    if (typed.name !== undefined) pname = typed.name;
+    const box = document.createElement('div'); box.id = 'live-modal'; box.className = 'pl-endmodal';
+    const invite = /^https?:$/.test(location.protocol) && G.live ? `${location.origin}${location.pathname}?join=${G.live.code}` : '';
+    let body;
+    if (G.live) {
+      const other = G.live.slot === 'a' ? 'b' : 'a';
+      const p = i.data && i.data[other];
+      const st = i.status === 'live' ? '<span class="lv-dot ok"></span> Connected' : i.status === 'error' ? `<span class="lv-dot bad"></span> ${A.esc(i.error || 'Not connected')}` : `<span class="lv-dot wait"></span> ${A.esc(i.error || 'Connecting…')}`;
+      body = `<h3>📡 Live game</h3>
+        <div class="lv-code">${A.esc(G.live.code)}</div>
+        <p class="lv-status">${st}</p>
+        <p>${p ? `Playing against <b>${A.esc(p.name || p.rosterName || 'Opponent')}</b> – ${A.esc(String(p.faction || '').replace(/^.* - /, ''))}${p.rosterName && p.name !== p.rosterName ? ` (“${A.esc(p.rosterName)}”)` : ''}.` : 'Waiting for your opponent to join. Give them the code above (or the invite link): they open their list, press ▶ Play, then 📡 Live → Join.'}</p>
+        <div class="row-gap">${invite ? `<button class="btn" data-lv="copy-link">🔗 Copy invite link</button>` : ''}<button class="btn" data-lv="copy-code">Copy code</button></div>
+        <p class="muted small">Both phones show each other's CP, VP, wounds and markers, and the battle round and phase stay in step – whoever presses <b>Next phase</b> moves both. Each player only changes their own army.</p>
+        <div class="row-end"><button class="btn danger" data-lv="leave">Leave live game</button><button class="btn primary" data-lv="close">Close</button></div>`;
+    } else {
+      body = `<h3>📡 Live game</h3>
+        <p class="muted">Share this game with your opponent's phone so you both see each other's army, wounds and score as you play. Needs an internet connection; both players use NovaList.</p>
+        <label class="lv-l">Your name <input id="lv-name" maxlength="30" placeholder="e.g. Dan" value="${A.esc(pname)}"></label>
+        <div class="lv-cols">
+          <div class="lv-col"><h4>Start a game</h4><p class="muted small">Get a code to give your opponent.</p><button class="btn primary" data-lv="create">Start live game</button></div>
+          <div class="lv-col"><h4>Join a game</h4><p class="muted small">Type the code your opponent gave you.</p><input id="lv-code" maxlength="12" placeholder="K7QX4M2P" value="${A.esc(typed.code !== undefined ? typed.code : (prefill || ''))}" autocapitalize="characters" autocomplete="off"><button class="btn primary" data-lv="join">Join</button></div>
+        </div>
+        <p class="lv-err bad small" id="lv-err">${i.error && i.status === 'error' ? A.esc(i.error) : ''}</p>
+        <div class="row-end"><button class="btn" data-lv="close">Close</button></div>`;
+    }
+    box.innerHTML = `<div class="pl-endbox lv-box">${body}</div>`;
+    document.body.appendChild(box);
+    if (!keep) { const f = box.querySelector(prefill ? '#lv-code' : '#lv-name'); if (f && !G.live) f.focus(); }
+  }
+  const saveName = () => { const n = document.getElementById('lv-name'); if (n) try { localStorage.setItem('olb.playerName', n.value.trim()); } catch (e) { /* ignore */ } };
+  document.addEventListener('click', async (ev) => {
+    const modal = document.getElementById('live-modal'); if (!modal || !G) return;
+    if (ev.target === modal) { closeLive(); return; }
+    const b = ev.target.closest('[data-lv]'); if (!b) return;
+    const err = (m) => { const e = document.getElementById('lv-err'); if (e) e.textContent = m; else A.toast(m, 6000); };
+    switch (b.dataset.lv) {
+      case 'close': closeLive(); break;
+      case 'create': {
+        saveName(); b.disabled = true; b.textContent = 'Starting…';
+        try { const r = await Live.create(mePayload()); G.live = { code: r.code, slot: r.slot, seq: 0 }; pushClock('set'); save(); render(); openLive(); }
+        catch (e) { err(e.message); b.disabled = false; b.textContent = 'Start live game'; }
+        break;
+      }
+      case 'join': {
+        saveName(); const c = (document.getElementById('lv-code') || {}).value;
+        b.disabled = true; b.textContent = 'Joining…';
+        try {
+          const r = await Live.join(c, mePayload());
+          G.live = { code: r.code, slot: r.slot, seq: 0 };
+          // take the round, phase and turn from the game you joined
+          if (r.game && r.game.clock) { G.live.seq = r.game.clock.seq || 0; applyClock(Object.assign({}, r.game.clock, { op: 'set' })); }
+          save(); render(); openLive(); A.toast('Joined live game ' + r.code, 4000);
+        } catch (e) { err(e.message); b.disabled = false; b.textContent = 'Join'; }
+        break;
+      }
+      case 'copy-link': case 'copy-code': {
+        const txt = b.dataset.lv === 'copy-link' ? `${location.origin}${location.pathname}?join=${G.live.code}` : G.live.code;
+        try { await navigator.clipboard.writeText(txt); A.toast('Copied', 2000); } catch (e) { prompt('Copy this:', txt); }
+        break;
+      }
+      case 'leave':
+        if (!confirm('Leave this live game? Your game carries on, but stops updating your opponent.')) break;
+        Live.leave(); delete G.live; OPP = null; view = 'me'; save(); closeLive(); render(); break;
+    }
+  });
+
+  function closeQuiet() { if (window.Live) Live.leave(); closeLive(); document.body.classList.remove('playing'); keepAwake(false); G = null; }
   window.Play = { init(api) { A = api; }, open, close, closeQuiet, isOpen: () => !!G };
 })();

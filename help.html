@@ -322,6 +322,22 @@ th { color: var(--muted); font-weight: 600; font-size: 13.5px; }
   <li><b>Phases</b> – Command, Movement, Shooting, Charge, Fight. Click one to jump to it, or press <span class="ui gold">Next phase ▸</span>. After the Fight phase it passes the turn to the other player, and after both players' turns it starts the next battle round.</li>
   <li><span class="ui">+1 CP each</span> appears in the Command phase – both players gain 1 CP.</li>
 </ul>
+<h3 id="live">Live games – see your opponent's army</h3>
+<p>If your opponent also uses NovaList, you can link your two phones (or tablets or computers) so each of you sees the other's army and score as you play. Both need an internet connection.</p>
+<ol>
+  <li>One player opens their list, presses <span class="ui">▶ Play</span>, then <span class="ui">📡 Live</span> (on a phone it's in the <span class="ui">⋯</span> menu). They enter their name and press <b>Start live game</b>. They get a code like <code>K7QX4M2P</code>, and on the website also an <b>invite link</b> to send by message.</li>
+  <li>The other player opens <i>their</i> list, presses <span class="ui">▶ Play</span> → <span class="ui">📡 Live</span>, enters their name and the code, and presses <b>Join</b>. Opening the invite link fills in the code for them.</li>
+</ol>
+<p>Once linked:</p>
+<ul>
+  <li><b>Scores:</b> your opponent's CP, Primary and Secondary VP come from their phone. They're marked <span class="live-tag">LIVE</span> and you can't change them, and they're added to the score-by-round table.</li>
+  <li><b>Round and phase:</b> the battle round, phase and whose turn it is stay in step. Whoever presses <b>Next phase</b> moves both phones.</li>
+  <li><b>Their army:</b> the <b>Your army / opponent</b> buttons above the unit list switch to their army. You see their units, models and wounds left, markers such as Battle-shocked, and their datasheets, all updating as they track them. You can read it but not change it. Each player only looks after their own army.</li>
+  <li><b>Reconnecting:</b> if a phone locks, loses signal or the page reloads, it reconnects by itself when Play mode is opened again and catches up.</li>
+  <li><b>Leaving:</b> press <span class="ui">📡</span> → <b>Leave live game</b> to stop sharing. Your own game carries on as normal.</li>
+</ul>
+<div class="note">Games are stored on a small online database (Firebase) only so the two phones can see each other. A game can only be opened with its code, and it locks 48 hours after it was started. Only list and game details are shared: your name, your list, and your wounds, markers and scores.</div>
+
 <h3 id="scores">Score by round</h3>
 <p>Every Primary and Secondary VP you add is recorded against the current battle round. <span class="ui">📊 Scores</span> in the top bar shows a table of what each player scored in each round, with each round's total and the <b>running score</b> (e.g. <i>12 – 15</i>). The current round is highlighted. If you add VP by mistake, press <span class="ui">−</span> on the scoreboard – it comes off the current round (or use <span class="ui">↶ Undo</span>). The same table appears in the end-of-battle results.</p>
 <figure><img src="help/scores.jpg" alt="Score by round"><figcaption>The score by round during battle round 4 – the current round is highlighted.</figcaption></figure>

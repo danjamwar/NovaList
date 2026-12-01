@@ -140,6 +140,15 @@
     await E.Data.init();
     bindGlobal();
     renderHome();
+    // invite link for a live game: ...?join=CODE
+    try {
+      const j = new URLSearchParams(location.search).get('join');
+      if (j) {
+        sessionStorage.setItem('olb.join', j.toUpperCase());
+        history.replaceState(null, '', location.pathname);
+        toast(`Live game invite ${j.toUpperCase()}: open your list and press ▶ Play to join.`, 12000);
+      }
+    } catch (e) { /* ignore */ }
   }
 
   function factionGroups() {
@@ -236,7 +245,7 @@
     try {
       const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
       if (reg) reg.update().catch(() => {});
-      const list = new Set(['index.html', 'editor.html', 'help.html', 'css/app.css', 'css/editor.css', 'js/engine.js', 'js/listio.js', 'js/app.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js', 'data/manifest.js', 'rules/core-rules.js']);
+      const list = new Set(['index.html', 'editor.html', 'help.html', 'css/app.css', 'css/editor.css', 'js/engine.js', 'js/listio.js', 'js/app.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js', 'js/live.js', 'data/manifest.js', 'rules/core-rules.js']);
       const man = await (await fetch('data/manifest.js', { cache: 'no-cache' })).text();
       for (const x of man.matchAll(/"file"\s*:\s*"([^"]+)"/g)) list.add('data/' + x[1]);
       const c = await caches.open('novalist-v1');
@@ -901,7 +910,8 @@
   // ---- datasheet
   function renderDatasheet(s, opts) {
     opts = opts || {};
-    const cat = S.catalog;
+    const R = (s.force && s.force.roster) || S.roster;   // the unit's own army (in play mode it can be the opponent's)
+    const cat = R.catalog;
     const { profiles, rules } = E.collectInfo(s, true);
     const e = E.ev(s);
     const byType = new Map();
@@ -935,7 +945,7 @@
     const att = E.attachedTarget(s), led = E.attachedLeaders(s);
     if (att) html += `<div class="sheet-sec kw-line"><b>Attached to:</b> ${esc(E.ev(att).name)}</div>`;
     if (led.length) html += `<div class="sheet-sec kw-line"><b>Attached characters:</b> ${esc(led.map(l => E.ev(l).name).join(', '))}</div>`;
-    const effCats = E.computeEffects(S.roster).cats.get(s);
+    const effCats = E.computeEffects(R).cats.get(s);
     const allCats = new Set([...e.cats, ...(effCats ? [...effCats] : [])]);
     const kws = [...allCats].filter(id => { const c = cat.categories.get(id); return !(c && c.hidden); }).map(id => cat.catName(id)).filter(n => n && !/^Configuration$/.test(n));
     const fac = kws.filter(k => /^Faction:/.test(k)).map(k => k.replace(/^Faction:\s*/, ''));

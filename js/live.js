@@ -1,0 +1,132 @@
+/* Live games: two players share a game code and see each other's army, wounds, CP, VP and the
+ * battle round / phase as they change. Uses a Firebase Realtime Database over plain web requests
+ * (no extra libraries): changes are written with fetch() and received with EventSource (server-sent events).
+ *
+ * Database layout:  games/<CODE> = { created, v, clock: {...}, a: <player>, b: <player> }
+ *   <player> = { id, name, rosterName, faction, catId, roster: <saved list>, state: {...}, t }
+ * The database's security rules only allow reading/writing games/<CODE> for 8–12 letter/number codes,
+ * and lock a game 48 hours after it was created.
+ */
+(function () {
+  'use strict';
+  // ↓ the database for live games (Firebase console → Realtime Database → Data → the address at the top)
+  const DB = 'https://novalist-mp-default-rtdb.asia-southeast1.firebasedatabase.app';
+  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // no 0/O, 1/I – easy to read out and type
+  const MAX_AGE = 48 * 3600 * 1000;
+
+  let es = null, code = null, slot = null, data = null, handler = null;
+  let status = 'off';              // off | connecting | live | error
+  let lastError = '';
+  let retry = null;
+
+  function deviceId() {
+    try {
+      let id = localStorage.getItem('olb.deviceId');
+      if (!id) { id = 'd' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36); localStorage.setItem('olb.deviceId', id); }
+      return id;
+    } catch (e) { return 'd-tmp'; }
+  }
+  function newCode() {
+    const a = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.from(a, x => ALPHABET[x % ALPHABET.length]).join('');
+  }
+  const cleanCode = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const url = (path) => `${DB}/games/${code}${path || ''}.json`;
+
+  async function req(path, method, body) {
+    let r;
+    try { r = await fetch(url(path), { method, body: body === undefined ? undefined : JSON.stringify(body), cache: 'no-store' }); }
+    catch (e) { throw new Error(navigator.onLine === false ? 'You\'re offline – live games need an internet connection.' : 'Couldn\'t reach the live game server.'); }
+    if (r.status === 401) throw new Error('That game code isn\'t valid any more (games lock 48 hours after they start).');
+    if (!r.ok) throw new Error('Live game server error (' + r.status + ').');
+    return r.json();
+  }
+
+  // ---- keeping a local copy of the game in step with the server
+  function setPath(obj, path, val) {
+    const parts = path.split('/').filter(Boolean);
+    if (!parts.length) return val;
+    obj = obj && typeof obj === 'object' ? obj : {};
+    let o = obj;
+    for (let i = 0; i < parts.length - 1; i++) { if (!o[parts[i]] || typeof o[parts[i]] !== 'object') o[parts[i]] = {}; o = o[parts[i]]; }
+    if (val === null) delete o[parts[parts.length - 1]]; else o[parts[parts.length - 1]] = val;
+    return obj;
+  }
+  function listen() {
+    stopListening();
+    if (!code) return;
+    status = 'connecting'; notify();
+    es = new EventSource(url(''));
+    const onPut = (e) => { try { const m = JSON.parse(e.data); data = setPath(data, m.path, m.data); status = 'live'; lastError = ''; notify(); } catch (x) { /* ignore */ } };
+    const onPatch = (e) => { try { const m = JSON.parse(e.data); for (const k of Object.keys(m.data || {})) data = setPath(data, m.path.replace(/\/$/, '') + '/' + k, m.data[k]); status = 'live'; notify(); } catch (x) { /* ignore */ } };
+    es.addEventListener('put', onPut);
+    es.addEventListener('patch', onPatch);
+    es.addEventListener('cancel', () => { status = 'error'; lastError = 'The server closed this game (it may be over 48 hours old).'; stopListening(); notify(); });
+    es.addEventListener('auth_revoked', () => { status = 'error'; lastError = 'Access to this game was refused.'; stopListening(); notify(); });
+    es.onerror = () => {
+      // EventSource reconnects by itself; if it has given up, try again shortly
+      status = navigator.onLine === false ? 'error' : 'connecting';
+      lastError = navigator.onLine === false ? 'Offline – will reconnect when you\'re back online.' : 'Reconnecting…';
+      notify();
+      if (es && es.readyState === 2) { clearTimeout(retry); retry = setTimeout(listen, 4000); }
+    };
+  }
+  function stopListening() { clearTimeout(retry); if (es) { es.close(); es = null; } }
+  function notify() { if (handler) try { handler(data, status); } catch (e) { console.error(e); } }
+  window.addEventListener('online', () => { if (code && (!es || es.readyState === 2)) listen(); });
+  document.addEventListener('visibilitychange', () => { if (code && document.visibilityState === 'visible' && (!es || es.readyState === 2)) listen(); });
+
+  // ---- public
+  async function create(me) {
+    code = newCode(); slot = 'a';
+    me.id = deviceId();
+    await req('', 'PUT', { created: { '.sv': 'timestamp' }, v: 1, a: Object.assign({}, me, { t: { '.sv': 'timestamp' } }) });
+    data = null; listen();
+    return { code, slot };
+  }
+  async function join(c, me) {
+    code = cleanCode(c);
+    if (code.length < 8 || code.length > 12) { code = null; throw new Error('Game codes are 8 letters and numbers, e.g. K7QX4M2P.'); }
+    const g = await req('', 'GET');
+    if (!g) { code = null; throw new Error('No game found with that code. Check it and try again.'); }
+    if (g.created && Date.now() - g.created > MAX_AGE) { code = null; throw new Error('That game is more than 48 hours old and has been locked.'); }
+    const id = deviceId();
+    if (g.a && g.a.id === id) slot = 'a';
+    else if (g.b && g.b.id === id) slot = 'b';
+    else if (!g.b) slot = 'b';
+    else if (!g.a) slot = 'a';
+    else { code = null; throw new Error('That game already has two players.'); }
+    me.id = id;
+    await req('/' + slot, 'PUT', Object.assign({}, me, { t: { '.sv': 'timestamp' } }));
+    data = g; listen();
+    return { code, slot, game: g };
+  }
+  // reconnect to a game this device was already in (e.g. after reopening play mode)
+  function resume(c, s) { code = cleanCode(c); slot = s; data = null; listen(); }
+  function leave() { stopListening(); code = null; slot = null; data = null; status = 'off'; lastError = ''; notify(); }
+
+  // writes are queued per path so a burst of taps sends only the latest value
+  const pending = new Map(); let flushT = null;
+  function queue(path, value, method) {
+    if (!code) return;
+    pending.set(path, { value, method: method || 'PUT' });
+    clearTimeout(flushT); flushT = setTimeout(flush, 250);
+  }
+  async function flush() {
+    const jobs = [...pending.entries()]; pending.clear();
+    for (const [path, j] of jobs) {
+      try { await req(path, j.method, j.value); }
+      catch (e) { lastError = e.message; status = 'error'; notify(); pending.set(path, j); clearTimeout(flushT); flushT = setTimeout(flush, 5000); return; }
+    }
+  }
+  function pushPlayer(me) { me.id = deviceId(); queue('/' + slot, Object.assign({}, me, { t: { '.sv': 'timestamp' } })); }
+  function pushState(state) { queue('/' + slot + '/state', state); queue('/' + slot + '/t', { '.sv': 'timestamp' }); }
+  function pushClock(clock) { queue('/clock', clock); }
+
+  window.Live = {
+    create, join, resume, leave, pushPlayer, pushState, pushClock,
+    onChange(fn) { handler = fn; },
+    info: () => ({ code, slot, status, error: lastError, data, other: slot === 'a' ? 'b' : slot === 'b' ? 'a' : null }),
+    deviceId, cleanCode, active: () => !!code,
+  };
+})();
