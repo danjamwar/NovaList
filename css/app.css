@@ -518,6 +518,6 @@ td.dmg, td.modded, td[title^="Changed"], .fd-icon, .ann, .mk[title], .dp-cost, .
 .lv-l { display: block; margin: 10px 0; } .lv-l input { display: block; width: 100%; margin-top: 4px; }
 .lv-cols { display: flex; gap: 12px; flex-wrap: wrap; }
 .lv-col { flex: 1 1 200px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
-.lv-col h4 { margin: 0 0 4px; } .lv-col input { width: 100%; margin: 6px 0; text-transform: uppercase; letter-spacing: .1em; font-family: ui-monospace, Consolas, monospace; }
+.lv-col h4 { margin: 0 0 4px; } .lv-col input { width: 100%; margin: 6px 0; letter-spacing: .12em; font-size: 18px; text-align: center; font-family: ui-monospace, Consolas, monospace; }
 .lv-err { min-height: 1em; }
 .ctr-b:disabled { opacity: .3; cursor: default; }

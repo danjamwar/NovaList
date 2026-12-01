@@ -11,7 +11,7 @@
   'use strict';
   // ↓ the database for live games (Firebase console → Realtime Database → Data → the address at the top)
   const DB = 'https://novalist-mp-default-rtdb.asia-southeast1.firebasedatabase.app';
-  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // no 0/O, 1/I – easy to read out and type
+  const CODE_LEN = 8;   // game codes are 8 digits (shown as "4821 7390"), so phones can use the number pad
   const MAX_AGE = 48 * 3600 * 1000;
 
   let es = null, code = null, slot = null, data = null, handler = null;
@@ -27,9 +27,12 @@
     } catch (e) { return 'd-tmp'; }
   }
   function newCode() {
-    const a = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(a);
-    return Array.from(a, x => ALPHABET[x % ALPHABET.length]).join('');
+    const a = new Uint32Array(CODE_LEN); (window.crypto || window.msCrypto).getRandomValues(a);
+    let c = Array.from(a, x => String(x % 10)).join('');
+    if (c[0] === '0') c = String(1 + (a[0] % 9)) + c.slice(1);   // no leading 0, so it reads as one number
+    return c;
   }
+  const showCode = (c) => String(c || '').replace(/^(\d{4})(\d{4})$/, '$1 $2');
   const cleanCode = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   const url = (path) => `${DB}/games/${code}${path || ''}.json`;
 
@@ -86,7 +89,7 @@
   }
   async function join(c, me) {
     code = cleanCode(c);
-    if (code.length < 8 || code.length > 12) { code = null; throw new Error('Game codes are 8 letters and numbers, e.g. K7QX4M2P.'); }
+    if (code.length < 8 || code.length > 12) { code = null; throw new Error('Game codes are 8 numbers, e.g. 4821 7390.'); }
     const g = await req('', 'GET');
     if (!g) { code = null; throw new Error('No game found with that code. Check it and try again.'); }
     if (g.created && Date.now() - g.created > MAX_AGE) { code = null; throw new Error('That game is more than 48 hours old and has been locked.'); }
@@ -127,6 +130,6 @@
     create, join, resume, leave, pushPlayer, pushState, pushClock,
     onChange(fn) { handler = fn; },
     info: () => ({ code, slot, status, error: lastError, data, other: slot === 'a' ? 'b' : slot === 'b' ? 'a' : null }),
-    deviceId, cleanCode, active: () => !!code,
+    deviceId, cleanCode, showCode, active: () => !!code,
   };
 })();

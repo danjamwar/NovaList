@@ -164,7 +164,7 @@
       <span class="pill sub tb-hide-phone">${E.rosterCost(r, cat().ptsType)} pts</span><span class="spacer"></span>
       <button class="btn sm tb-hide-phone" data-act="pl-scores" title="Victory points scored in each battle round">📊 Scores</button>
       <button class="btn sm tb-hide-phone" data-act="pl-wound-chart" title="Wound roll reminder">🎲 Wound roll</button>
-      ${window.Live ? `<button class="btn sm live-btn ${G.live ? 'on ' + liveStatus() : ''}" data-act="pl-live" title="Share this game live with your opponent">📡<span class="tb-long-phone"> ${G.live ? A.esc(G.live.code) : 'Live'}</span></button>` : ''}
+      ${window.Live ? `<button class="btn sm live-btn ${G.live ? 'on ' + liveStatus() : ''}" data-act="pl-live" title="Share this game live with your opponent">📡<span class="tb-long-phone"> ${G.live ? A.esc(Live.showCode(G.live.code)) : 'Live'}</span></button>` : ''}
       <button class="btn sm" data-act="pl-undo" ${history.length ? '' : 'disabled'} title="Undo last game change">↶<span class="tb-long-phone"> Undo</span></button>
       <button class="btn sm tb-hide-phone" data-act="pl-reset">New game</button>
       <button class="btn sm primary tb-hide-phone" data-act="pl-exit">✕ Exit play mode</button>
@@ -172,7 +172,7 @@
       ${menuOpen ? `<div class="tb-menu">
         <button class="btn" data-act="pl-scores">📊 Score by round</button>
         <button class="btn" data-act="pl-wound-chart">🎲 Wound roll</button>
-        ${window.Live ? `<button class="btn" data-act="pl-live">📡 ${G.live ? 'Live game ' + A.esc(G.live.code) : 'Live game – share or join'}</button>` : ''}
+        ${window.Live ? `<button class="btn" data-act="pl-live">📡 ${G.live ? 'Live game ' + A.esc(Live.showCode(G.live.code)) : 'Live game – share or join'}</button>` : ''}
         <button class="btn" data-act="pl-army">📜 Army &amp; detachment rules</button>
         <button class="btn" data-act="pl-reset">New game</button>
         <button class="btn primary" data-act="pl-exit">✕ Exit play mode</button></div>` : ''}`;
@@ -937,7 +937,7 @@
       const p = i.data && i.data[other];
       const st = i.status === 'live' ? '<span class="lv-dot ok"></span> Connected' : i.status === 'error' ? `<span class="lv-dot bad"></span> ${A.esc(i.error || 'Not connected')}` : `<span class="lv-dot wait"></span> ${A.esc(i.error || 'Connecting…')}`;
       body = `<h3>📡 Live game</h3>
-        <div class="lv-code">${A.esc(G.live.code)}</div>
+        <div class="lv-code">${A.esc(Live.showCode(G.live.code))}</div>
         <p class="lv-status">${st}</p>
         <p>${p ? `Playing against <b>${A.esc(p.name || p.rosterName || 'Opponent')}</b> – ${A.esc(String(p.faction || '').replace(/^.* - /, ''))}${p.rosterName && p.name !== p.rosterName ? ` (“${A.esc(p.rosterName)}”)` : ''}.` : 'Waiting for your opponent to join. Give them the code above (or the invite link): they open their list, press ▶ Play, then 📡 Live → Join.'}</p>
         <div class="row-gap">${invite ? `<button class="btn" data-lv="copy-link">🔗 Copy invite link</button>` : ''}<button class="btn" data-lv="copy-code">Copy code</button></div>
@@ -949,7 +949,7 @@
         <label class="lv-l">Your name <input id="lv-name" maxlength="30" placeholder="e.g. John" value="${A.esc(pname)}"></label>
         <div class="lv-cols">
           <div class="lv-col"><h4>Start a game</h4><p class="muted small">Get a code to give your opponent.</p><button class="btn primary" data-lv="create">Start live game</button></div>
-          <div class="lv-col"><h4>Join a game</h4><p class="muted small">Type the code your opponent gave you.</p><input id="lv-code" maxlength="12" placeholder="K7QX4M2P" value="${A.esc(typed.code !== undefined ? typed.code : (prefill || ''))}" autocapitalize="characters" autocomplete="off"><button class="btn primary" data-lv="join">Join</button></div>
+          <div class="lv-col"><h4>Join a game</h4><p class="muted small">Type the code your opponent gave you.</p><input id="lv-code" maxlength="9" placeholder="1234 5678" value="${A.esc(typed.code !== undefined ? typed.code : Live.showCode(prefill || ''))}" inputmode="numeric" pattern="[0-9 ]*" autocomplete="off" enterkeyhint="go"><button class="btn primary" data-lv="join">Join</button></div>
         </div>
         <p class="lv-err bad small" id="lv-err">${i.error && i.status === 'error' ? A.esc(i.error) : ''}</p>
         <div class="row-end"><button class="btn" data-lv="close">Close</button></div>`;
@@ -958,6 +958,13 @@
     document.body.appendChild(box);
     if (!keep) { const f = box.querySelector(prefill ? '#lv-code' : '#lv-name'); if (f && !G.live) f.focus(); }
   }
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' && ev.target && ev.target.id === 'lv-code') { const b = document.querySelector('[data-lv=join]'); if (b) b.click(); } });
+  document.addEventListener('input', (ev) => {
+    const t = ev.target; if (!t || t.id !== 'lv-code') return;
+    const d = t.value.replace(/\D/g, '').slice(0, 8);   // digits only, shown as "1234 5678"
+    const v = d.length > 4 ? d.slice(0, 4) + ' ' + d.slice(4) : d;
+    if (v !== t.value) t.value = v;
+  });
   const saveName = () => { const n = document.getElementById('lv-name'); if (n) try { localStorage.setItem('olb.playerName', n.value.trim()); } catch (e) { /* ignore */ } };
   document.addEventListener('click', async (ev) => {
     const modal = document.getElementById('live-modal'); if (!modal || !G) return;
@@ -980,7 +987,7 @@
           G.live = { code: r.code, slot: r.slot, seq: 0 };
           // take the round, phase and turn from the game you joined
           if (r.game && r.game.clock) { G.live.seq = r.game.clock.seq || 0; applyClock(Object.assign({}, r.game.clock, { op: 'set' })); }
-          save(); render(); openLive(); A.toast('Joined live game ' + r.code, 4000);
+          save(); render(); openLive(); A.toast('Joined live game ' + Live.showCode(r.code), 4000);
         } catch (e) { err(e.message); b.disabled = false; b.textContent = 'Join'; }
         break;
       }
