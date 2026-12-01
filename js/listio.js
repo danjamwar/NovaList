@@ -384,7 +384,9 @@
     const detSel = force.children.find(s => /^Detachment$/i.test(name(s)));
     if (detSel) {
       const dopts = optionsUnder(cat, detSel);
-      const found = parsed.detachments.map(d => bestMatchExact(dopts, d)).filter(Boolean);
+      // "Combined Arms (2 Detachment Points)" / "(2 DP)" -> "Combined Arms"
+      const clean = (d) => String(d).replace(/\s*\(\s*\d+\s*(?:detachment\s*points?|dp)\s*\)\s*$/i, '').trim();
+      const found = parsed.detachments.map(d => bestMatchExact(dopts, d) || bestMatchExact(dopts, clean(d))).filter(Boolean);
       if (found.length) { detSel.children.slice().forEach(c => E.removeSel(c)); found.forEach(o => { if (!E.selsOf(detSel, o.node).length) E.addSel(detSel, o.node, o.groups, 1); }); }
       else if (parsed.detachments.length) report.notes.push('Detachment not recognised – kept the default (' + detSel.children.map(name).join(', ') + '). Lines checked: ' + parsed.detachments.slice(0, 4).join(' / '));
     }
@@ -441,6 +443,26 @@
   }
   function bestMatchExact(cands, wanted) { const w = norm(wanted); return cands.find(c => norm(c.node.name) === w) || null; }
   function isConfigNode(cat, force, o) { const v = E.makeVirtual(force, o.node, []); const p = E.ev(v).primary; return p && cat.catName(p) === 'Configuration'; }
+
+  // Move `it.count` models from model selection `ms` to a sibling model entry (same container) that carries
+  // the item: "Shock Trooper w/ Flamer", "Ordnance Team w/ Heavy lascannon", "Kasrkin Trooper w/ Vox-caster".
+  function splitToSibling(cat, ms, it) {
+    const P = ms.parent; const per = Math.max(1, Math.round(it.count / multiplier(P)));
+    if (ms.number <= per) return null;
+    const stem = (n) => norm(String(n).split(/\s+w\/\s+|\s+with\s+/i)[0]);
+    const want = stem(E.ev(ms).name);
+    const sibs = optionsUnder(cat, P).filter(o => o.node.type === 'model' && o.node !== ms.node && stem(o.node.name).replace(/s$/, '') === want.replace(/s$/, ''));
+    const carries = (o) => { const inner = optionsInNode(cat, o.node); const deep = []; inner.forEach(i => { deep.push(i); if (i.node.type !== 'model') optionsInNode(cat, i.node).forEach(j => deep.push(j)); }); return bestMatchStrict(deep, it.name); };
+    const tgt = sibs.find(o => carries(o) && !E.ev(E.makeVirtual(P, o.node, o.groups)).hidden);
+    if (!tgt) return null;
+    ms.number -= per;
+    const ex = E.selsOf(P, tgt.node)[0];
+    let ns; if (ex) { ex.number += per; ns = ex; } else ns = E.addSel(P, tgt.node, tgt.groups, per);
+    E.bump();
+    // make sure it carries that item (it may be a choice inside the new model)
+    const h = locate(cat, ns, it.name, 'item', ns, null); if (h && !E.selsOf(h.P, h.opt.node).length) { const g = h.opt.groups[h.opt.groups.length - 1]; if (g && E.constraintValue(g, E.makeVirtual(h.P, g, h.opt.groups.slice(0, -1)), 'max', ['parent']) === 1) E.selsInGroup(h.P, g).forEach(x => E.removeSel(x)); E.addSel(h.P, h.opt.node, h.opt.groups, 1); E.bump(); }
+    return { node: tgt.node, sel: ns };
+  }
 
   // all selections in a unit (for searching where an item can go)
   function selTree(s) { const out = [s]; s.children.forEach(c => out.push(...selTree(c))); return out; }
@@ -514,7 +536,19 @@
       for (const P of selTree(unit)) {
         const pk = optionsUnder(cat, P).filter(o => o.node.type !== 'model' && optionsInNode(cat, o.node).some(i => i.node.type === 'model'));
         if (pk.length < 2) continue;
-        const want = pk.find(o => { const m = /(\d+)\s*(?:models?|man|-man)?/i.exec(o.node.name); return m && Number(m[1]) === total && /model|man/i.test(o.node.name); });
+        // "10 models" in the name, or "2 Shock Trooper Sergeants and 18 Shock Troopers" (the numbers add up),
+        // or failing that the models the option itself contains
+        const sizeOf = (o) => {
+          const nm = o.node.name;
+          const m = /(\d+)\s*(?:models?|man|-man)\b/i.exec(nm); if (m) return Number(m[1]);
+          const nums = (nm.match(/\d+/g) || []).map(Number); if (nums.length > 1) return nums.reduce((a, b) => a + b, 0);
+          let n = 0; const walk = (node, mult) => cat.children(node).forEach(k => {
+            if (k.kind === 'group') { const mn = Number(((k.constraints || []).find(c => c.type === 'min' && c.scope === 'parent' && (!c.field || c.field === 'selections')) || {}).value || 0); if (mn && cat.children(k).some(x => x.type === 'model')) n += mn; else walk(k, mult); }
+            else if (k.type === 'model') n += Number(((k.constraints || []).find(c => c.type === 'min' && c.scope === 'parent') || {}).value || 0);
+          }); walk(o.node, 1);
+          return n || (nums.length === 1 ? nums[0] : 0);
+        };
+        const want = pk.find(o => sizeOf(o) === total);
         if (want && !E.selsOf(P, want.node).length && !E.ev(E.makeVirtual(P, want.node, want.groups)).hidden) { choose(cat, P, want, 1); E.bump(); }
       }
     }
@@ -566,10 +600,33 @@
           const special = g.name ? g.items.filter(i => i.count < g.count) : [];
           if (!special.length || modelOpts.length < 2) { expanded.push(g); continue; }
           let left = g.count; const common = g.items.filter(i => i.count >= g.count);
-          for (const sp of special) {
-            const host = modelOpts.find(mo => score(mo.o.node, [sp]) && !expanded.some(e => e._node === mo.o.node));
+          // models already listed by name elsewhere in the unit (e.g. the Sergeant) aren't part of this group
+          const namedNodes = new Set([...used].map(x => x.node));
+          const hosts = modelOpts.filter(mo => !namedNodes.has(mo.o.node));
+          // rarest items first, so a model that also carries a more common item takes its share of it
+          // ("Kasrkin Trooper w/ Vox-caster" also has one of the "5x Hot-shot lasgun")
+          const todo = special.map(t => Object.assign({}, t)).sort((a, b) => a.count - b.count);
+          while (todo.length) {
+            const sp = todo.shift();
+            // the model that carries this item and the most of the other items listed in the same number
+            // ("1x Hot-shot laspistol" + "1x Melta mine" are one "Kasrkin Trooper w/ Hot-shot laspistol and melta mine")
+            let host = null, best = -1;
+            for (const mo of hosts) {
+              if (expanded.some(e => e._node === mo.o.node) || !score(mo.o.node, [sp])) continue;
+              const mates = todo.filter(t => t.count === sp.count && score(mo.o.node, [t]));
+              const sc = mates.length * 10 + (norm(mo.o.node.name).includes(norm(sp.name)) ? 1 : 0);
+              if (sc > best) { best = sc; host = mo; }
+            }
             if (!host || sp.count > left) continue;
-            expanded.push({ name: g.name, count: sp.count, items: [{ kind: 'item', name: sp.name, count: sp.count }].concat(common.map(c => Object.assign({}, c, { count: sp.count }))), _node: host.o.node, _pref: host });
+            const mates = todo.filter(t => t.count === sp.count && score(host.o.node, [t]));
+            mates.forEach(t => todo.splice(todo.indexOf(t), 1));
+            const its = [sp].concat(mates).map(t => ({ kind: 'item', name: t.name, count: t.count }));
+            // a more common item this model also carries: it takes sp.count of them
+            todo.filter(t => t.count > sp.count && score(host.o.node, [t]) && !(host.o.node.type === 'model' && optionsInNode(cat, host.o.node).length > 6)).forEach(t => {
+              its.push({ kind: 'item', name: t.name, count: sp.count }); t.count -= sp.count;
+            });
+            for (let i = todo.length - 1; i >= 0; i--) if (todo[i].count <= 0) todo.splice(i, 1);
+            expanded.push({ name: g.name, count: sp.count, items: its.concat(common.map(c => Object.assign({}, c, { count: sp.count }))), _node: host.o.node, _pref: host });
             left -= sp.count;
           }
           if (left > 0) expanded.push({ name: g.name, count: left, items: common.map(c => Object.assign({}, c, { count: left })), _avoid: special.map(x => x.name) });
@@ -614,9 +671,18 @@
     for (const ml of named) {
       if (!ml.sel || ml.unresolved) continue;
       for (const it of ml.items) {
-        const hit = locate(cat, unit, it.name, 'item', ml.sel, listed);
+        let hit = locate(cat, unit, it.name, 'item', ml.sel, listed);
+        // not something this model can take, but carried by fewer models than the line lists: it belongs to a
+        // sibling model entry (e.g. "Shock Trooper w/ Flamer"); move that many models over to it
+        if ((!hit || !selTree(ml.sel).includes(hit.P)) && it.count < ml.sel.number * multiplier(ml.sel.parent)) {
+          const split = splitToSibling(cat, ml.sel, it);
+          if (split) { report.notes.push(`${it.count}× ${ml.name} moved to “${split.node.name}” for its ${it.name}`); continue; }
+        }
         if (!hit) { report.unmatched.push(`${u.name} › ${ml.name} › ${it.name}`); continue; }
-        const per = Math.max(1, Math.round(it.count / multiplier(hit.P)));
+        // wargear on this model line: per model, from the counts the list gives (the model's own number may
+        // have changed if some of its models were moved to a sibling entry above)
+        const own = selTree(ml.sel).includes(hit.P);
+        const per = own ? Math.max(1, Math.round(it.count / ml.count)) : Math.max(1, Math.round(it.count / multiplier(hit.P)));
         choose(cat, hit.P, hit.opt, per); E.bump();
       }
     }

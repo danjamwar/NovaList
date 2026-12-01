@@ -835,6 +835,13 @@
       if (dir < 0) { if (n > min && (min > 0 || full) && (!best || n > best.n)) best = { o, n, sels }; }
       else { const max = E.constraintValue(o, v, 'max', ['parent']); if (min > 0 && n > 0 && (max === undefined || n < max) && (!best || n > best.n)) best = { o, n, sels }; }
     }
+    // when a model has to make way, take it from the unit's default loadout first (e.g. the Malleus rocket
+    // launcher that the rules say is "replaced"), not from a weapon the player has already picked
+    const defId = grp.defaultSelectionEntryId;
+    if (dir < 0 && full && defId) {
+      const d = S.catalog.children(grp).find(o => o !== node && (o.id === defId || o.key === defId));
+      if (d) { const ds = E.selsOf(P, d); const dn = ds.reduce((a, c) => a + c.number, 0); const dmin = E.constraintValue(d, ds[0] || E.makeVirtual(P, d, groups), 'min', ['parent']) || 0; if (dn > dmin) return { o: d, n: dn, sels: ds }; }
+    }
     // only trade with the "plain" model – the one there are more of than the model being changed
     const mine = E.selsOf(P, node).reduce((a, c) => a + c.number, 0);
     return best && best.n > mine ? best : null;
