@@ -541,8 +541,12 @@
     }
   }
 
+  // a keyword / rule given to another selection ("This unit has MOBILE": category added with scope "parent")
+  const isScopedEffect = (m) => !m.affects && m.scope && m.scope !== 'self' && (m.field === 'category' || m.field === 'add-info');
   function applyMod(m, r, s) {
     if (m.affects && m.affects !== 'self') return;   // cross-entry effects not supported
+    // (scoped keywords are also shown on the selection they point at – see computeEffects; they stay here as
+    //  well so army-building limits count them exactly as before, e.g. "Max 0 Khorne non-Battleline")
     if (!condsPass(m, s)) return;
     const times = repeatTimes(m, s);
     if (times <= 0) return;
@@ -738,7 +742,8 @@
   }
   function computeEffects(r) {
     if (r._effGen === GEN && r._eff) return r._eff;
-    const eff = { prof: new Map(), cats: new Map(), info: new Map(), selAnn: new Map(), errors: [] };
+    const eff = { prof: new Map(), cats: new Map(), catFrom: new Map(), info: new Map(), selAnn: new Map(), errors: [] };
+    const noteFrom = (x, id, owner) => { if (!eff.catFrom.has(x)) eff.catFrom.set(x, new Map()); const m = eff.catFrom.get(x); if (!m.has(id)) m.set(id, []); const n = ev(owner).name; if (!m.get(id).includes(n)) m.get(id).push(n); };
     r._eff = eff; r._effGen = GEN;
     const cat = r.catalog;
     const all = [];
@@ -761,7 +766,7 @@
     for (const s of all) {
       const mods = [];
       const gather = (ms, gs) => {
-        (ms || []).forEach(m => { if (m.affects && m.affects !== 'self') mods.push(m); });
+        (ms || []).forEach(m => { if ((m.affects && m.affects !== 'self') || isScopedEffect(m)) mods.push(m); });
         (gs || []).forEach(g => { if (condsPass(g, s)) gather(g.modifiers, g.modifierGroups); });
       };
       gather(s.node.modifiers, s.node.modifierGroups);
@@ -776,6 +781,12 @@
       const base = affectBase(m.scope, s);
       if (!base) return;
       if (r._effLog) r._effLog.push({ owner: s, m, base });
+      if (!m.affects) {   // scoped keyword / rule: just the selection the scope points at
+        if (!isSel(base)) return;
+        if (m.field === 'category') { if (!eff.cats.has(base)) eff.cats.set(base, new Set()); if (m.type === 'remove') eff.cats.get(base).delete(m.value); else { eff.cats.get(base).add(m.value); noteFrom(base, m.value, s); } }
+        else if (m.field === 'add-info') { if (!eff.info.has(base)) eff.info.set(base, []); if (!eff.info.get(base).includes(m.value)) eff.info.get(base).push(m.value); }
+        return;
+      }
       const tokens = String(m.affects).split('.');
       const pi = tokens.indexOf('profiles');
       const typeName = pi >= 0 ? tokens.slice(pi + 1).join('.') : null;
@@ -824,7 +835,7 @@
       if (field === 'category') {
         for (const x of targets) {
           if (!eff.cats.has(x)) eff.cats.set(x, new Set());
-          if (m.type === 'remove') eff.cats.get(x).delete(m.value); else eff.cats.get(x).add(m.value);
+          if (m.type === 'remove') eff.cats.get(x).delete(m.value); else { eff.cats.get(x).add(m.value); noteFrom(x, m.value, s); }
         }
       } else if (field === 'add-info') {
         for (const x of targets) { if (!eff.info.has(x)) eff.info.set(x, []); if (!eff.info.get(x).includes(m.value)) eff.info.get(x).push(m.value); }
@@ -1269,7 +1280,15 @@
       }
       // unit keywords added the same way (e.g. a Leader giving the unit INFILTRATORS)
       const ec = isSel(s) && eff.cats ? eff.cats.get(s) : null;
-      if (ec) for (const id of ec) { if (ev(s).cats.has(id)) continue; const r = ruleForKeyword(cat, cat.catName(id) || ''); if (r && !added.has(r)) added.set(r, new Set()); }
+      const froms = (isSel(s) && eff.catFrom && eff.catFrom.get(s)) || new Map();
+      if (ec) for (const id of ec) {
+        if (ev(s).cats.has(id)) continue;
+        const kname = cat.catName(id) || '';
+        let r = ruleForKeyword(cat, kname);
+        if (!r) r = keywordRule(kname);   // core-rule keywords (MOBILE, FLY, …): wording kept in rules/core-rules.js
+        if (r && !added.has(r)) added.set(r, new Set());
+        if (r) (froms.get(id) || []).forEach(n => added.get(r).add(n));
+      }
       for (const [r, from] of added) {
         const ex = rules.find(x => x.name.toLowerCase() === r.name.toLowerCase());
         if (ex) continue;   // the unit already has this rule
@@ -1277,6 +1296,20 @@
       }
     }
     return { profiles, rules };
+  }
+  // wording for core-rule keywords that the army data has no rule for (window.CORE_KEYWORDS, rules/core-rules.js)
+  const kwRuleCache = new Map();
+  function keywordRule(name) {
+    const K = (typeof window !== 'undefined' && window.CORE_KEYWORDS) || null;
+    if (!K || !name) return null;
+    const key = Object.keys(K).find(k => k.toLowerCase() === String(name).toLowerCase());
+    if (!key) return null;
+    const text = String((K[key] && K[key].text) || '').trim();
+    const show = typeof window !== 'undefined' && window.CORE_RULES_SHOW_EMPTY;
+    if (!text && !show) return null;
+    const ck = key + '|' + text;
+    if (!kwRuleCache.has(ck)) kwRuleCache.set(ck, { name: (K[key] && K[key].title) || key.charAt(0) + key.slice(1).toLowerCase(), description: text || '(No wording added yet – paste it into rules/core-rules.js under CORE_KEYWORDS.)' });
+    return kwRuleCache.get(ck);
   }
   // The shared rule behind a weapon or unit keyword: "Sustained Hits 1" -> Sustained Hits,
   // "Lethal Hits: non-Vehicle" -> Lethal Hits, "Anti-PSYKER 4+" -> Anti, "Feel No Pain 5+" -> Feel No Pain 5+
@@ -1519,7 +1552,7 @@
   global.Engine = {
     Data, IDB, Catalog, Roster, Force, Sel, openCatalog,
     ev, evInfo, validate, limitOverride, overrideActive, computeEffects, textOp, tidyChar, numericEdit, attachOptions, attachedTarget, attachedLeaders, canAttach, collectInfo, addSel, removeSel, addDefaults, forceDefaults, makeVirtual,
-    constraintValue, selsOf, selsInGroup, unitSizeNote, upgradeRoster, FIX_LEVEL, totalCost, forceCost, rosterCost, costOf, serialize, deserialize, bump,
+    constraintValue, selsOf, selsInGroup, unitSizeNote, upgradeRoster, FIX_LEVEL, keywordRule, totalCost, forceCost, rosterCost, costOf, serialize, deserialize, bump,
     get GEN() { return GEN; },
   };
 })(window);

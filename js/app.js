@@ -952,13 +952,17 @@
     const att = E.attachedTarget(s), led = E.attachedLeaders(s);
     if (att) html += `<div class="sheet-sec kw-line"><b>Attached to:</b> ${esc(E.ev(att).name)}</div>`;
     if (led.length) html += `<div class="sheet-sec kw-line"><b>Attached characters:</b> ${esc(led.map(l => E.ev(l).name).join(', '))}</div>`;
-    const effCats = E.computeEffects(R).cats.get(s);
+    const EF = E.computeEffects(R);
+    const effCats = EF.cats.get(s);
+    const fromMap = (EF.catFrom && EF.catFrom.get(s)) || new Map();
     const allCats = new Set([...e.cats, ...(effCats ? [...effCats] : [])]);
-    const kws = [...allCats].filter(id => { const c = cat.categories.get(id); return !(c && c.hidden); }).map(id => cat.catName(id)).filter(n => n && !/^Configuration$/.test(n));
-    const fac = kws.filter(k => /^Faction:/.test(k)).map(k => k.replace(/^Faction:\s*/, ''));
-    const other = kws.filter(k => !/^Faction:/.test(k));
-    if (other.length) html += `<div class="sheet-sec kw-line"><b>Keywords:</b> ${esc(other.join(', '))}</div>`;
-    if (fac.length) html += `<div class="sheet-sec kw-line"><b>Faction keywords:</b> ${esc(fac.join(', '))}</div>`;
+    const kwList = [...allCats].filter(id => { const c = cat.categories.get(id); return !(c && c.hidden); }).map(id => ({ id, n: cat.catName(id) })).filter(x => x.n && !/^Configuration$/.test(x.n));
+    // keywords this unit gained from something else are gold, with what gave them on hover
+    const kwHtml = (x, label) => !e.cats.has(x.id) ? `<span class="modded" title="Given by ${esc((fromMap.get(x.id) || ['an ability, enhancement or upgrade']).join(', '))}">${esc(label)}</span>` : esc(label);
+    const fac = kwList.filter(x => /^Faction:/.test(x.n)).map(x => kwHtml(x, x.n.replace(/^Faction:\s*/, '')));
+    const other = kwList.filter(x => !/^Faction:/.test(x.n)).map(x => kwHtml(x, x.n));
+    if (other.length) html += `<div class="sheet-sec kw-line"><b>Keywords:</b> ${other.join(', ')}</div>`;
+    if (fac.length) html += `<div class="sheet-sec kw-line"><b>Faction keywords:</b> ${fac.join(', ')}</div>`;
     html += '</div>';
     return html;
   }
