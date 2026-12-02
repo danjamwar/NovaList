@@ -642,7 +642,10 @@
     const unitCost = e.costs[pts()] || 0;
     const id = `${P.uid}|${groups.map(g => g.key).join('/')}|${opt.key}`;
     let control;
-    if (radio) control = `<input type="radio" ${n ? 'checked' : ''} data-act="opt-radio" data-id="${esc(id)}">`;
+    if (radio) {
+      const gmin = E.constraintValue(grp, E.makeVirtual(P, grp, groups.slice(0, -1)), 'min', ['parent']);
+      control = `<input type="radio" ${n ? 'checked' : ''} data-act="opt-radio" data-id="${esc(id)}" ${n && !(gmin > 0) ? 'title="Click again to remove"' : ''}>`;
+    }
     else if (max === 1) control = `<input type="checkbox" ${n ? 'checked' : ''} ${n && min >= 1 ? 'disabled title="Required"' : ''} data-act="opt-check" data-id="${esc(id)}">`;
     else {
       const step = Number(opt.raw.step) || 1;
@@ -898,9 +901,13 @@
     const { P, node, groups } = o;
     const grp = groups[groups.length - 1];
     const existing = E.selsInGroup(P, grp);
-    if (existing.length === 1 && existing[0].node === node) return;
-    beginChange();
     const gv = E.makeVirtual(P, grp, groups.slice(0, -1));
+    if (existing.length === 1 && existing[0].node === node) {
+      // clicking the chosen option again clears it – only where nothing has to be chosen (e.g. enhancements)
+      if (!(E.constraintValue(grp, gv, 'min', ['parent']) > 0)) { beginChange(); E.removeSel(existing[0]); commit(); }
+      return;
+    }
+    beginChange();
     const gmin = E.constraintValue(grp, gv, 'min', ['parent']) || 1;
     existing.forEach(s => E.removeSel(s));
     E.addSel(P, node, groups, Math.max(1, gmin));
