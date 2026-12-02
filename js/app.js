@@ -1476,6 +1476,7 @@
   // API for play mode (play.js reads this when Play is pressed – no load-order timing involved)
   window.AppAPI = {
     S: () => S, esc, fmt, toast, isCfg, renderDatasheet, armyRulesHtml, armyRuleItems,
+    rosters: () => Store.all(), saveRoster: (d) => Store.put(d),
     back: () => { S.view = 'roster'; renderRoster(true); },
   };
 

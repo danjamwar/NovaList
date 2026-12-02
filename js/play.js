@@ -85,9 +85,12 @@
   }
   function save() { try { localStorage.setItem(KEY(roster().id), JSON.stringify(G)); } catch (e) { /* ignore */ } }
   function change(fn) {
-    history.push(JSON.stringify(G)); if (history.length > 80) history.shift();
+    // acting for the local opponent: their own undo entry, and the screen is redrawn once afterwards
+    history.push(inOpp ? { opp: JSON.stringify(G) } : JSON.stringify(G)); if (history.length > 80) history.shift();
     const c0 = clockKey();
-    fn(); save(); liveSync(c0); render();
+    fn(); save();
+    if (inOpp) return;
+    liveSync(c0); render();
   }
   function U(key) { if (!G.units[key]) G.units[key] = { m: {}, marks: {}, once: {} }; return G.units[key]; }
   function mstate(key, mk) { const u = U(key); if (!u.m[mk]) u.m[mk] = { lost: 0, dmg: 0 }; return u.m[mk]; }
@@ -121,6 +124,7 @@
     keepAwake(true);
     view = 'me'; OPP = null; oppSel = null; oppTab = 'unit';
     if (G.live && window.Live) { Live.resume(G.live.code, G.live.slot); Live.pushPlayer(mePayload()); }
+    if (G.local) startLocal(G.local.id);
     render();
     let pend = null; try { pend = sessionStorage.getItem('olb.join'); sessionStorage.removeItem('olb.join'); } catch (e) { /* ignore */ }
     if (pend && !G.live) openLive(pend);
@@ -145,10 +149,14 @@
     if (sel && !cs.some(c => c.key === sel)) sel = cs.length ? cs[0].key : null;
     const keep = {}; ['.pl-list', '.pl-detail'].forEach(k => { const el = $(k); if (el) keep[k] = el.scrollTop; });
     const oppOn = view === 'opp' && OPP && OPP.roster;
-    const sideTabs = G.live ? `<div class="pl-sides"><button class="${!oppOn ? 'on' : ''}" data-act="pl-view" data-v="me">Your army</button><button class="${oppOn ? 'on' : ''}" data-act="pl-view" data-v="opp" ${OPP && OPP.roster ? '' : 'disabled'} title="${OPP && OPP.roster ? '' : 'Waiting for your opponent to join'}">${OPP && OPP.roster ? presenceDot() : ''}${A.esc(OPP && OPP.roster ? G.opp.name : 'Opponent')}${OPP && OPP.loading ? ' …' : ''}</button></div>` : '';
-    const listPart = oppOn ? `<div class="pl-ro">${withOpp(() => listHtml(cards()))}</div>` : listHtml(cs);
+    const sideTabs = G.live || G.local ? `<div class="pl-sides"><button class="${!oppOn ? 'on' : ''}" data-act="pl-view" data-v="me">Your army</button><button class="${oppOn ? 'on' : ''}" data-act="pl-view" data-v="opp" ${OPP && OPP.roster ? '' : 'disabled'} title="${OPP && OPP.roster ? '' : 'Waiting for your opponent to join'}">${OPP && OPP.roster && !OPP.local ? presenceDot() : ''}${A.esc(OPP && OPP.roster ? G.opp.name : 'Opponent')}${OPP && OPP.loading ? ' …' : ''}</button></div>` : '';
+    const oppCls = OPP && OPP.local ? 'pl-local' : 'pl-ro';
+    const listPart = oppOn ? `<div class="${oppCls}">${withOpp(() => listHtml(cards()))}</div>` : listHtml(cs);
+    const oppNote = OPP && OPP.local
+      ? `<div class="pl-ro-note">👥 ${A.esc(G.opp.name)}'s army – second player on this device. Changes here are theirs.</div>`
+      : `<div class="pl-ro-note">👁 ${A.esc(G.opp.name)}'s army – updates live as they track it. <span class="opp-list-btns"><button class="btn xs" data-act="pl-oppsave" title="Add a copy of their list to your saved lists">💾 Save to my lists</button><button class="btn xs" data-act="pl-oppcopy" title="Copy their list as text">📋 Copy as text</button></span></div>`;
     const detailPart = oppOn
-      ? `${G.ended ? endBannerHtml() : ''}<div class="pl-ro"><div class="pl-ro-note">👁 ${A.esc(G.opp.name)}'s army – updates live as they track it.</div>${withOpp(() => { const ocs = cards(); if (oppSel && !ocs.some(c => c.key === oppSel)) oppSel = null; if (!oppSel && ocs.length) oppSel = ocs[0].key; return oppTab === 'army' ? armyHtml() : detailHtml(ocs.find(c => c.key === oppSel)); })}</div>`
+      ? `${G.ended ? endBannerHtml() : ''}<div class="${oppCls}">${oppNote}${withOpp(() => { const ocs = cards(); if (oppSel && !ocs.some(c => c.key === oppSel)) oppSel = null; if (!oppSel && ocs.length) oppSel = ocs[0].key; return (OPP.local ? remindersHtml() + reservesHtml(ocs) + bsStepHtml(ocs) : '') + (oppTab === 'army' ? armyHtml() : detailHtml(ocs.find(c => c.key === oppSel))); })}</div>`
       : `${G.ended ? endBannerHtml() : ''}${remindersHtml()}${reservesHtml(cs)}${bsStepHtml(cs)}${tab === 'army' ? armyHtml() : detailHtml(cs.find(c => c.key === sel))}`;
     $('#main').innerHTML = `<div class="play">
       ${scoreboard()}
@@ -164,6 +172,7 @@
       <span class="pill sub tb-hide-phone">${E.rosterCost(r, cat().ptsType)} pts</span><span class="spacer"></span>
       <button class="btn sm tb-hide-phone" data-act="pl-scores" title="Victory points scored in each battle round">📊 Scores</button>
       <button class="btn sm tb-hide-phone" data-act="pl-wound-chart" title="Wound roll reminder">🎲 Wound roll</button>
+      <button class="btn sm tb-hide-phone ${G.local ? 'on-local' : ''}" data-act="pl-local" title="Play a second list on this device">👥${G.local ? '' : ' 2 players'}</button>
       ${window.Live ? `<button class="btn sm live-btn ${G.live ? 'on ' + liveStatus() : ''}" data-act="pl-live" title="Share this game live with your opponent">📡<span class="tb-long-phone"> ${G.live ? A.esc(Live.showCode(G.live.code)) : 'Live'}</span></button>` : ''}
       <button class="btn sm" data-act="pl-undo" ${history.length ? '' : 'disabled'} title="Undo last game change">↶<span class="tb-long-phone"> Undo</span></button>
       <button class="btn sm tb-hide-phone" data-act="pl-reset">New game</button>
@@ -173,14 +182,17 @@
         <button class="btn" data-act="pl-scores">📊 Score by round</button>
         <button class="btn" data-act="pl-wound-chart">🎲 Wound roll</button>
         ${window.Live ? `<button class="btn" data-act="pl-live">📡 ${G.live ? 'Live game ' + A.esc(Live.showCode(G.live.code)) : 'Live game – share or join'}</button>` : ''}
+        <button class="btn" data-act="pl-local">👥 ${G.local ? 'Two players – ' + A.esc(G.opp.name) : 'Two players on this device'}</button>
         <button class="btn" data-act="pl-army">📜 Army &amp; detachment rules</button>
         <button class="btn" data-act="pl-reset">New game</button>
         <button class="btn primary" data-act="pl-exit">✕ Exit play mode</button></div>` : ''}`;
   }
   function counter(side, field, label) {
+    if (side === 'opp' && OPP && OPP.local) side = 'me';   // inside the opponent's (pl-local) panel: their own "me"
     const lock = side === 'opp' && scoresLive();
     const dis = lock ? 'disabled title="Your opponent updates this on their phone"' : '';
-    return `<div class="ctr"><span class="ctr-l">${label}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="-1" ${dis}>−</button><span class="ctr-v">${G[side][field]}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="1" ${dis}>+</button></div>`;
+    const val = OPP && OPP.local && arguments[0] === 'opp' ? G.opp[field] : G[side][field];
+    return `<div class="ctr"><span class="ctr-l">${label}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="-1" ${dis}>−</button><span class="ctr-v">${val}</span><button class="ctr-b" data-act="pl-add" data-side="${side}" data-f="${field}" data-n="1" ${dis}>+</button></div>`;
   }
   function scoreboard() {
     const tot = (x) => x.pri + x.sec;
@@ -202,7 +214,7 @@
         <div class="rnd-actions">${G.ended ? '<button class="btn sm primary" data-act="pl-endshow">🏁 Game over – results</button>' : `<button class="btn sm primary" data-act="pl-next">${lastPhaseOfGame() ? 'End battle 🏁' : 'Next phase ▸'}</button>`}
           ${!G.ended && G.phase === 0 ? '<button class="btn sm" data-act="pl-cpboth" title="Each player gains 1 CP at the start of the Command phase">+1 CP each</button>' : ''}</div>
       </div>
-      <div class="side opp ${G.turn === 'opp' ? 'active' : ''}"><div class="side-h"><input class="opp-name" data-act-input="pl-oppname" value="${A.esc(G.opp.name)}" ${oppLinked() ? 'readonly title="Your opponent\'s name, from their phone"' : ''}>${oppLinked() ? presenceDot() : ''}${scoresLive() ? ' <span class="live-tag">LIVE</span>' : ''}${takeoverBtn()} <span class="vp-total">${tot(G.opp)} VP</span></div>
+      <div class="side opp ${G.turn === 'opp' ? 'active' : ''} ${OPP && OPP.local ? 'pl-local' : ''}"><div class="side-h"><input class="opp-name" data-act-input="pl-oppname" value="${A.esc(G.opp.name)}" ${oppLinked() || (OPP && OPP.local) ? 'readonly title="Your opponent\'s name, from their phone"' : ''}>${oppLinked() ? presenceDot() : ''}${scoresLive() ? ' <span class="live-tag">LIVE</span>' : ''}${takeoverBtn()} <span class="vp-total">${tot(G.opp)} VP</span></div>
         <div class="ctrs">${counter('opp', 'cp', 'CP')}${counter('opp', 'pri', 'Primary')}${counter('opp', 'sec', 'Secondary')}</div></div>
       ${mini}
     </div>`;
@@ -751,8 +763,21 @@
     if (el.closest('.pl-ro')) {
       if (a === 'pl-sel') { oppSel = k; oppTab = 'unit'; render(); const d = $('.pl-detail'); if (d) d.scrollTop = 0; }
       else if (a === 'pl-army') { oppTab = 'army'; render(); }
+      else if (a === 'pl-oppsave') saveOppList();
+      else if (a === 'pl-oppcopy') copyOppList();
       return;
     }
+    // a second player on this device: actions in their area are made on their army
+    if (el.closest('.pl-local') && OPP && OPP.local && OPP.G) {
+      if (a === 'pl-sel') { oppSel = k; oppTab = 'unit'; render(); const d = $('.pl-detail'); if (d) d.scrollTop = 0; return; }
+      if (a === 'pl-army') { oppTab = 'army'; render(); return; }
+      inOpp = true;
+      try { withOpp(() => act(el, ev, a, k)); } finally { inOpp = false; }
+      syncLocal(); save(); render(); return;
+    }
+    act(el, ev, a, k);
+  });
+  function act(el, ev, a, k) {
     if (el.tagName === 'A') ev.preventDefault();
     switch (a) {
       case 'pl-exit': close(); break;
@@ -772,13 +797,18 @@
       case 'pl-wr-box': break;
       case 'pl-wr': if (k === 's') wS = Math.max(1, Math.min(30, wS + Number(el.dataset.n))); else wT = Math.max(1, Math.min(30, wT + Number(el.dataset.n))); render(); break;
       case 'pl-undo': if (history.length) {
-        const c0 = clockKey(), live = G.live, opp = G.opp;
+        const top = history[history.length - 1];
+        if (typeof top === 'object') { history.pop(); if (OPP && OPP.local) { OPP.G = JSON.parse(top.opp); withOpp(() => save()); syncLocal(); save(); } render(); break; }
+        const c0 = clockKey(), live = G.live, opp = G.opp, local = G.local;
         G = JSON.parse(history.pop());
+        if (local) { G.local = local; G.opp = opp; }
         // a live link isn't undone, and the opponent's live scores aren't put back to old values
         if (live) { G.live = Object.assign({}, live, { manual: G.live ? G.live.manual : live.manual }); if (scoresLive()) G.opp = opp; }
         save(); liveSync(c0); render();
       } break;
-      case 'pl-reset': if (confirm('Start a new game? This clears all wounds, scores, markers and reserves.')) { const lv = G.live; history = []; G = blank(); if (lv) G.live = lv; initReserves(); save(); if (lv) { Live.pushState(stateOf()); pushClock('reset'); } render(); } break;
+      case 'pl-reset': if (confirm('Start a new game? This clears all wounds, scores, markers and reserves.')) {
+        if (OPP && OPP.local) { OPP.G = withOpp(() => blank()); withOpp(() => { initReserves(); save(); }); }
+        const lv = G.live, lc = G.local; history = []; G = blank(); if (lv) G.live = lv; if (lc) { G.local = lc; G.opp.name = OPP.roster.name; } initReserves(); localClock('set'); syncLocal(); save(); if (lv) { Live.pushState(stateOf()); pushClock('reset'); } render(); } break;
       case 'pl-sel': sel = k; tab = 'unit'; render(); $('.pl-detail').scrollTop = 0; break;
       case 'pl-army': tab = 'army'; render(); break;
       case 'pl-add': change(() => {
@@ -788,7 +818,9 @@
       }); break;
       case 'pl-scores': scoresOpen = true; render(); break;
       case 'pl-scores-close': if (el.classList.contains('icon') || ev.target === el) { scoresOpen = false; render(); } break;
-      case 'pl-cpboth': change(() => { G.me.cp++; if (!scoresLive()) G.opp.cp++; }); break;
+      case 'pl-cpboth':
+        if (OPP && OPP.local) { inOpp = true; try { withOpp(() => change(() => { G.me.cp++; })); } finally { inOpp = false; } syncLocal(); }
+        change(() => { G.me.cp++; if (!scoresLive() && !(OPP && OPP.local)) G.opp.cp++; }); break;
       case 'pl-round': change(() => { G.round = Math.max(1, Math.min(Math.max(9, lastRound()), G.round + Number(el.dataset.n))); if (G.round <= lastRound() && G.ended && Number(el.dataset.n) < 0) { G.ended = false; G.showEnd = false; } }); break;
       case 'pl-overtime': change(startOvertime); break;
       case 'pl-endclose': change(() => { G.showEnd = false; }); break;
@@ -835,13 +867,17 @@
         if (before !== undefined) { if (before) m.bs = true; else delete m.bs; }
       }); break;
       case 'pl-once': change(() => { const o = U(k).once; o[el.dataset.n] = !o[el.dataset.n]; }); break;
+      case 'pl-local': menuOpen = false; openLocal(); break;
     }
-  });
+  }
   document.addEventListener('change', (ev) => {
     if (!G) return;
     const t = ev.target;
     if (t.dataset && t.dataset.actInput === 'pl-oppname') change(() => { G.opp.name = t.value.trim() || 'Opponent'; });
-    if (t.dataset && t.dataset.actInput === 'pl-emb') change(() => embark(t.dataset.k, t.value || null));
+    if (t.dataset && t.dataset.actInput === 'pl-emb') {
+      if (t.closest('.pl-local') && OPP && OPP.local) { inOpp = true; try { withOpp(() => change(() => embark(t.dataset.k, t.value || null))); } finally { inOpp = false; } render(); }
+      else change(() => embark(t.dataset.k, t.value || null));
+    }
   });
   function findGroup(k, gk) { const u = units().find(x => x.key === k); return u ? modelGroups(u).find(g => g.key === gk) : null; }
 
@@ -876,10 +912,11 @@
   function liveStatus() { const i = window.Live ? Live.info() : {}; return i.status === 'live' ? 'ok' : i.status === 'error' ? 'bad' : 'wait'; }
   // draw something for the opponent's army: their list, catalogue and game state stand in for ours
   function withOpp(fn) {
-    const saved = { G, CTX, RO, dmg: dmgCache };
-    G = OPP.G; CTX = { roster: OPP.roster, catalog: OPP.catalog }; RO = true; dmgCache = OPP.dmg;
-    try { return fn(); } finally { G = saved.G; CTX = saved.CTX; RO = saved.RO; dmgCache = saved.dmg; }
+    const saved = { G, CTX, RO, dmg: dmgCache, rem: remCache };
+    G = OPP.G; CTX = { roster: OPP.roster, catalog: OPP.catalog }; RO = !OPP.local; dmgCache = OPP.dmg; remCache = OPP.rem || null;
+    try { return fn(); } finally { OPP.rem = remCache; G = saved.G; CTX = saved.CTX; RO = saved.RO; dmgCache = saved.dmg; remCache = saved.rem; }
   }
+  let inOpp = false;
   function stateOf() { return { me: { cp: G.me.cp, pri: G.me.pri, sec: G.me.sec }, units: G.units || {}, ended: !!G.ended }; }
   const seatId = () => Live.deviceId() + ':' + roster().id;
   function mePayload() {
@@ -897,13 +934,20 @@
     Live.pushClock({ round: G.round, phase: G.phase, active: G.turn === 'me' ? G.live.slot : other, first: G.first === 'me' ? G.live.slot : other, lastRound: lastRound(), ended: !!G.ended, op, by: G.live.slot, seq });
   }
   function liveSync(c0) {
+    if (OPP && OPP.local && OPP.G) {
+      if (clockKey() !== c0) localClock(nextOp);   // the second player's game follows
+      // and their saved game knows your name and score, as if they'd tracked you as their opponent
+      OPP.G.opp = Object.assign(OPP.G.opp || {}, { cp: G.me.cp, pri: G.me.pri, sec: G.me.sec, name: roster().name });
+      withOpp(() => save());
+    }
     if (!G.live || !window.Live || !Live.active()) return;
     Live.pushState(stateOf());
     if (clockKey() !== c0) pushClock(nextOp);
   }
-  function applyClock(c) {
-    if (c.op === 'reset') A.toast(`${G.opp.name} started a new game (back to battle round 1). Press New game too if you're starting over.`, 10000);
-    const turn = c.active === G.live.slot ? 'me' : 'opp', first = c.first === G.live.slot ? 'me' : 'opp';
+  function applyClock(c, mySlot) {
+    if (!mySlot) mySlot = G.live.slot;
+    if (c.op === 'reset' && G.live) A.toast(`${G.opp.name} started a new game (back to battle round 1). Press New game too if you're starting over.`, 10000);
+    const turn = c.active === mySlot ? 'me' : 'opp', first = c.first === mySlot ? 'me' : 'opp';
     const same = () => G.round === c.round && G.phase === c.phase && G.turn === turn;
     if (same() && !!G.ended === !!c.ended) return;
     if (c.op === 'next') {
@@ -925,7 +969,7 @@
     try {
       const catalog = await E.openCatalog(p.catId);
       const { roster: r } = E.deserialize(catalog, p.roster);
-      OPP.roster = r; OPP.catalog = catalog; OPP.dmg = new WeakMap(); OPP.loading = false;
+      OPP.roster = r; OPP.catalog = catalog; OPP.dmg = new WeakMap(); OPP.loading = false; OPP.raw = p.roster;
     } catch (e) { OPP.loading = false; OPP.roster = null; A.toast('Couldn\'t load your opponent\'s army: ' + e.message, 8000); }
     if (G) render();
   }
@@ -959,6 +1003,80 @@
   }
   if (window.Live) Live.onChange(onLive);
 
+  // ---- two players on one device: a second saved list plays the opponent
+  function syncLocal() {
+    if (!OPP || !OPP.local || !OPP.G || !G) return;
+    const m = OPP.G.me || {};
+    ['cp', 'pri', 'sec'].forEach(f => { const d = (m[f] || 0) - (G.opp[f] || 0); if (d) { G.opp[f] = m[f] || 0; if (f !== 'cp') logScore('opp', f, d); } });
+    G.opp.name = OPP.roster.name;
+  }
+  async function startLocal(id, fresh) {
+    const data = (A.rosters() || {})[id];
+    if (!data) { A.toast('That list isn\'t saved on this device any more.', 6000); delete G.local; OPP = null; save(); render(); return; }
+    try {
+      const catalog = await E.openCatalog(data.catalogueId);
+      const { roster: r } = E.deserialize(catalog, data);
+      OPP = { local: true, present: true, roster: r, catalog, dmg: new WeakMap(), rem: null, G: {} };
+      OPP.G = withOpp(() => load() || blank());
+      withOpp(() => { initReserves(); });
+      G.local = { id };
+      // their game follows this one's round / phase / turn
+      localClock('set');
+      if (fresh) { const m = OPP.G.me || {}; ['cp', 'pri', 'sec'].forEach(f => { G.opp[f] = m[f] || 0; }); }   // their own scores, not counted as this round's
+      syncLocal(); save(); render();
+    } catch (e) { A.toast('Couldn\'t load that list: ' + e.message, 8000); }
+  }
+  // put the second player's game on the same round / phase / turn as this one (seen from their side)
+  function localClock(op) {
+    if (!OPP || !OPP.local || !OPP.G) return;
+    const c = { round: G.round, phase: G.phase, active: G.turn === 'me' ? 'a' : 'b', first: G.first === 'me' ? 'a' : 'b', lastRound: lastRound(), ended: !!G.ended, op };
+    withOpp(() => { applyClock(c, 'b'); OPP.G = G; save(); });
+  }
+  function stopLocal() { delete G.local; OPP = null; view = 'me'; save(); render(); }
+  function closeLocal() { const m = document.getElementById('local-modal'); if (m) m.remove(); }
+  function openLocal() {
+    closeLocal();
+    const box = document.createElement('div'); box.id = 'local-modal'; box.className = 'pl-endmodal';
+    const all = Object.values(A.rosters() || {}).filter(r => r.id !== roster().id).sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')));
+    let body;
+    if (G.live) body = `<p>You're in a live game. Leave it first (📡 → Leave live game) to play a second list on this device.</p>`;
+    else if (G.local && OPP) body = `<p>Playing against <b>${A.esc(OPP.roster.name)}</b> on this device. Use <b>Your army / ${A.esc(OPP.roster.name)}</b> above the unit list to switch armies. Their wounds, markers, reserves, CP and VP are tracked on their side.</p>
+      <div class="row-end"><button class="btn danger" data-lc="stop">Stop two-player</button><button class="btn primary" data-lc="close">Close</button></div>`;
+    else body = `<p class="muted">Pick the second player's list. You'll switch between the two armies with the buttons above the unit list. Both share the battle round, phase and turn, and each has its own CP, VP, wounds and markers.</p>
+      ${all.length ? `<div class="lc-list">${all.map(r => `<button class="lc-item" data-lc="pick" data-id="${A.esc(r.id)}"><b>${A.esc(r.name)}</b><span class="muted small">${A.esc(String(r.catalogueName || '').replace(/^.* - /, ''))} · ${r.totalPts || 0} pts</span></button>`).join('')}</div>` : '<p>No other lists saved on this device yet. Make or import the second player\'s list first.</p>'}`;
+    box.innerHTML = `<div class="pl-endbox lv-box"><h3>👥 Two players on this device</h3>${body}${G.local || G.live ? '' : '<div class="row-end"><button class="btn" data-lc="close">Close</button></div>'}</div>`;
+    document.body.appendChild(box);
+  }
+  document.addEventListener('click', async (ev) => {
+    const modal = document.getElementById('local-modal'); if (!modal || !G) return;
+    if (ev.target === modal) { closeLocal(); return; }
+    const b = ev.target.closest('[data-lc]'); if (!b) return;
+    if (b.dataset.lc === 'close') closeLocal();
+    else if (b.dataset.lc === 'stop') { closeLocal(); stopLocal(); }
+    else if (b.dataset.lc === 'pick') { closeLocal(); await startLocal(b.dataset.id, true); view = 'opp'; render(); A.toast(`Two-player game: ${G.opp.name}'s army is on the right-hand button above the unit list.`, 6000); view = 'me'; render(); }
+  });
+
+  // ---- an opponent's list from a live game: keep a copy / copy as text
+  function saveOppList() {
+    if (!OPP || !OPP.raw) return;
+    const d = JSON.parse(JSON.stringify(OPP.raw));
+    d.id = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    d.name = `${OPP.raw.name || 'List'} (${G.opp.name})`;
+    d.updated = new Date().toISOString();
+    A.saveRoster(d);
+    A.toast(`Saved “${d.name}” to your lists.`, 5000);
+  }
+  async function copyOppList() {
+    if (!OPP || !OPP.roster || !window.ListIO) return;
+    const txt = ListIO.exportGW(OPP.roster);
+    try { await navigator.clipboard.writeText(txt); A.toast(`${G.opp.name}'s list copied – paste it anywhere, or into Import list.`, 5000); }
+    catch (e) {
+      const box = document.createElement('div'); box.id = 'local-modal'; box.className = 'pl-endmodal';
+      box.innerHTML = `<div class="pl-endbox lv-box"><h3>${A.esc(G.opp.name)}'s list</h3><textarea class="export" style="width:100%;height:50vh">${A.esc(txt)}</textarea><div class="row-end"><button class="btn primary" data-lc="close">Close</button></div></div>`;
+      document.body.appendChild(box); box.querySelector('textarea').select();
+    }
+  }
+
   // ---- the Live game window (kept outside #main so live updates don't redraw it while you type)
   function closeLive() { const m = document.getElementById('live-modal'); if (m) m.remove(); }
   function refreshLive() { if (document.getElementById('live-modal')) openLive(null, true); }
@@ -973,7 +1091,9 @@
     const box = document.createElement('div'); box.id = 'live-modal'; box.className = 'pl-endmodal';
     const invite = /^https?:$/.test(location.protocol) && G.live ? `${location.origin}${location.pathname}?join=${G.live.code}` : '';
     let body;
-    if (G.live) {
+    if (G.local && !G.live) {
+      body = `<h3>📡 Live game</h3><p>You're playing a second list on this device (👥). Stop two-player first to share a live game.</p><div class="row-end"><button class="btn primary" data-lv="close">Close</button></div>`;
+    } else if (G.live) {
       const other = G.live.slot === 'a' ? 'b' : 'a';
       const p = i.data && i.data[other];
       const st = i.status === 'live' ? '<span class="lv-dot ok"></span> Connected' : i.status === 'error' ? `<span class="lv-dot bad"></span> ${A.esc(i.error || 'Not connected')}` : `<span class="lv-dot wait"></span> ${A.esc(i.error || 'Connecting…')}`;
