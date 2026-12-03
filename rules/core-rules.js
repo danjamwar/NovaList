@@ -64,6 +64,7 @@ Each time a ranged attack targets a unit that has the benefit of cover against i
 
 };
 
+// =====================================================================================
 //  Keyword rules – shown in a unit's Rules section (in gold) when something GIVES the unit
 //  one of these keywords, e.g. the Lancet of the Worldsore enhancement gives a vehicle MOBILE.
 //  (The army data has no rule text for these core-rule keywords.) Paste the wording between
@@ -72,6 +73,11 @@ Each time a ranged attack targets a unit that has the benefit of cover against i
 
 window.CORE_KEYWORDS = {
 
+  "MOBILE": { title: "Mobile", text: `
+` },
+
+  "FLY": { title: "Fly", text: `
+` },
 
   "PSYKER": { title: "Psyker", text: `
 ` },

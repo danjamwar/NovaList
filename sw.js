@@ -6,10 +6,22 @@
  *   refreshed; when offline, the saved copy is used.
  */
 const CACHE = 'novalist-v1';
+// battlefield pictures shown from Wahapedia (battlefield.html): kept on this device once seen, so the
+// setup guide works offline. They're fetched by this device from Wahapedia – nothing is copied into the app.
+const MAPS = 'novalist-maps-v1';
+const isMapPic = (url) => url.hostname === 'wahapedia.ru' && /\/img\/maps\//.test(url.pathname);
+async function mapFetch(u) {
+  const c = await caches.open(MAPS);
+  const hit = await c.match(u);
+  if (hit) return hit;
+  const res = await fetch(u, { mode: 'no-cors' });
+  c.put(u, res.clone()).catch(() => {});   // (fails quietly if the device is short of storage)
+  return res;
+}
 const CORE = [
-  './', 'index.html', 'editor.html', 'help.html', 'manifest.webmanifest',
+  './', 'index.html', 'editor.html', 'help.html', 'battlefield.html', 'manifest.webmanifest',
   'css/app.css', 'css/editor.css',
-  'js/engine.js', 'js/listio.js', 'js/app.js', 'js/live.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js',
+  'js/engine.js', 'js/listio.js', 'js/app.js', 'js/live.js', 'js/bfmaps.js', 'js/bflayouts.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js',
   'data/manifest.js', 'rules/core-rules.js',
   'icons/app-192.png', 'icons/app-512.png', 'icons/app-maskable-512.png', 'icons/apple-touch-icon.png',
   'icons/Disruption.png', 'icons/PriorityAssets.png', 'icons/PurgeTheFoe.png', 'icons/Reconnaissance.png', 'icons/TakeAndHold.png',
@@ -48,7 +60,7 @@ self.addEventListener('install', (ev) => {
 
 self.addEventListener('activate', (ev) => {
   ev.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== CACHE && k.startsWith('novalist-')) await caches.delete(k);
+    for (const k of await caches.keys()) if (k !== CACHE && k !== MAPS && k.startsWith('novalist-')) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -62,10 +74,25 @@ self.addEventListener('message', (ev) => {
   ev.waitUntil(saving);
 });
 
+// "Save all pictures for offline use" on the battlefield page
+let savingMaps = null;
+self.addEventListener('message', (ev) => {
+  if (!ev.data || ev.data.type !== 'save-maps' || !Array.isArray(ev.data.urls)) return;
+  if (!savingMaps) savingMaps = (async () => {
+    const c = await caches.open(MAPS);
+    const urls = ev.data.urls.filter(u => { try { return isMapPic(new URL(u)); } catch (e) { return false; } });
+    for (let i = 0; i < urls.length; i += 4) {
+      await Promise.all(urls.slice(i, i + 4).map(async u => { if (!(await c.match(u))) { try { await mapFetch(u); } catch (e) { /* offline – try again later */ } } }));
+    }
+  })().finally(() => { savingMaps = null; });
+  ev.waitUntil(savingMaps);
+});
+
 self.addEventListener('fetch', (ev) => {
   const req = ev.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (isMapPic(url)) { ev.respondWith(mapFetch(req.url).catch(() => Response.error())); return; }
   if (url.origin !== self.location.origin) return;
   ev.respondWith((async () => {
     const c = await caches.open(CACHE);

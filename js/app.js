@@ -212,6 +212,7 @@
         <h2>Help</h2>
         <p class="muted">New to the program? The illustrated user guide explains building lists, play mode, importing and exporting, and the data editor.</p>
         <a class="btn primary" href="help.html" target="_blank">📖 Open the user guide</a>
+        <a class="btn" href="battlefield.html" style="text-decoration:none">🗺 Battlefield setup</a>
       </section>
     </div>`;
     offlineStatus();
@@ -245,7 +246,7 @@
     try {
       const reg = navigator.serviceWorker && await navigator.serviceWorker.getRegistration();
       if (reg) reg.update().catch(() => {});
-      const list = new Set(['index.html', 'editor.html', 'help.html', 'css/app.css', 'css/editor.css', 'js/engine.js', 'js/listio.js', 'js/app.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js', 'js/live.js', 'data/manifest.js', 'rules/core-rules.js']);
+      const list = new Set(['index.html', 'editor.html', 'help.html', 'battlefield.html', 'css/app.css', 'css/editor.css', 'js/engine.js', 'js/listio.js', 'js/app.js', 'js/play.js', 'js/bsformat.js', 'js/datacheck.js', 'js/editor.js', 'js/live.js', 'js/bfmaps.js', 'js/bflayouts.js', 'data/manifest.js', 'rules/core-rules.js']);
       const man = await (await fetch('data/manifest.js', { cache: 'no-cache' })).text();
       for (const x of man.matchAll(/"file"\s*:\s*"([^"]+)"/g)) list.add('data/' + x[1]);
       const c = await caches.open('novalist-v1');

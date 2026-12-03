@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout editor – NovaList</title>
+<link rel="icon" href="icons/app-192.png">
+<style>
+:root { --bg:#14161b; --panel:#1c1f26; --panel2:#232731; --line:#2e3340; --text:#e6e8ee; --muted:#9aa1b2; --accent:#d4a24c; --accent2:#f0c46a; --bad:#e0574f; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; display: flex; flex-direction: column; }
+a { color: var(--accent2); }
+header { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; color: var(--accent); }
+header .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel2); color: var(--text); font: inherit; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent2); }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn.on { border-color: var(--accent); color: var(--accent2); font-weight: 600; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1408; font-weight: 600; }
+.btn.danger:hover:not(:disabled) { border-color: var(--bad); color: var(--bad); }
+select, input[type=number] { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 7px; font: inherit; }
+input[type=number] { width: 78px; }
+main { flex: 1; display: flex; min-height: 0; }
+#stage { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 8px; overflow: hidden; }
+#board { height: 100%; max-width: 100%; touch-action: none; user-select: none; }
+aside { width: 330px; flex: none; background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+aside h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 6px; }
+.row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.sel-box { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+.keys { font-size: 12.5px; color: var(--muted); margin: 0; padding-left: 16px; }
+.keys b { color: var(--text); }
+.edited { color: var(--accent2); font-weight: 600; }
+label { display: inline-flex; align-items: center; gap: 5px; }
+#status { font-size: 12.5px; color: var(--muted); }
+@media (max-width: 800px) { main { flex-direction: column; } aside { width: auto; border-left: 0; border-top: 1px solid var(--line); } #stage { height: 70vh; flex: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>✏️ Layout editor</h1>
+  <select id="pick"></select>
+  <button class="btn" id="prev" title="Previous layout">◀</button>
+  <button class="btn" id="next" title="Next layout">▶</button>
+  <span id="status"></span>
+  <span class="sp"></span>
+  <button class="btn" id="undo" title="Undo (Ctrl+Z)">↶ Undo</button>
+  <button class="btn" id="redo" title="Redo (Ctrl+Y)">↷ Redo</button>
+  <a class="btn" href="battlefield.html">← Battlefield setup</a>
+</header>
+<main>
+  <div id="stage"><svg id="board" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <aside>
+    <section>
+      <h2>Original layout</h2>
+      <div class="row"><label><input type="checkbox" id="orig" checked> Show it over the drawing</label></div>
+      <div class="row"><span class="muted">See-through</span><input type="range" id="opac" min="0" max="100" value="45" style="flex:1"></div>
+      <div class="muted">The original comes from Wahapedia, so it needs an internet connection. It's only shown here, for lining things up.</div>
+    </section>
+
+    <section>
+      <h2>Selected</h2>
+      <div id="sel" class="sel-box"><span class="muted">Click a piece of terrain, an objective, a marker or an end of the territory line.</span></div>
+    </section>
+
+    <section>
+      <h2>Add</h2>
+      <div class="row">
+        <button class="btn" data-add="L" title="Large ruin footprint 11½&quot; × 7&quot;">11½×7</button>
+        <button class="btn" data-add="M" title="6&quot; × 4&quot;">6×4</button>
+        <button class="btn" data-add="S" title="6&quot; × 2&quot;">6×2</button>
+        <button class="btn" data-add="W" title="10&quot; × 2½&quot;">10×2½</button>
+        <button class="btn" data-add="T" title="Triangle 11½&quot; × 8&quot;">◣</button>
+        <button class="btn" data-add="Tm" title="Triangle, flipped">◤</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn" data-addobj="home-att">🔴 Home</button>
+        <button class="btn" data-addobj="home-def">🔵 Home</button>
+        <button class="btn" data-addobj="central">Central</button>
+        <button class="btn" data-addobj="expansion">Expansion</button>
+      </div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn" data-addmk="eye">👁 Single area</button>
+        <button class="btn" data-addmk="eyeoff">Separate areas</button>
+        <button class="btn" id="addline">Territory line</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>This layout</h2>
+      <div class="row">
+        <button class="btn danger" id="reset">Undo all my changes to this layout</button>
+      </div>
+      <div class="muted" id="editlist" style="margin-top:6px"></div>
+    </section>
+
+    <section>
+      <h2>Save to NovaList</h2>
+      <div class="muted">Your changes are kept in this browser as you work. When you're done, download the updated data file and put it in the NovaList folder as <b>js/bflayouts.js</b> (replacing the old one), then push it as usual.</div>
+      <div class="row" style="margin-top:8px"><button class="btn primary" id="export">⬇ Download bflayouts.js</button></div>
+    </section>
+
+    <section>
+      <h2>Keys</h2>
+      <ul class="keys">
+        <li><b>Drag</b> to move · <b>Arrows</b> nudge ¼" (<b>Shift</b> 1")</li>
+        <li><b>Q</b> / <b>E</b> turn 1° (<b>Shift</b> 5°) · <b>R</b> turn 90°</li>
+        <li><b>T</b> cycle footprint type · <b>M</b> mirrored copy on/off</li>
+        <li><b>Delete</b> remove (a selected corner or point removes just that point) · <b>Esc</b> deselect</li>
+        <li>Click an empty part of a <b>deployment zone</b> to edit its corners · click a <b>wall</b> to edit it</li>
+        <li><b>Ctrl+Z</b> undo · <b>Ctrl+Y</b> redo</li>
+      </ul>
+      <div class="muted" style="margin-top:6px">Most layouts are the same when turned half-way round, so a piece with its <b>mirrored copy</b> on is also drawn turned round the centre – change one and the other follows.</div>
+    </section>
+  </aside>
+</main>
+
+<script src="js/bfmaps.js"></script>
+<script src="js/bflayouts.js"></script>
+<script>
+(function () {
+  'use strict';
+  const W = 44, H = 60, PAD = 3.2;
+  const IMG = 'https://wahapedia.ru/wh40k11ed/img/maps/layouts/';
+  // how the original picture lines up with the board (pixels of the 1535 × 1961 picture)
+  const OX = 180.5, OY = 182, OS = 1173 / 44;
+  const PAIRS = [
+    [1, 'Disruption', 'Disruption'], [4, 'Disruption', 'Priority_Assets'], [7, 'Disruption', 'Reconnaissance'],
+    [10, 'Priority_Assets', 'Priority_Assets'], [13, 'Purge_the_Foe', 'Disruption'], [16, 'Purge_the_Foe', 'Priority_Assets'],
+    [19, 'Purge_the_Foe', 'Purge_the_Foe'], [22, 'Purge_the_Foe', 'Reconnaissance'], [25, 'Reconnaissance', 'Priority_Assets'],
+    [28, 'Reconnaissance', 'Reconnaissance'], [31, 'Take_and_Hold', 'Disruption'], [34, 'Take_and_Hold', 'Priority_Assets'],
+    [37, 'Take_and_Hold', 'Purge_the_Foe'], [40, 'Take_and_Hold', 'Reconnaissance'], [43, 'Take_and_Hold', 'Take_and_Hold'],
+  ];
+  const LAYOUTS = [];
+  PAIRS.forEach(([n, a, b]) => ['A', 'B', 'C'].forEach((L, i) => {
+    const id = String(n + i).padStart(2, '0');
+    LAYOUTS.push({ id, name: `${a.replace(/_/g, ' ')} vs ${b.replace(/_/g, ' ')} – Layout ${L}`, file: `${id}_${a}_vs_${b}_Layout_${L}.png` });
+  }));
+  const SHAPE_ORDER = ['L', 'M', 'S', 'W', 'T', 'Tm'];
+  const SHAPE_NAME = { L: '11½" × 7"', M: '6" × 4"', S: '6" × 2"', W: '10" × 2½"', T: 'Triangle 11½" × 8"', Tm: 'Triangle (flipped)' };
+  const OBJ_NAME = { 'home-att': 'Attacker home objective', 'home-def': 'Defender home objective', central: 'Central objective', expansion: 'Expansion objective' };
+
+  // ---------- saved edits (this browser)
+  const KEY = 'olb.bfedit';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { /* ignore */ } };
+  const original = (id) => BF_LAYOUTS[id];
+  const current = (id) => saved[id] || original(id);
+
+  // ---------- compact <-> working model (inches)
+  const r1 = (v) => Math.round(v * 10);
+  const flat = (pts) => pts.flatMap(([x, y]) => [r1(x), r1(y)]);
+  function toModel(d) {
+    const m = BFMaps.fromCompact('', '', JSON.parse(JSON.stringify(d)));
+    m.objectives = m.objectives.map(o => ({ k: o.t === 'home' ? 'home-' + o.side : o.t, x: o.x, y: o.y }));
+    m.markers = m.markers.map(k => ({ t: k.t, x: k.x, y: k.y }));
+    m.terrain = m.terrain.map(t => Object.assign({}, t, { m: t.m ? 1 : 0, f: t.f || [] }));
+    return m;
+  }
+  function toCompact(m) {
+    return {
+      z: m.zones.map(z => [z.side === 'att' ? 'a' : 'd', flat(z.poly)]),
+      l: m.line ? flat(m.line) : null,
+      o: m.objectives.map(o => [o.k === 'home-att' ? 'ha' : o.k === 'home-def' ? 'hd' : o.k === 'central' ? 'c' : 'e', r1(o.x), r1(o.y)]),
+      mk: m.markers.map(k => [k.t === 'eye' ? 'e' : 'x', r1(k.x), r1(k.y)]),
+      t: m.terrain.map(t => {
+        const f = t.f.map(ff => ff.floor ? [ff.c.toUpperCase(), 0, ...flat(ff.floor)] : ff.box ? [ff.c, 0, ...flat(ff.box)] : [ff.c, Math.max(1, Math.round((ff.w || 0.5) * 10)), ...flat(ff.pts)]);
+        return t.poly ? ['P', flat(t.poly), 0, 0, t.m ? 1 : 0, f] : [t.sh, r1(t.x), r1(t.y), Math.round(t.a * 10) / 10, t.m ? 1 : 0, f];
+      }),
+    };
+  }
+
+  // ---------- state
+  let idx = Math.max(0, LAYOUTS.findIndex(l => l.id === (localStorage.getItem('olb.bfedit.last') || '01')));
+  let M = null, sel = null;            // sel: { kind: 'piece'|'obj'|'mk'|'line', i, end }
+  let undo = [], redo = [];
+  const lay = () => LAYOUTS[idx];
+
+  function load() {
+    M = toModel(current(lay().id)); sel = null; undo = []; redo = [];
+    try { localStorage.setItem('olb.bfedit.last', lay().id); } catch (e) { /* ignore */ }
+    render();
+  }
+  function snapshot() { undo.push(JSON.stringify(M)); if (undo.length > 200) undo.shift(); redo = []; }
+  function commit() {
+    const c = toCompact(M);
+    if (JSON.stringify(c) === JSON.stringify(original(lay().id))) delete saved[lay().id]; else saved[lay().id] = c;
+    persist(); render();
+  }
+  function change(fn) { snapshot(); fn(); commit(); }
+
+  // ---------- geometry helpers
+  const turnP = ([x, y]) => [W - x, H - y];
+  const piecePoly = (t) => t.poly ? t.poly : BFMaps.place(BFMaps.SHAPES[t.sh], t.x, t.y, t.a);
+  const centreOf = (t) => { if (!t.poly) return [t.x, t.y]; let sx = 0, sy = 0; t.poly.forEach(([x, y]) => { sx += x; sy += y; }); return [sx / t.poly.length, sy / t.poly.length]; };
+  function eachPoint(t, fn) {   // every point that belongs to a piece (outline for P, and its features)
+    if (t.poly) t.poly = t.poly.map(fn);
+    t.f.forEach(f => { ['pts', 'box', 'floor'].forEach(k => { if (f[k]) f[k] = f[k].map(fn); }); });
+  }
+  function movePiece(t, dx, dy) {
+    if (!t.poly) { t.x += dx; t.y += dy; }
+    eachPoint(t, ([x, y]) => [x + dx, y + dy]);
+  }
+  function rotatePiece(t, deg) {
+    const [cx, cy] = centreOf(t), a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    if (!t.poly) t.a = ((t.a + deg) % 360 + 360) % 360;
+    eachPoint(t, ([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]);
+  }
+  function svgPoint(ev) {
+    const svg = document.getElementById('board'), p = svg.createSVGPoint();
+    p.x = ev.clientX; p.y = ev.clientY;
+    const q = p.matrixTransform(svg.getScreenCTM().inverse());
+    return [q.x, q.y];
+  }
+  const fx = (n) => Math.round(n * 100) / 100;
+  const pts = (a) => a.map(p => fx(p[0]) + ',' + fx(p[1])).join(' ');
+
+  // ---------- drawing
+  function render() {
+    const l = lay();
+    document.getElementById('pick').value = l.id;
+    const svgStr = BFMaps.svg(Object.assign({}, M, {
+      objectives: M.objectives.map(o => ({ t: o.k.startsWith('home') ? 'home' : o.k, side: o.k === 'home-att' ? 'att' : o.k === 'home-def' ? 'def' : undefined, x: o.x, y: o.y })),
+      markers: M.markers,
+    }), { dims: false });
+    const inner = svgStr.slice(svgStr.indexOf('>') + 1, svgStr.lastIndexOf('</svg>'));
+    const showOrig = document.getElementById('orig').checked, op = document.getElementById('opac').value / 100;
+    let hit = '';
+    // deployment zones (click an empty part of a zone to edit its corners)
+    M.zones.forEach((z, i) => { hit += `<polygon data-k="zone" data-i="${i}" points="${pts(z.poly)}" fill="transparent"/>`; });
+    // terrain pieces (and their turned copies)
+    M.terrain.forEach((t, i) => {
+      const p = piecePoly(t), on = sel && sel.kind === 'piece' && sel.i === i;
+      hit += `<polygon data-k="piece" data-i="${i}" points="${pts(p)}" fill="transparent" stroke="${on ? '#ff3df5' : 'none'}" stroke-width="${on ? 0.35 : 0}" style="cursor:move"/>`;
+      if (t.m) hit += `<polygon data-k="piece" data-i="${i}" data-turn="1" points="${pts(p.map(turnP))}" fill="transparent" stroke="${on ? '#ff3df5' : 'none'}" stroke-width="${on ? 0.25 : 0}" stroke-dasharray="${on ? '.8 .5' : ''}" style="cursor:move"/>`;
+      if (on) { const [cx, cy] = centreOf(t); hit += `<circle cx="${fx(cx)}" cy="${fx(cy)}" r=".35" fill="#ff3df5"/>`; }
+    });
+    // terrain features (walls) – drawn on top of their piece so they can be picked
+    const fsel = (i, j) => sel && sel.kind === 'feat' && sel.i === i && sel.j === j;
+    M.terrain.forEach((t, i) => t.f.forEach((f, j) => {
+      const on = fsel(i, j);
+      const shapes = (P, turn) => {
+        const da = `data-k="feat" data-i="${i}" data-j="${j}"${turn ? ' data-turn="1"' : ''} style="cursor:move"`;
+        if (f.pts) return `<polyline ${da} points="${pts(P(f.pts))}" fill="none" stroke="${on ? 'rgba(255,61,245,.55)' : 'transparent'}" stroke-width="${Math.max(f.w || 0.5, 0.5) + 0.35}" stroke-linecap="square" stroke-linejoin="miter"/>`;
+        const poly = f.box || f.floor;
+        return `<polygon ${da} points="${pts(P(poly))}" fill="${f.box ? 'transparent' : 'none'}" stroke="${on ? '#ff3df5' : 'transparent'}" stroke-width="${f.box ? 0.2 : 0.5}" style="cursor:move;pointer-events:${f.box ? 'all' : 'stroke'}"/>`;
+      };
+      hit += shapes(a => a, false);
+      if (t.m) hit += shapes(a => a.map(turnP), true);
+    }));
+    M.objectives.forEach((o, i) => { const on = sel && sel.kind === 'obj' && sel.i === i; hit += `<circle data-k="obj" data-i="${i}" cx="${fx(o.x)}" cy="${fx(o.y)}" r="1.7" fill="transparent" stroke="${on ? '#ff3df5' : 'none'}" stroke-width=".3" style="cursor:move"/>`; });
+    M.markers.forEach((k, i) => { const on = sel && sel.kind === 'mk' && sel.i === i; hit += `<circle data-k="mk" data-i="${i}" cx="${fx(k.x)}" cy="${fx(k.y)}" r="1.45" fill="transparent" stroke="${on ? '#ff3df5' : 'none'}" stroke-width=".3" style="cursor:move"/>`; });
+    if (M.line) M.line.forEach((p, i) => { const on = sel && sel.kind === 'line' && sel.end === i; hit += `<circle data-k="line" data-end="${i}" cx="${fx(p[0])}" cy="${fx(p[1])}" r="${on ? 1 : 0.8}" fill="${on ? '#ff3df5' : 'rgba(255,61,245,.35)'}" stroke="#fff" stroke-width=".12" style="cursor:move"/>`; });
+    // corner handles for a selected zone or wall
+    if (sel && sel.kind === 'zone') {
+      const z = M.zones[sel.i];
+      z.poly.forEach((q, v) => {
+        const n = z.poly[(v + 1) % z.poly.length];
+        hit += `<circle data-k="zadd" data-i="${sel.i}" data-v="${v}" cx="${fx((q[0] + n[0]) / 2)}" cy="${fx((q[1] + n[1]) / 2)}" r=".45" fill="rgba(255,255,255,.55)" stroke="#333" stroke-width=".08" style="cursor:copy"><title>Click to add a corner here</title></circle>`;
+      });
+      z.poly.forEach((q, v) => { const on = sel.v === v; hit += `<circle data-k="zv" data-i="${sel.i}" data-v="${v}" cx="${fx(q[0])}" cy="${fx(q[1])}" r="${on ? 0.8 : 0.65}" fill="${on ? '#ff3df5' : '#fff'}" stroke="#ff3df5" stroke-width=".15" style="cursor:move"/>`; });
+      hit = hit.replace(`data-k="zone" data-i="${sel.i}" points`, `data-k="zone" data-i="${sel.i}" stroke="#ff3df5" stroke-width=".3" points`);
+    }
+    if (sel && sel.kind === 'feat') {
+      const f = M.terrain[sel.i].f[sel.j], P = f.pts || f.box || f.floor;
+      P.forEach((q, v) => { const on = sel.v === v; hit += `<circle data-k="fv" data-i="${sel.i}" data-j="${sel.j}" data-v="${v}" cx="${fx(q[0])}" cy="${fx(q[1])}" r="${on ? 0.5 : 0.4}" fill="${on ? '#ff3df5' : '#fff'}" stroke="#ff3df5" stroke-width=".12" style="cursor:move"/>`; });
+      if (f.pts) P.slice(0, -1).forEach((q, v) => { const n = P[v + 1]; hit += `<circle data-k="fadd" data-i="${sel.i}" data-j="${sel.j}" data-v="${v}" cx="${fx((q[0] + n[0]) / 2)}" cy="${fx((q[1] + n[1]) / 2)}" r=".3" fill="rgba(255,255,255,.55)" stroke="#333" stroke-width=".06" style="cursor:copy"><title>Click to add a bend here</title></circle>`; });
+    }
+    const orig = showOrig ? `<image href="${IMG}${l.file}" x="${fx(-OX / OS)}" y="${fx(-OY / OS)}" width="${fx(1535 / OS)}" height="${fx(1961 / OS)}" opacity="${op}" style="pointer-events:none" preserveAspectRatio="none"/>` : '';
+    const svg = document.getElementById('board');
+    svg.setAttribute('viewBox', `${-PAD} ${-PAD} ${W + PAD * 2} ${H + PAD * 2}`);
+    svg.innerHTML = `<rect x="${-PAD}" y="${-PAD}" width="${W + PAD * 2}" height="${H + PAD * 2}" fill="#1c1f26" data-k="bg"/>${inner}${orig}<g>${hit}</g>`;
+    // side panel
+    const ed = !!saved[l.id];
+    document.getElementById('status').innerHTML = `no. ${l.id} · ${l.name}${ed ? ' · <span class="edited">edited</span>' : ''}`;
+    document.getElementById('undo').disabled = !undo.length;
+    document.getElementById('redo').disabled = !redo.length;
+    document.getElementById('reset').disabled = !ed;
+    const list = Object.keys(saved).sort();
+    document.getElementById('editlist').innerHTML = list.length ? `Edited on this device: ${list.map(id => `<a href="#" data-go="${id}">${id}</a>`).join(', ')}` : 'No layouts edited on this device yet.';
+    document.getElementById('addline').disabled = !!M.line;
+    renderSel();
+  }
+  function num(id, v, step) { return `<input type="number" id="${id}" value="${fx(v)}" step="${step}">`; }
+  function renderSel() {
+    const box = document.getElementById('sel');
+    if (!sel) { box.innerHTML = '<span class="muted">Click a piece of terrain, an objective, a marker or an end of the territory line.</span>'; return; }
+    if (sel.kind === 'piece') {
+      const t = M.terrain[sel.i], [cx, cy] = centreOf(t);
+      box.innerHTML = `<div style="margin-bottom:8px"><b>${t.poly ? 'Outline (not a standard footprint)' : SHAPE_NAME[t.sh]}</b></div>
+        ${t.poly ? '' : `<div class="row" style="margin-bottom:8px">${SHAPE_ORDER.map(s => `<button class="btn ${t.sh === s ? 'on' : ''}" data-shape="${s}" title="${SHAPE_NAME[s]}">${{ L: '11½×7', M: '6×4', S: '6×2', W: '10×2½', T: '◣', Tm: '◤' }[s]}</button>`).join('')}</div>`}
+        <div class="row" style="margin-bottom:6px">x ${num('px', cx, 0.25)} y ${num('py', cy, 0.25)}</div>
+        ${t.poly ? '' : `<div class="row" style="margin-bottom:6px">angle ${num('pa', t.a, 1)}° <button class="btn" data-rot="-90">↺ 90°</button><button class="btn" data-rot="90">↻ 90°</button></div>`}
+        <div class="row" style="margin-bottom:8px"><label><input type="checkbox" id="pm" ${t.m ? 'checked' : ''}> Mirrored copy (turned round the centre)</label></div>
+        <div class="row" style="margin-bottom:8px"><span class="muted">${t.f.length} terrain feature${t.f.length === 1 ? '' : 's'} – click one on the board to edit it</span></div>
+        <div class="row" style="margin-bottom:8px"><button class="btn" data-addf="g">+ Dense wall</button><button class="btn" data-addf="y">+ Light wall</button><button class="btn" data-addf="gb">+ Dense block</button></div>
+        <div class="row">${t.f.length ? '<button class="btn" id="clearf">Remove all features</button>' : ''}<button class="btn danger" id="del">🗑 Delete piece</button></div>`;
+    } else if (sel.kind === 'obj') {
+      const o = M.objectives[sel.i];
+      box.innerHTML = `<div class="row" style="margin-bottom:8px"><select id="ok">${Object.entries(OBJ_NAME).map(([k, n]) => `<option value="${k}" ${o.k === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+        <div class="row" style="margin-bottom:8px">x ${num('ox', o.x, 0.25)} y ${num('oy', o.y, 0.25)}</div>
+        <div class="row"><button class="btn" id="twin">Add one turned round the centre</button><button class="btn danger" id="del">🗑 Delete</button></div>`;
+    } else if (sel.kind === 'mk') {
+      const k = M.markers[sel.i];
+      box.innerHTML = `<div class="row" style="margin-bottom:8px"><select id="mkt"><option value="eye" ${k.t === 'eye' ? 'selected' : ''}>Single terrain area</option><option value="eyeoff" ${k.t === 'eyeoff' ? 'selected' : ''}>Separate terrain areas</option></select></div>
+        <div class="row" style="margin-bottom:8px">x ${num('ox', k.x, 0.25)} y ${num('oy', k.y, 0.25)}</div>
+        <div class="row"><button class="btn" id="twin">Add one turned round the centre</button><button class="btn danger" id="del">🗑 Delete</button></div>`;
+    } else if (sel.kind === 'zone') {
+      const z = M.zones[sel.i], other = M.zones.find(o => o !== z);
+      const v = sel.v != null ? z.poly[sel.v] : null;
+      box.innerHTML = `<div style="margin-bottom:8px"><b>${z.side === 'att' ? 'Attacker' : 'Defender'}'s deployment zone</b> – ${z.poly.length} corners</div>
+        <div class="muted" style="margin-bottom:8px">Drag a corner (white dot). Click a grey dot on an edge to add a corner there. Select a corner and press Delete to remove it.</div>
+        ${v ? `<div class="row" style="margin-bottom:8px">corner ${sel.v + 1}: x ${num('zx', v[0], 0.25)} y ${num('zy', v[1], 0.25)}</div>` : ''}
+        <div class="row">${v ? '<button class="btn danger" id="del">🗑 Remove corner</button>' : ''}${other ? `<button class="btn" id="zcopy">Make the ${other.side === 'att' ? 'Attacker' : 'Defender'}'s zone match this one (turned round)</button>` : ''}</div>`;
+    } else if (sel.kind === 'feat') {
+      const t = M.terrain[sel.i], f = t.f[sel.j], v = sel.v != null ? (f.pts || f.box || f.floor)[sel.v] : null;
+      const kind = f.pts ? 'line' : f.box ? 'box' : 'floor';
+      box.innerHTML = `<div style="margin-bottom:8px"><b>Terrain feature</b> <span class="muted">(belongs to the selected piece – moves and turns with it)</span></div>
+        <div class="row" style="margin-bottom:8px"><button class="btn ${f.c === 'g' ? 'on' : ''}" data-fc="g">Dense (green)</button><button class="btn ${f.c === 'y' ? 'on' : ''}" data-fc="y">Light (yellow)</button></div>
+        <div class="row" style="margin-bottom:8px"><button class="btn ${kind === 'line' ? 'on' : ''}" data-fk="line">Wall line</button><button class="btn ${kind === 'box' ? 'on' : ''}" data-fk="box">Solid block</button><button class="btn ${kind === 'floor' ? 'on' : ''}" data-fk="floor">See-through area</button></div>
+        ${f.pts ? `<div class="row" style="margin-bottom:8px">thickness ${num('fw', f.w || 0.5, 0.1)}"</div>` : ''}
+        <div class="muted" style="margin-bottom:8px">Drag the wall to move it, or drag a white dot to move one end or corner.${f.pts ? ' Click a grey dot to add a bend.' : ''} Select a dot and press Delete to remove that point.</div>
+        ${v ? `<div class="row" style="margin-bottom:8px">point ${sel.v + 1}: x ${num('fx', v[0], 0.25)} y ${num('fy', v[1], 0.25)}</div>` : ''}
+        <div class="row">${v ? '<button class="btn" id="delpt">Remove point</button>' : ''}<button class="btn" id="backpiece">← Its piece</button><button class="btn danger" id="del">🗑 Delete feature</button></div>`;
+    } else if (sel.kind === 'line') {
+      const p = M.line[sel.end];
+      box.innerHTML = `<div style="margin-bottom:8px"><b>Territory line</b> – end ${sel.end + 1}</div>
+        <div class="row" style="margin-bottom:8px">x ${num('ox', p[0], 0.25)} y ${num('oy', p[1], 0.25)}</div>
+        <div class="row"><button class="btn danger" id="del">🗑 Remove the line</button></div>`;
+    }
+  }
+
+  // ---------- dragging
+  let drag = null;
+  const board = document.getElementById('board');
+  board.addEventListener('pointerdown', (ev) => {
+    const el = ev.target.closest('[data-k]'); if (!el) return;
+    const k = el.dataset.k;
+    if (k === 'bg') { sel = null; render(); return; }
+    if (k === 'piece') sel = { kind: 'piece', i: +el.dataset.i };
+    else if (k === 'obj') sel = { kind: 'obj', i: +el.dataset.i };
+    else if (k === 'mk') sel = { kind: 'mk', i: +el.dataset.i };
+    else if (k === 'line') sel = { kind: 'line', end: +el.dataset.end };
+    else if (k === 'zone') sel = { kind: 'zone', i: +el.dataset.i, v: null };
+    else if (k === 'zv') sel = { kind: 'zone', i: +el.dataset.i, v: +el.dataset.v };
+    else if (k === 'feat') sel = { kind: 'feat', i: +el.dataset.i, j: +el.dataset.j, v: null };
+    else if (k === 'fv') sel = { kind: 'feat', i: +el.dataset.i, j: +el.dataset.j, v: +el.dataset.v };
+    else if (k === 'zadd' || k === 'fadd') {
+      const i = +el.dataset.i, v = +el.dataset.v;
+      change(() => {
+        const P = k === 'zadd' ? M.zones[i].poly : M.terrain[i].f[+el.dataset.j].pts, q = P[v], n = P[(v + 1) % P.length];
+        P.splice(v + 1, 0, [(q[0] + n[0]) / 2, (q[1] + n[1]) / 2]);
+        sel = k === 'zadd' ? { kind: 'zone', i, v: v + 1 } : { kind: 'feat', i, j: +el.dataset.j, v: v + 1 };
+      });
+      ev.preventDefault(); return;
+    }
+    else return;
+    if (k === 'zone') { render(); ev.preventDefault(); return; }
+    drag = { start: svgPoint(ev), last: svgPoint(ev), turned: el.dataset.turn === '1', moved: false, snap: JSON.stringify(M) };
+    board.setPointerCapture(ev.pointerId);
+    render(); ev.preventDefault();
+  });
+  board.addEventListener('pointermove', (ev) => {
+    if (!drag) return;
+    const p = svgPoint(ev); let dx = p[0] - drag.last[0], dy = p[1] - drag.last[1];
+    if (!drag.moved && Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 0.15) return;
+    drag.moved = true; drag.last = p;
+    if (drag.turned) { dx = -dx; dy = -dy; }
+    applyMove(dx, dy); render();
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    if (drag.moved) { undo.push(drag.snap); redo = []; snapAfterDrag(); commit(); }
+    drag = null;
+  };
+  board.addEventListener('pointerup', endDrag);
+  board.addEventListener('pointercancel', endDrag);
+  function applyMove(dx, dy) {
+    if (!sel) return;
+    if (sel.kind === 'piece') movePiece(M.terrain[sel.i], dx, dy);
+    else if (sel.kind === 'obj') { const o = M.objectives[sel.i]; o.x += dx; o.y += dy; }
+    else if (sel.kind === 'mk') { const o = M.markers[sel.i]; o.x += dx; o.y += dy; }
+    else if (sel.kind === 'line') { const p = M.line[sel.end]; p[0] += dx; p[1] += dy; }
+    else if (sel.kind === 'zone') {
+      const P = M.zones[sel.i].poly;
+      if (sel.v != null) { P[sel.v][0] += dx; P[sel.v][1] += dy; } else P.forEach(q => { q[0] += dx; q[1] += dy; });
+    } else if (sel.kind === 'feat') {
+      const f = M.terrain[sel.i].f[sel.j], P = f.pts || f.box || f.floor;
+      if (sel.v != null) { P[sel.v][0] += dx; P[sel.v][1] += dy; } else P.forEach(q => { q[0] += dx; q[1] += dy; });
+    }
+  }
+  // keep things to a tenth of an inch, and line ends on the board edge
+  function snapAfterDrag() {
+    if (sel && sel.kind === 'zone') M.zones[sel.i].poly.forEach(q => { q[0] = Math.min(W, Math.max(0, q[0])); q[1] = Math.min(H, Math.max(0, q[1])); if (q[0] < 0.4) q[0] = 0; if (q[0] > W - 0.4) q[0] = W; if (q[1] < 0.4) q[1] = 0; if (q[1] > H - 0.4) q[1] = H; });
+    if (sel && sel.kind === 'line') { const p = M.line[sel.end]; p[0] = Math.min(W, Math.max(0, p[0])); p[1] = Math.min(H, Math.max(0, p[1])); if (p[0] < 0.4) p[0] = 0; if (p[0] > W - 0.4) p[0] = W; if (p[1] < 0.4) p[1] = 0; if (p[1] > H - 0.4) p[1] = H; }
+  }
+
+  // ---------- panel actions
+  document.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button, a[data-go]'); if (!b) return;
+    if (b.dataset.go) { ev.preventDefault(); idx = LAYOUTS.findIndex(l => l.id === b.dataset.go); load(); return; }
+    if (b.id === 'prev') { idx = (idx + LAYOUTS.length - 1) % LAYOUTS.length; load(); return; }
+    if (b.id === 'next') { idx = (idx + 1) % LAYOUTS.length; load(); return; }
+    if (b.id === 'undo') { doUndo(); return; }
+    if (b.id === 'redo') { doRedo(); return; }
+    if (b.id === 'reset') { if (confirmReset()) { delete saved[lay().id]; persist(); load(); } return; }
+    if (b.id === 'export') { exportFile(); return; }
+    if (b.dataset.add) { change(() => { M.terrain.push({ sh: b.dataset.add, x: 22, y: 30, a: 0, m: 1, f: [] }); sel = { kind: 'piece', i: M.terrain.length - 1 }; }); return; }
+    if (b.dataset.addobj) { change(() => { M.objectives.push({ k: b.dataset.addobj, x: 22, y: 30 }); sel = { kind: 'obj', i: M.objectives.length - 1 }; }); return; }
+    if (b.dataset.addmk) { change(() => { M.markers.push({ t: b.dataset.addmk, x: 22, y: 30 }); sel = { kind: 'mk', i: M.markers.length - 1 }; }); return; }
+    if (b.id === 'addline') { change(() => { M.line = [[22, 0], [22, 60]]; sel = { kind: 'line', end: 0 }; }); return; }
+    if (!sel) return;
+    if (b.dataset.shape) { change(() => { M.terrain[sel.i].sh = b.dataset.shape; }); return; }
+    if (b.dataset.rot) { change(() => rotatePiece(M.terrain[sel.i], +b.dataset.rot)); return; }
+    if (b.id === 'clearf') { change(() => { M.terrain[sel.i].f = []; }); return; }
+    if (b.id === 'twin') { change(() => { const list = sel.kind === 'obj' ? M.objectives : M.markers, o = list[sel.i]; const tw = Object.assign({}, o, { x: W - o.x, y: H - o.y }); if (tw.k === 'home-att') tw.k = 'home-def'; else if (tw.k === 'home-def') tw.k = 'home-att'; list.push(tw); sel = { kind: sel.kind, i: list.length - 1 }; }); return; }
+    if (b.id === 'del') { deleteSel(); return; }
+    if (b.dataset.addf) { change(() => { const t = M.terrain[sel.i], [cx, cy] = centreOf(t), a = (t.a || 0) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); const R = (u, v) => [cx + u * c - v * s, cy + u * s + v * c];
+      const col = b.dataset.addf[0];
+      t.f.push(b.dataset.addf === 'gb' ? { c: 'g', box: [R(-1, -1), R(1, -1), R(1, 1), R(-1, 1)] } : { c: col, w: col === 'g' ? 0.6 : 0.42, pts: [R(-1.5, -1), R(1, -1), R(1, 1.5)] });
+      sel = { kind: 'feat', i: sel.i, j: t.f.length - 1, v: null }; }); return; }
+    if (b.id === 'backpiece') { sel = { kind: 'piece', i: sel.i }; render(); return; }
+    if (b.id === 'delpt') { change(() => { const f = M.terrain[sel.i].f[sel.j], P = f.pts || f.box || f.floor; if (P.length > (f.pts ? 2 : 3)) { P.splice(sel.v, 1); sel.v = null; } }); return; }
+    if (b.dataset.fc) { change(() => { const f = M.terrain[sel.i].f[sel.j]; f.c = b.dataset.fc; if (f.pts) f.w = f.c === 'g' ? Math.max(f.w || 0.6, 0.5) : Math.min(f.w || 0.42, 0.5); }); return; }
+    if (b.dataset.fk) { change(() => { const t = M.terrain[sel.i], f = t.f[sel.j], P = (f.pts || f.box || f.floor).map(q => q.slice());
+      let poly = P; if (f.pts && b.dataset.fk !== 'line') { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; P.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); poly = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
+      const nf = { c: f.c }; if (b.dataset.fk === 'line') { nf.pts = P; nf.w = f.c === 'g' ? 0.6 : 0.42; } else if (b.dataset.fk === 'box') nf.box = poly; else nf.floor = poly;
+      t.f[sel.j] = nf; sel.v = null; }); return; }
+    if (b.id === 'zcopy') { change(() => { const z = M.zones[sel.i], o = M.zones.find(q => q !== z); o.poly = z.poly.map(turnP); }); return; }
+  });
+  function confirmReset() { return window.confirm(`Throw away all your changes to layout no. ${lay().id} and go back to the drawing NovaList came with?`); }
+  function deleteSel() {
+    if (!sel) return;
+    change(() => {
+      if (sel.kind === 'piece') M.terrain.splice(sel.i, 1);
+      else if (sel.kind === 'obj') M.objectives.splice(sel.i, 1);
+      else if (sel.kind === 'mk') M.markers.splice(sel.i, 1);
+      else if (sel.kind === 'line') M.line = null;
+      else if (sel.kind === 'zone') { if (sel.v == null || M.zones[sel.i].poly.length <= 3) return; M.zones[sel.i].poly.splice(sel.v, 1); sel = { kind: 'zone', i: sel.i, v: null }; return; }
+      else if (sel.kind === 'feat') { M.terrain[sel.i].f.splice(sel.j, 1); sel = { kind: 'piece', i: sel.i }; return; }
+      sel = null;
+    });
+  }
+  document.addEventListener('change', (ev) => {
+    const el = ev.target;
+    if (el.id === 'pick') { idx = LAYOUTS.findIndex(l => l.id === el.value); load(); return; }
+    if (el.id === 'orig' || el.id === 'opac') { render(); return; }
+    if (!sel) return;
+    const v = parseFloat(el.value);
+    if (sel.kind === 'piece') {
+      const t = M.terrain[sel.i];
+      if (el.id === 'pm') change(() => { t.m = el.checked ? 1 : 0; });
+      else if ((el.id === 'px' || el.id === 'py') && isFinite(v)) change(() => { const [cx, cy] = centreOf(t); movePiece(t, el.id === 'px' ? v - cx : 0, el.id === 'py' ? v - cy : 0); });
+      else if (el.id === 'pa' && isFinite(v)) change(() => rotatePiece(t, v - t.a));
+    } else if (sel.kind === 'obj' || sel.kind === 'mk') {
+      const o = (sel.kind === 'obj' ? M.objectives : M.markers)[sel.i];
+      if (el.id === 'ok') change(() => { o.k = el.value; });
+      else if (el.id === 'mkt') change(() => { o.t = el.value; });
+      else if ((el.id === 'ox' || el.id === 'oy') && isFinite(v)) change(() => { o[el.id === 'ox' ? 'x' : 'y'] = v; });
+    } else if (sel.kind === 'zone' && sel.v != null && (el.id === 'zx' || el.id === 'zy') && isFinite(v)) {
+      change(() => { M.zones[sel.i].poly[sel.v][el.id === 'zx' ? 0 : 1] = v; });
+    } else if (sel.kind === 'feat') {
+      const f = M.terrain[sel.i].f[sel.j];
+      if (el.id === 'fw' && isFinite(v)) change(() => { f.w = Math.max(0.1, Math.min(2, v)); });
+      else if ((el.id === 'fx' || el.id === 'fy') && isFinite(v) && sel.v != null) change(() => { (f.pts || f.box || f.floor)[sel.v][el.id === 'fx' ? 0 : 1] = v; });
+    } else if (sel.kind === 'line' && (el.id === 'ox' || el.id === 'oy') && isFinite(v)) {
+      change(() => { M.line[sel.end][el.id === 'ox' ? 0 : 1] = v; });
+    }
+  });
+  document.getElementById('opac').addEventListener('input', render);
+  function doUndo() { if (!undo.length) return; redo.push(JSON.stringify(M)); M = JSON.parse(undo.pop()); sel = null; commit(); }
+  function doRedo() { if (!redo.length) return; undo.push(JSON.stringify(M)); M = JSON.parse(redo.pop()); sel = null; commit(); }
+
+  // ---------- keyboard
+  document.addEventListener('keydown', (ev) => {
+    if (/^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName) && ev.target.type !== 'checkbox' && ev.target.type !== 'range') return;
+    const k = ev.key;
+    if ((ev.ctrlKey || ev.metaKey) && (k === 'z' || k === 'Z')) { ev.preventDefault(); ev.shiftKey ? doRedo() : doUndo(); return; }
+    if ((ev.ctrlKey || ev.metaKey) && (k === 'y' || k === 'Y')) { ev.preventDefault(); doRedo(); return; }
+    if (k === 'Escape') { sel = null; render(); return; }
+    if (!sel) return;
+    const step = ev.shiftKey ? 1 : 0.25;
+    const arrows = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+    if (arrows[k]) { ev.preventDefault(); change(() => applyMove(...arrows[k])); return; }
+    if (k === 'Delete' || k === 'Backspace') { ev.preventDefault(); deleteSel(); return; }
+    if (sel.kind !== 'piece') return;
+    const t = M.terrain[sel.i];
+    if (k === 'q' || k === 'Q') change(() => rotatePiece(t, ev.shiftKey ? -5 : -1));
+    else if (k === 'e' || k === 'E') change(() => rotatePiece(t, ev.shiftKey ? 5 : 1));
+    else if (k === 'r' || k === 'R') change(() => rotatePiece(t, 90));
+    else if ((k === 't' || k === 'T') && !t.poly) change(() => { t.sh = SHAPE_ORDER[(SHAPE_ORDER.indexOf(t.sh) + 1) % SHAPE_ORDER.length]; });
+    else if (k === 'm' || k === 'M') change(() => { t.m = t.m ? 0 : 1; });
+  });
+
+  // ---------- export the whole data file (every layout, with this device's changes)
+  function exportFile() {
+    const all = Object.assign({}, BF_LAYOUTS, saved);
+    const head = (document.currentScript && '') || '';
+    let out = `/* NovaList's own drawings of the recommended battlefield layouts (Chapter Approved 2026–27 Mission Deck), by layout number 01–45.
+ * Measured from the published layouts; drawn by js/bfmaps.js (BFMaps.fromCompact). Values are tenths of an inch on the 44" × 60" battlefield.
+ * z: deployment zones (a = Attacker, d = Defender) · l: territory line · o: objectives (ha/hd home, c central, e expansion) · mk: e = Single terrain area, x = Separate terrain areas
+ * t: terrain [footprint L/M/S/W/T/Tm (or P = outline), x, y, angle, drawn twice (turned half-way round), features [g Dense / y Light, width (0 = filled box), points…]]
+ * Edited with layout-editor.html on ${new Date().toISOString().slice(0, 10)}. */
+window.BF_LAYOUTS = {
+`;
+    out += Object.keys(all).sort().map(k => JSON.stringify(k) + ':' + JSON.stringify(all[k])).join(',\n') + '\n};\n' + head;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([out], { type: 'text/javascript' }));
+    a.download = 'bflayouts.js'; document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  }
+
+  // ---------- start
+  document.getElementById('pick').innerHTML = LAYOUTS.map(l => `<option value="${l.id}">${l.id} · ${l.name}</option>`).join('');
+  try { const q = new URLSearchParams(location.search).get('n'); if (q) { const i = LAYOUTS.findIndex(l => l.id === q.padStart(2, '0')); if (i >= 0) idx = i; } } catch (e) { /* ignore */ }
+  load();
+})();
+</script>
+</body>
+</html>

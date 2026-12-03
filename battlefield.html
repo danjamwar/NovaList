@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battlefield setup – NovaList</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/app-192.png">
+<style>
+:root { --bg:#14161b; --panel:#1c1f26; --panel2:#232731; --line:#2e3340; --text:#e6e8ee; --muted:#9aa1b2; --accent:#d4a24c; --accent2:#f0c46a; --good:#4caf7a; --bad:#e0574f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+a { color: var(--accent2); }
+header { display: flex; align-items: center; gap: 12px; padding: 10px 18px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+header h1 { font-size: 18px; margin: 0; color: var(--accent); }
+header .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel2); color: var(--text); font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; }
+.btn:hover { border-color: var(--accent); color: var(--accent2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1408; font-weight: 600; }
+.btn.primary:hover { background: var(--accent2); color: #1a1408; }
+main { max-width: 1200px; margin: 0 auto; padding: 18px 18px 60px; }
+.intro { color: var(--muted); margin: 0 0 14px; }
+.pick { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.pick h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+.vs { align-self: center; font-weight: 700; color: var(--muted); font-size: 18px; padding-top: 22px; }
+.fds { display: flex; flex-wrap: wrap; gap: 6px; }
+.fd { display: flex; align-items: center; gap: 7px; padding: 6px 10px 6px 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); color: var(--text); cursor: pointer; font: inherit; font-size: 14px; }
+.fd img { width: 26px; height: 26px; object-fit: contain; }
+.fd.on { border-color: var(--accent); color: var(--accent2); font-weight: 600; box-shadow: 0 0 0 1px var(--accent) inset; }
+.tabs { display: flex; gap: 6px; margin: 18px 0 10px; flex-wrap: wrap; align-items: center; }
+.tab { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); color: var(--text); cursor: pointer; font: inherit; font-size: 14px; }
+.tab.on { border-color: var(--accent); color: var(--accent2); font-weight: 600; }
+.tabs .sp { flex: 1; }
+.note { color: var(--muted); font-size: 13.5px; margin: 4px 0 12px; }
+.grid { display: grid; gap: 14px; }
+.grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid.six { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.map { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; transition: box-shadow .2s, border-color .2s; }
+.map.pickd { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.map h3 { margin: 0; font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.map h3 .tag { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #1a1408; background: var(--accent); border-radius: 4px; padding: 1px 6px; }
+.map a.img { display: block; background: #0d0f13; border-radius: 6px; overflow: hidden; min-height: 120px; position: relative; }
+.map img { display: block; width: 100%; height: auto; }
+.map .fail { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 14px; color: var(--muted); font-size: 13px; }
+.bfmap { width: 100%; height: auto; display: block; border-radius: 6px; }
+.map h3 .num { color: var(--muted); font-weight: 400; font-size: 13px; }
+.map .orig { font-size: 12.5px; color: var(--muted); }
+.bf-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 4px 0 12px; font-size: 13px; color: var(--muted); }
+.bf-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.credit { margin-top: 22px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 10px; }
+.empty { color: var(--muted); padding: 30px 0; text-align: center; }
+.offline { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.offline .ok { color: #a7e8c3; font-weight: 600; }
+.offline .muted { color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .grid.three, .grid.six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .pick { grid-template-columns: 1fr; } .vs { padding: 0; text-align: center; }
+  .grid.three, .grid.six { grid-template-columns: 1fr; }
+  header h1 { font-size: 16px; } main { padding: 12px 10px 50px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🗺 Battlefield setup</h1><span class="sp"></span>
+  <a class="btn" href="index.html">← Back to NovaList</a>
+</header>
+<main>
+  <p class="intro">Pick both players' <b>Force Disposition</b> to see the suggested battlefields for that pairing from the Chapter Approved 2026–27 Mission Deck: the <b>recommended layouts</b>, or the <b>Deployment cards</b> for a custom battlefield.</p>
+
+  <section class="pick">
+    <div><h2>You</h2><div class="fds" id="fd-a"></div></div>
+    <div class="vs">vs</div>
+    <div><h2>Opponent</h2><div class="fds" id="fd-b"></div></div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab" data-mode="rec">Recommended layout (GW app)</button>
+    <button class="tab" data-mode="custom">Custom (Deployment card)</button>
+    <span class="sp"></span>
+    <button class="btn primary" id="random">🎲 Random</button>
+  </div>
+  <div id="out"></div>
+
+  <div class="offline" id="offline"></div>
+  <p class="credit">The recommended layouts are unofficial diagrams drawn by NovaList from the Chapter Approved 2026–27 Mission Deck – not endorsed by Games Workshop, so check the official layout when in doubt
+    (<a href="https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/" target="_blank" rel="noopener">Wahapedia – Mission Deck 2026-27</a>).
+    The Deployment card pictures © Games Workshop are shown from Wahapedia; each device keeps the ones it has loaded so they also work offline.</p>
+</main>
+
+<script src="js/bfmaps.js"></script>
+<script src="js/bflayouts.js"></script>
+<script>
+(function () {
+  'use strict';
+  const IMG = 'https://wahapedia.ru/wh40k11ed/img/maps/';
+  // the five Force Dispositions (icons are NovaList's own, in icons/)
+  const FD = [
+    { k: 'Take_and_Hold', name: 'Take and Hold', icon: 'TakeAndHold' },
+    { k: 'Purge_the_Foe', name: 'Purge the Foe', icon: 'PurgeTheFoe' },
+    { k: 'Disruption', name: 'Disruption', icon: 'Disruption' },
+    { k: 'Reconnaissance', name: 'Reconnaissance', icon: 'Reconnaissance' },
+    { k: 'Priority_Assets', name: 'Priority Assets', icon: 'PriorityAssets' },
+  ];
+  // the GW app's recommended layouts: each pairing has Layouts A, B and C (numbered 1–45 on Wahapedia)
+  const PAIRS = [
+    [1, 'Disruption', 'Disruption'], [4, 'Disruption', 'Priority_Assets'], [7, 'Disruption', 'Reconnaissance'],
+    [10, 'Priority_Assets', 'Priority_Assets'], [13, 'Purge_the_Foe', 'Disruption'], [16, 'Purge_the_Foe', 'Priority_Assets'],
+    [19, 'Purge_the_Foe', 'Purge_the_Foe'], [22, 'Purge_the_Foe', 'Reconnaissance'], [25, 'Reconnaissance', 'Priority_Assets'],
+    [28, 'Reconnaissance', 'Reconnaissance'], [31, 'Take_and_Hold', 'Disruption'], [34, 'Take_and_Hold', 'Priority_Assets'],
+    [37, 'Take_and_Hold', 'Purge_the_Foe'], [40, 'Take_and_Hold', 'Reconnaissance'], [43, 'Take_and_Hold', 'Take_and_Hold'],
+  ];
+  // Deployment cards for a custom battlefield
+  const DEPLOY = [
+    ['TippingPoint', 'Tipping Point'], ['SweepingEngagement', 'Sweeping Engagement'], ['SearchAndDestroy', 'Search and Destroy'],
+    ['HammerAndAnvil', 'Hammer and Anvil'], ['DawnOfWar', 'Dawn of War'], ['CrucibleOfBattle', 'Crucible of Battle'],
+  ];
+  const nameOf = (k) => (FD.find(f => f.k === k) || {}).name || k;
+  const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // remember the last choices on this device
+  let st = { a: null, b: null, mode: 'rec', pick: null };
+  try { Object.assign(st, JSON.parse(localStorage.getItem('olb.battlefield') || '{}')); } catch (e) { /* ignore */ }
+  // ?a=Take_and_Hold&b=Disruption opens a pairing directly (for linking from play mode later)
+  try { const q = new URLSearchParams(location.search); if (q.get('a')) st.a = q.get('a'); if (q.get('b')) st.b = q.get('b'); } catch (e) { /* ignore */ }
+  const save = () => { try { localStorage.setItem('olb.battlefield', JSON.stringify(st)); } catch (e) { /* ignore */ } };
+
+  function pairFor(a, b) { return PAIRS.find(p => (p[1] === a && p[2] === b) || (p[1] === b && p[2] === a)); }
+  function card(title, src, tag, picked) {
+    return `<div class="map ${picked ? 'pickd' : ''}"><h3><span>${esc(title)}</span>${tag ? `<span class="tag">${tag}</span>` : ''}</h3>
+      <a class="img" href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(title)}" loading="lazy"
+        onerror="this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<div class=&quot;fail&quot;>Couldn\\'t load this picture – it comes from Wahapedia, so it needs an internet connection.</div>')"></a></div>`;
+  }
+  // a recommended layout drawn by NovaList (js/bflayouts.js); falls back to the Wahapedia picture
+  function drawn(p, L, i) {
+    const id = String(p[0] + i).padStart(2, '0'), src = `${IMG}layouts/${id}_${p[1]}_vs_${p[2]}_Layout_${L}.png`;
+    const d = window.BF_LAYOUTS && BF_LAYOUTS[id];
+    if (!d || !window.BFMaps) return card(`Layout ${L}`, src, st.pick === L ? 'PICKED' : '', st.pick === L);
+    const m = BFMaps.fromCompact(id, `${nameOf(p[1])} vs ${nameOf(p[2])} – Layout ${L}`, d);
+    return `<div class="map ${st.pick === L ? 'pickd' : ''}"><h3><span>Layout ${L} <span class="num">· no. ${id}</span></span>${st.pick === L ? '<span class="tag">PICKED</span>' : ''}</h3>
+      ${BFMaps.svg(m, { dims: false })}<div class="orig"><a href="${src}" target="_blank" rel="noopener">Compare with the original ↗</a> · <a href="layout-editor.html?n=${id}">✏️ Edit</a></div></div>`;
+  }
+  function render() {
+    for (const side of ['a', 'b']) {
+      document.getElementById('fd-' + side).innerHTML = FD.map(f => `<button class="fd ${st[side] === f.k ? 'on' : ''}" data-side="${side}" data-k="${f.k}"><img src="icons/${f.icon}.png" alt="">${esc(f.name)}</button>`).join('');
+    }
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.mode === st.mode));
+    const out = document.getElementById('out');
+    if (st.mode === 'rec') {
+      if (!st.a || !st.b) { out.innerHTML = '<p class="empty">Pick both Force Dispositions above to see the recommended layouts.</p>'; return; }
+      const p = pairFor(st.a, st.b);
+      if (!p) { out.innerHTML = '<p class="empty">No recommended layouts found for that pairing.</p>'; return; }
+      out.innerHTML = `<p class="note">${esc(nameOf(p[1]))} vs ${esc(nameOf(p[2]))} – one of these three layouts is suggested. Agree on one with your opponent, or press 🎲 Random. Red is the Attacker, blue the Defender; each grid square is 1".</p>
+        ${window.BFMaps ? BFMaps.legend() : ''}
+        <div class="grid three">${['A', 'B', 'C'].map((L, i) => drawn(p, L, i)).join('')}</div>`;
+    } else {
+      out.innerHTML = `<p class="note">For a custom battlefield, use one of the six Deployment cards (drawn at random) and set up terrain as the mission sequence describes.</p>
+        <div class="grid six">${DEPLOY.map(([f, n]) => card(n, `${IMG}cards/CA7_${f}.png`, st.pick === f ? 'PICKED' : '', st.pick === f)).join('')}</div>`;
+    }
+  }
+  document.addEventListener('click', (ev) => {
+    const fd = ev.target.closest('.fd');
+    if (fd) { st[fd.dataset.side] = fd.dataset.k; st.pick = null; save(); render(); return; }
+    const tab = ev.target.closest('.tab');
+    if (tab) { st.mode = tab.dataset.mode; st.pick = null; save(); render(); return; }
+    if (ev.target.closest('#random')) {
+      if (st.mode === 'rec') {
+        if (!st.a || !st.b) { document.getElementById('out').innerHTML = '<p class="empty">Pick both Force Dispositions first.</p>'; return; }
+        st.pick = ['A', 'B', 'C'][Math.floor(Math.random() * 3)];
+      } else st.pick = DEPLOY[Math.floor(Math.random() * DEPLOY.length)][0];
+      save(); render();
+      const el = document.querySelector('.map.pickd'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+  render();
+
+  // ---- keep the pictures on this device for offline use (website version: the service worker stores them)
+  const MAPS = 'novalist-maps-v1';
+  const ALL = [];
+  DEPLOY.forEach(([f]) => ALL.push(`${IMG}cards/CA7_${f}.png`));
+  const box = document.getElementById('offline');
+  async function savedCount() {
+    try { const c = await caches.open(MAPS); const have = new Set((await c.keys()).map(r => r.url)); return ALL.filter(u => have.has(u)).length; } catch (e) { return 0; }
+  }
+  let polling = null;
+  async function offlineStatus() {
+    if (!/^https?:$/.test(location.protocol)) { box.innerHTML = '<span class="muted">Opened from a folder on this computer: the pictures load from Wahapedia while you\'re online. To use them offline, open NovaList from its web address.</span>'; return; }
+    if (!('serviceWorker' in navigator) || !('caches' in window)) { box.innerHTML = '<span class="muted">This browser can\'t keep the pictures for offline use.</span>'; return; }
+    const n = await savedCount();
+    if (n >= ALL.length) { box.innerHTML = `<span class="ok">✓ All ${ALL.length} pictures are saved on this device</span><span class="muted">– the setup guide works offline.</span>`; clearInterval(polling); polling = null; return; }
+    box.innerHTML = `<span>📥 Pictures saved on this device: <b>${n} of ${ALL.length}</b></span>
+      <button class="btn" id="save-maps" ${polling ? 'disabled' : ''}>${polling ? 'Saving…' : 'Save all for offline use'}</button>
+      <span class="muted">${polling ? 'Keep this page open until it finishes.' : 'Pictures you view are saved automatically; this saves the rest too (about 4 MB).'}</span>`;
+  }
+  box.addEventListener('click', async (ev) => {
+    if (!ev.target.closest('#save-maps')) return;
+    if (!navigator.onLine) { box.insertAdjacentHTML('beforeend', '<span class="muted">You\'re offline – connect to the internet first.</span>'); return; }
+    const reg = await navigator.serviceWorker.ready;
+    (navigator.serviceWorker.controller || reg.active).postMessage({ type: 'save-maps', urls: ALL });
+    clearInterval(polling); polling = setInterval(offlineStatus, 1500); offlineStatus();
+    setTimeout(() => { clearInterval(polling); polling = null; offlineStatus(); }, 180000);
+  });
+  if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  offlineStatus();
+})();
+</script>
+</body>
+</html>
