@@ -82,10 +82,9 @@ main { max-width: 1200px; margin: 0 auto; padding: 18px 18px 60px; }
   </div>
   <div id="out"></div>
 
-  <div class="offline" id="offline"></div>
-  <p class="credit">The recommended layouts are unofficial diagrams drawn by NovaList from the Chapter Approved 2026–27 Mission Deck – not endorsed by Games Workshop, so check the official layout when in doubt
-    (<a href="https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/" target="_blank" rel="noopener">Wahapedia – Mission Deck 2026-27</a>).
-    The Deployment card pictures © Games Workshop are shown from Wahapedia; each device keeps the ones it has loaded so they also work offline.</p>
+  <p class="credit">The recommended layouts and Deployment cards are unofficial diagrams drawn by NovaList from the Chapter Approved 2026–27 Mission Deck – not endorsed by Games Workshop, so check the official versions when in doubt
+    (<a href="https://wahapedia.ru/wh40k11ed/the-rules/mission-deck-2026-27/" target="_blank" rel="noopener">Wahapedia – Mission Deck 2026-27</a>). They're part of NovaList, so they work offline.
+    <a href="layout-editor.html" style="color:var(--muted)">Layout editor</a></p>
 </main>
 
 <script src="js/bfmaps.js"></script>
@@ -138,7 +137,14 @@ main { max-width: 1200px; margin: 0 auto; padding: 18px 18px 60px; }
     if (!d || !window.BFMaps) return card(`Layout ${L}`, src, st.pick === L ? 'PICKED' : '', st.pick === L);
     const m = BFMaps.fromCompact(id, `${nameOf(p[1])} vs ${nameOf(p[2])} – Layout ${L}`, d);
     return `<div class="map ${st.pick === L ? 'pickd' : ''}"><h3><span>Layout ${L} <span class="num">· no. ${id}</span></span>${st.pick === L ? '<span class="tag">PICKED</span>' : ''}</h3>
-      ${BFMaps.svg(m, { dims: false })}<div class="orig"><a href="${src}" target="_blank" rel="noopener">Compare with the original ↗</a> · <a href="layout-editor.html?n=${id}">✏️ Edit</a></div></div>`;
+      ${BFMaps.svg(m, { dims: st.dims !== false })}<div class="orig"><a href="${src}" target="_blank" rel="noopener">Compare with the original ↗</a></div></div>`;
+  }
+  // a Deployment card drawn by NovaList (js/bfmaps.js); falls back to the Wahapedia picture
+  function drawnCard(f, n) {
+    const m = window.BFMaps && BFMaps.MAPS.find(x => x.id === f), src = `${IMG}cards/CA7_${f}.png`;
+    if (!m) return card(n, src, st.pick === f ? 'PICKED' : '', st.pick === f);
+    return `<div class="map ${st.pick === f ? 'pickd' : ''}"><h3><span>${esc(n)}</span>${st.pick === f ? '<span class="tag">PICKED</span>' : ''}</h3>
+      ${BFMaps.svg(m, { dims: st.dims !== false })}<div class="orig"><a href="${src}" target="_blank" rel="noopener">Compare with the original ↗</a></div></div>`;
   }
   function render() {
     for (const side of ['a', 'b']) {
@@ -151,13 +157,17 @@ main { max-width: 1200px; margin: 0 auto; padding: 18px 18px 60px; }
       const p = pairFor(st.a, st.b);
       if (!p) { out.innerHTML = '<p class="empty">No recommended layouts found for that pairing.</p>'; return; }
       out.innerHTML = `<p class="note">${esc(nameOf(p[1]))} vs ${esc(nameOf(p[2]))} – one of these three layouts is suggested. Agree on one with your opponent, or press 🎲 Random. Red is the Attacker, blue the Defender; each grid square is 1".</p>
+        <label class="note" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="show-dims" ${st.dims !== false ? 'checked' : ''}> Show measurements (from each marked point to the nearest board edge)</label>
         ${window.BFMaps ? BFMaps.legend() : ''}
         <div class="grid three">${['A', 'B', 'C'].map((L, i) => drawn(p, L, i)).join('')}</div>`;
     } else {
-      out.innerHTML = `<p class="note">For a custom battlefield, use one of the six Deployment cards (drawn at random) and set up terrain as the mission sequence describes.</p>
-        <div class="grid six">${DEPLOY.map(([f, n]) => card(n, `${IMG}cards/CA7_${f}.png`, st.pick === f ? 'PICKED' : '', st.pick === f)).join('')}</div>`;
+      out.innerHTML = `<p class="note">For a custom battlefield, use one of the six Deployment cards (drawn at random) and set up terrain as the mission sequence describes. Red is the Attacker, blue the Defender; each grid square is 1".</p>
+        <label class="note" style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="show-dims" ${st.dims !== false ? 'checked' : ''}> Show measurements</label>
+        ${window.BFMaps ? BFMaps.legend() : ''}
+        <div class="grid six">${DEPLOY.map(([f, n]) => drawnCard(f, n)).join('')}</div>`;
     }
   }
+  document.addEventListener('change', (ev) => { if (ev.target.id === 'show-dims') { st.dims = ev.target.checked; save(); render(); } });
   document.addEventListener('click', (ev) => {
     const fd = ev.target.closest('.fd');
     if (fd) { st[fd.dataset.side] = fd.dataset.k; st.pick = null; save(); render(); return; }
@@ -174,34 +184,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 18px 18px 60px; }
   });
   render();
 
-  // ---- keep the pictures on this device for offline use (website version: the service worker stores them)
-  const MAPS = 'novalist-maps-v1';
-  const ALL = [];
-  DEPLOY.forEach(([f]) => ALL.push(`${IMG}cards/CA7_${f}.png`));
-  const box = document.getElementById('offline');
-  async function savedCount() {
-    try { const c = await caches.open(MAPS); const have = new Set((await c.keys()).map(r => r.url)); return ALL.filter(u => have.has(u)).length; } catch (e) { return 0; }
-  }
-  let polling = null;
-  async function offlineStatus() {
-    if (!/^https?:$/.test(location.protocol)) { box.innerHTML = '<span class="muted">Opened from a folder on this computer: the pictures load from Wahapedia while you\'re online. To use them offline, open NovaList from its web address.</span>'; return; }
-    if (!('serviceWorker' in navigator) || !('caches' in window)) { box.innerHTML = '<span class="muted">This browser can\'t keep the pictures for offline use.</span>'; return; }
-    const n = await savedCount();
-    if (n >= ALL.length) { box.innerHTML = `<span class="ok">✓ All ${ALL.length} pictures are saved on this device</span><span class="muted">– the setup guide works offline.</span>`; clearInterval(polling); polling = null; return; }
-    box.innerHTML = `<span>📥 Pictures saved on this device: <b>${n} of ${ALL.length}</b></span>
-      <button class="btn" id="save-maps" ${polling ? 'disabled' : ''}>${polling ? 'Saving…' : 'Save all for offline use'}</button>
-      <span class="muted">${polling ? 'Keep this page open until it finishes.' : 'Pictures you view are saved automatically; this saves the rest too (about 4 MB).'}</span>`;
-  }
-  box.addEventListener('click', async (ev) => {
-    if (!ev.target.closest('#save-maps')) return;
-    if (!navigator.onLine) { box.insertAdjacentHTML('beforeend', '<span class="muted">You\'re offline – connect to the internet first.</span>'); return; }
-    const reg = await navigator.serviceWorker.ready;
-    (navigator.serviceWorker.controller || reg.active).postMessage({ type: 'save-maps', urls: ALL });
-    clearInterval(polling); polling = setInterval(offlineStatus, 1500); offlineStatus();
-    setTimeout(() => { clearInterval(polling); polling = null; offlineStatus(); }, 180000);
-  });
   if (/^https?:$/.test(location.protocol) && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-  offlineStatus();
 })();
 </script>
 </body>

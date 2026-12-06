@@ -16,6 +16,10 @@
   'use strict';
   const W = 44, H = 60;
 
+  // The six Deployment cards (Chapter Approved 2026–27), read from the published cards.
+  // Measurements: [x1, y1 (measured point), x2, y2 (board edge), inches]
+  const D = (list) => list.map(([x1, y1, x2, y2, v]) => ({ a: [x1, y1], b: [x2, y2], v, lay: true }));
+  const arc = (cx, cy, r, a0, a1, n) => { const o = []; for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; o.push([+(cx + r * Math.cos(a)).toFixed(2), +(cy + r * Math.sin(a)).toFixed(2)]); } return o; };
   const MAPS = [
     {
       id: 'TippingPoint', name: 'Tipping Point', kind: 'deployment',
@@ -26,13 +30,39 @@
       line: [[0, 34], [44, 26]],
       objectives: [
         { t: 'home', side: 'att', x: 11, y: 14 }, { t: 'home', side: 'def', x: 33, y: 46 },
-        { t: 'central', x: 22, y: 30 },
-        { t: 'expansion', x: 38, y: 24 }, { t: 'expansion', x: 6, y: 36 },
+        { t: 'central', x: 22, y: 30 }, { t: 'expansion', x: 38, y: 24 }, { t: 'expansion', x: 6, y: 36 },
       ],
-      dims: [
-        { a: [16, 0], b: [16, 20], label: '20"' }, { a: [30, 0], b: [30, 12], label: '12"' },
-        { a: [28, 60], b: [28, 40], label: '20"' }, { a: [14, 60], b: [14, 48], label: '12"' },
+      dims: D([[11, 14, 0, 14, 11], [11, 14, 11, 0, 14], [16, 20, 16, 0, 20], [30, 12, 30, 0, 12], [38, 24, 38, 0, 24], [38, 24, 44, 24, 6], [44, 26, 44, 0, 26],
+        [33, 46, 44, 46, 11], [33, 46, 33, 60, 14], [28, 40, 28, 60, 20], [14, 48, 14, 60, 12], [6, 36, 6, 60, 24], [6, 36, 0, 36, 6], [0, 34, 0, 60, 26]]),
+    },
+    {
+      id: 'SweepingEngagement', name: 'Sweeping Engagement', kind: 'deployment',
+      zones: [
+        { side: 'att', poly: [[0, 0], [14, 0], [14, 30], [8, 30], [8, 60], [0, 60]] },
+        { side: 'def', poly: [[44, 60], [30, 60], [30, 30], [36, 30], [36, 0], [44, 0]] },
       ],
+      line: [[25, 0], [19, 60]],
+      objectives: [
+        { t: 'home', side: 'att', x: 10, y: 14 }, { t: 'home', side: 'def', x: 34, y: 46 },
+        { t: 'central', x: 22, y: 30 }, { t: 'expansion', x: 30, y: 10 }, { t: 'expansion', x: 14, y: 50 },
+      ],
+      dims: D([[10, 14, 0, 14, 10], [10, 14, 10, 0, 14], [30, 10, 30, 0, 10], [30, 10, 44, 10, 14], [14, 25, 0, 25, 14], [36, 25, 44, 25, 8], [25, 1, 44, 1, 19],
+        [34, 46, 44, 46, 10], [34, 46, 34, 60, 14], [14, 50, 0, 50, 14], [14, 50, 14, 60, 10], [8, 35, 0, 35, 8], [30, 35, 44, 35, 14], [19, 59, 0, 59, 19]]),
+    },
+    {
+      id: 'SearchAndDestroy', name: 'Search and Destroy', kind: 'deployment',
+      zones: [
+        { side: 'att', poly: [[0, 0], [22, 0]].concat(arc(22, 30, 9, -90, -180, 12), [[0, 30]]) },
+        { side: 'def', poly: [[44, 60], [22, 60]].concat(arc(22, 30, 9, 90, 0, 12), [[44, 30]]) },
+      ],
+      circles: [{ x: 22, y: 30, r: 9 }],
+      line: [[0, 60], [44, 0]],
+      objectives: [
+        { t: 'home', side: 'att', x: 10, y: 14 }, { t: 'home', side: 'def', x: 34, y: 46 },
+        { t: 'central', x: 22, y: 30 }, { t: 'expansion', x: 34, y: 14 }, { t: 'expansion', x: 10, y: 46 },
+      ],
+      dims: D([[10, 14, 0, 14, 10], [10, 14, 10, 0, 14], [34, 14, 34, 0, 14], [34, 14, 44, 14, 10], [22, 30, 15.64, 23.64, 9],
+        [34, 46, 44, 46, 10], [34, 46, 34, 60, 14], [10, 46, 0, 46, 10], [10, 46, 10, 60, 14]]),
     },
     {
       id: 'HammerAndAnvil', name: 'Hammer and Anvil', kind: 'deployment',
@@ -43,72 +73,38 @@
       line: [[0, 30], [44, 30]],
       objectives: [
         { t: 'home', side: 'att', x: 10, y: 14 }, { t: 'home', side: 'def', x: 34, y: 46 },
-        { t: 'central', x: 22, y: 30 },
-        { t: 'expansion', x: 36, y: 24 }, { t: 'expansion', x: 8, y: 36 },
+        { t: 'central', x: 22, y: 30 }, { t: 'expansion', x: 36, y: 24 }, { t: 'expansion', x: 8, y: 36 },
       ],
-      dims: [{ a: [22, 0], b: [22, 18], label: '18"' }, { a: [22, 60], b: [22, 42], label: '18"' }],
+      dims: D([[10, 14, 0, 14, 10], [10, 14, 10, 0, 14], [22, 18, 22, 0, 18], [36, 24, 36, 0, 24], [36, 24, 44, 24, 8],
+        [34, 46, 44, 46, 10], [34, 46, 34, 60, 14], [22, 42, 22, 60, 18], [8, 36, 0, 36, 8], [8, 36, 8, 60, 24]]),
     },
     {
-      id: 'L31', name: 'Take and Hold vs Disruption – Layout A', kind: 'layout', symmetric: true,
-      note: 'Every layout is the same when turned half-way round the centre, so only one half is described; the other half is drawn by turning it.',
+      id: 'DawnOfWar', name: 'Dawn of War', kind: 'deployment',
       zones: [
-        { side: 'att', poly: [[0, 0], [14, 0], [14, 30], [8, 30], [8, 60], [0, 60]] },
-        { side: 'def', poly: [[44, 60], [30, 60], [30, 30], [36, 30], [36, 0], [44, 0]] },
+        { side: 'att', poly: [[0, 0], [12, 0], [12, 60], [0, 60]] },
+        { side: 'def', poly: [[32, 0], [44, 0], [44, 60], [32, 60]] },
       ],
-      line: [[25, 0], [19, 60]],
-      centreLines: true,
+      line: [[22, 0], [22, 60]],
       objectives: [
-        { t: 'home', side: 'att', x: 6.9, y: 9.5 }, { t: 'home', side: 'def', x: 37.1, y: 50.5 },
-        { t: 'central', x: 21.35, y: 28.15 },
-        { t: 'expansion', x: 30.4, y: 11 }, { t: 'expansion', x: 13.6, y: 49 },
+        { t: 'home', side: 'att', x: 10, y: 30 }, { t: 'home', side: 'def', x: 34, y: 30 },
+        { t: 'central', x: 22, y: 30 }, { t: 'expansion', x: 25, y: 10 }, { t: 'expansion', x: 19, y: 50 },
       ],
-      markers: [
-        { t: 'eye', x: 23.5, y: 32 },
-        { t: 'eyeoff', x: 22, y: 12, mirror: true }, { t: 'eyeoff', x: 9.5, y: 27.2, mirror: true },
+      dims: D([[12, 18, 0, 18, 12], [10, 30, 0, 30, 10], [25, 10, 25, 0, 10], [25, 10, 44, 10, 19],
+        [32, 42, 44, 42, 12], [34, 30, 44, 30, 10], [19, 50, 0, 50, 19], [19, 50, 19, 60, 10]]),
+    },
+    {
+      id: 'CrucibleOfBattle', name: 'Crucible of Battle', kind: 'deployment',
+      zones: [
+        { side: 'att', poly: [[0, 0], [44, 0], [0, 30]] },
+        { side: 'def', poly: [[44, 30], [44, 60], [0, 60]] },
       ],
-      terrain: [
-        // Attacker's home ruin (large 11½" × 7" footprint)
-        { rect: [7.5, 10.75, 7, 11.5, 0], feat: [
-          { c: 'y', pts: [[8.8, 5.5], [10.2, 5.5], [10.2, 7.8]] },
-          { c: 'g', pts: [[10.3, 9.4], [10.3, 15.6], [7.7, 15.6]], floor: [7.7, 11.3, 10.3, 15.6] } ] },
-        // expansion ruin (large footprint)
-        { rect: [30.5, 10.75, 7, 11.5, 0], feat: [
-          { c: 'g', pts: [[30.3, 5.5], [33.1, 5.5], [33.1, 11.3]], floor: [31.6, 5.5, 33.1, 9.2] },
-          { c: 'g', pts: [[27.6, 11.1], [27.6, 16], [33.3, 16]], floor: [27.6, 14, 30.6, 16] } ] },
-        // centre: two large triangle footprints placed together (the other triangle is the turned copy)
-        { poly: [[17, 24.25], [19, 24.25], [25, 34.75], [25, 35.75], [17, 35.75]], feat: [
-          { c: 'y', pts: [[18.5, 25], [17.4, 25], [17.5, 26.3]] },
-          { c: 'g', pts: [[22.6, 24.6], [26.6, 24.6], [26.6, 29]], floor: [22.6, 24.6, 26.6, 26.3] } ] },
-        // 6" × 2" footprint with a barricade
-        { rect: [19.2, 8.7, 6, 2, 53], local: [
-          { c: 'y', pts: [[-2.3, 0], [2.3, 0]] }, { c: 'y', pts: [[-1.5, -0.55], [-1.5, 0.55]] },
-          { c: 'y', pts: [[0, -0.55], [0, 0.55]] }, { c: 'y', pts: [[1.5, -0.55], [1.5, 0.55]] } ] },
-        // 6" × 4" footprint with machinery
-        { rect: [18.5, 14.5, 6, 4, -39.6], feat: [
-          { c: 'g', circle: [17.05, 14.9, 1] }, { c: 'g', circle: [19.1, 13.4, 0.85] },
-          { c: 'g', pts: [[17.05, 14.9], [19.1, 13.4], [19.9, 15.2]] } ] },
-        // 6" × 4" footprint near the Defender's edge
-        { rect: [37.97, 14.5, 6, 4, 67.7], feat: [
-          { c: 'y', pts: [[36.9, 13], [35.6, 12.8], [36.4, 15.3]] },
-          { c: 'y', pts: [[39.3, 13.8], [40.4, 16.4], [38.9, 16.7]] } ] },
-        // 6" × 2" footprint with a pipe barricade
-        { rect: [10.2, 24.2, 6, 2, 37], local: [
-          { c: 'g', pts: [[-3.2, -0.3], [3.2, -0.3]] }, { c: 'g', pts: [[-3.2, 0.3], [3.2, 0.3]] } ] },
-        // 10" × 2½" footprint
-        { rect: [9.54, 31.46, 10, 2.6, -45], local: [
-          { c: 'y', pts: [[1.3, -0.4], [4.6, -0.4]] }, { c: 'y', pts: [[-4.6, 0.3], [-2.3, 0.3]] },
-          { c: 'g', pts: [[-1.3, 0], [1.3, 0]], floor: [-1.3, -0.8, 1.3, 0.8] } ] },
+      line: [[0, 45], [44, 15]],
+      objectives: [
+        { t: 'home', side: 'att', x: 10, y: 12 }, { t: 'home', side: 'def', x: 34, y: 48 },
+        { t: 'central', x: 22, y: 30 }, { t: 'expansion', x: 34, y: 15 }, { t: 'expansion', x: 10, y: 45 },
       ],
-      // measurements as on the recommended layout (each is also drawn turned round)
-      dims: [
-        { a: [27, 0], b: [27, 5], label: '5"' }, { a: [34, 0], b: [34, 5], label: '5"' }, { a: [34, 5], b: [44, 5], label: '10"' },
-        { a: [35, 12.5], b: [44, 12.5], label: '9"' }, { a: [41, 16.6], b: [44, 16.6], label: '3"' },
-        { a: [0, 24.25], b: [17, 24.25], label: '17"', t: 0.82 }, { a: [17, 35.75], b: [17, 60], label: '24¼"', t: 0.2 },
-        { a: [37, 24], b: [44, 24], label: '7"' }, { a: [0, 23.2], b: [7.2, 23.2], label: '7"' },
-        { a: [22, 14.1], b: [0, 14.1], label: '22"', t: 0.15 }, { a: [15, 15.3], b: [0, 15.3], label: '15"', t: 0.15 },
-        { a: [18, 6], b: [0, 6], label: '18"', t: 0.18 }, { a: [18, 6], b: [18, 0], label: '6"' },
-      ],
-      noObjDims: true,
+      dims: D([[10, 12, 0, 12, 10], [10, 12, 10, 0, 12], [34, 15, 34, 0, 15], [34, 15, 44, 15, 10], [44, 15, 44, 0, 15],
+        [34, 48, 44, 48, 10], [34, 48, 34, 60, 12], [10, 45, 0, 45, 10], [10, 45, 10, 60, 15], [0, 45, 0, 60, 15]]),
     },
   ];
 
@@ -195,6 +191,29 @@
       <circle cx="${x1}" cy="${y1}" r=".25" fill="${c}"/><circle cx="${x2}" cy="${y2}" r=".25" fill="${c}"/>
       <text x="${f1(mx + (horiz ? 0 : 0.6))}" y="${f1(my + (horiz ? -0.5 : 0.45))}" font-size="1.45" font-weight="700" fill="${c}" stroke="rgba(0,0,0,.55)" stroke-width=".22" paint-order="stroke" text-anchor="${horiz ? 'middle' : 'start'}">${label}</text></g>`;
   }
+  // a measurement from the recommended layouts: from a point on the terrain (dot) to the board edge
+  // where a measurement's number goes: t = how far along from the dot (0–1), s = which side of the line (1 / -1, 0 = usual side)
+  function dimLabelPos(d) {
+    const [x1, y1] = d.a, [x2, y2] = d.b, len = Math.hypot(x2 - x1, y2 - y1) || 1;
+    const ux = (x2 - x1) / len, uy = (y2 - y1) / len, nx = -uy, ny = ux;
+    const horiz = Math.abs(y2 - y1) < Math.abs(x2 - x1);
+    const s0 = horiz ? (ny < 0 ? 1 : -1) : (nx > 0 ? 1 : -1);   // usual side: above a level line, right of an upright one
+    const s = d.s === 1 || d.s === -1 ? d.s : s0, t = d.t == null ? 0.5 : d.t;
+    const off = horiz ? 0.75 : 0.45;
+    const x = x1 + (x2 - x1) * t + s * nx * off, y = y1 + (y2 - y1) * t + s * ny * off;
+    // text sits beside an upright line (start/end) or centred over a level one
+    const dirX = s * nx, dirY = s * ny;
+    const anchor = horiz ? 'middle' : (dirX >= 0 ? 'start' : 'end');
+    return { x, y, anchor, horiz, below: horiz && dirY > 0 };
+  }
+  function layDimSvg(d) {
+    const [x1, y1] = d.a, [x2, y2] = d.b, L = dimLabelPos(d);
+    const ty = L.horiz ? (L.below ? L.y + 1.05 : L.y) : L.y + 0.55;
+    return `<g class="dim"><line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="rgba(255,255,255,.75)" stroke-width=".3"/>
+      <line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#1d1d1d" stroke-width=".12"/>
+      <circle cx="${f1(x1)}" cy="${f1(y1)}" r=".3" fill="#1d1d1d" stroke="#fff" stroke-width=".08"/>
+      <text x="${f1(L.x)}" y="${f1(ty)}" font-size="1.7" font-weight="700" fill="#fff" stroke="#111" stroke-width=".32" paint-order="stroke" text-anchor="${L.anchor}">${d.label}</text></g>`;
+  }
   // distance from an objective to the nearest short and long edge, drawn as measurement lines
   function objDims(o, z) {
     if (o.t === 'central') return '';
@@ -222,9 +241,10 @@
     const line = m.line ? `<polyline points="${pts(m.line)}" fill="none" stroke="${C.line}" stroke-width=".22" stroke-dasharray="1 .6"/>` : '';
     const terr = terrainSvg(m);
     const marks = (m.markers || []).map(markerSvg).join('');
+    const circles = (m.circles || []).map(c => `<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="none" stroke="#333" stroke-width=".16" stroke-dasharray=".25 .45"/>`).join('');
     const centre = m.centreLines ? `<line x1="22" y1="0" x2="22" y2="${H}" stroke="#555" stroke-width=".12" stroke-dasharray=".2 .5"/><line x1="0" y1="30" x2="${W}" y2="30" stroke="#555" stroke-width=".12" stroke-dasharray=".2 .5"/>` : '';
     const objs = (m.objectives || []).map(objectiveSvg).join('');
-    const dims = opts.dims === false ? '' : ((m.dims || []).map(d => dimSvg(d.a, d.b, d.label, null, d.t) + (m.symmetric ? dimSvg(turn(d.a), turn(d.b), d.label, null, d.t) : '')).join('') + (m.noObjDims ? '' : (m.objectives || []).map(o => objDims(o, m.zones || [])).join('')));
+    const dims = opts.dims === false ? '' : ((m.dims || []).map(d => d.lay ? layDimSvg(d.label ? d : Object.assign({ label: inch(d.v) }, d)) : dimSvg(d.a, d.b, d.label, null, d.t) + (m.symmetric ? dimSvg(turn(d.a), turn(d.b), d.label, null, d.t) : '')).join('') + (m.noObjDims || m.kind === 'deployment' ? '' : (m.objectives || []).map(o => objDims(o, m.zones || [])).join('')));
     // the players' battlefield edges, outside the board
     const attEdge = m.zones && m.zones.find(z => z.side === 'att');
     const attTop = attEdge && attEdge.poly.every(p => p[1] <= H / 2);
@@ -232,7 +252,7 @@
       ? `<line x1="0" y1="-1.4" x2="${W}" y2="-1.4" stroke="${C.attEdge}" stroke-width=".5"/><line x1="0" y1="${H + 1.4}" x2="${W}" y2="${H + 1.4}" stroke="${C.defEdge}" stroke-width=".5"/>`
       : `<line x1="-1.4" y1="0" x2="-1.4" y2="${H}" stroke="${C.attEdge}" stroke-width=".5"/><line x1="${W + 1.4}" y1="0" x2="${W + 1.4}" y2="${H}" stroke="${C.defEdge}" stroke-width=".5"/>`;
     return `<svg class="bfmap" viewBox="${-pad} ${-pad} ${W + pad * 2} ${H + pad * 2}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${m.name}">
-      <rect x="0" y="0" width="${W}" height="${H}" fill="${C.board}"/>${g}${zones}${centre}${line}${terr}${dims}${marks}${objs}
+      <rect x="0" y="0" width="${W}" height="${H}" fill="${C.board}"/>${g}${zones}${circles}${centre}${line}${terr}${dims}${marks}${objs}
       <rect x="0" y="0" width="${W}" height="${H}" fill="none" stroke="#222" stroke-width=".3"/>${edges}</svg>`;
   }
   function legend() {
@@ -260,8 +280,9 @@
       line: d.l ? P(d.l) : null,
       objectives: d.o.map(([t, x, y]) => ({ t: t === 'ha' || t === 'hd' ? 'home' : t === 'c' ? 'central' : 'expansion', side: t === 'ha' ? 'att' : t === 'hd' ? 'def' : undefined, x: x / 10, y: y / 10 })),
       markers: d.mk.map(([t, x, y]) => ({ t: t === 'e' ? 'eye' : 'eyeoff', x: x / 10, y: y / 10 })),
+      dims: (d.d || []).map(([x1, y1, x2, y2, v, t, sd]) => ({ a: [x1 / 10, y1 / 10], b: [x2 / 10, y2 / 10], label: inch(v), lay: true, t: t == null ? undefined : t, s: sd || 0 })),
       terrain: d.t.map(([sh, x, y, a, m, f]) => Object.assign(sh === 'P' ? { poly: P(x), m } : { sh, x: x / 10, y: y / 10, a, m }, { f: f.map(([c, w, ...p]) => (c === 'G' || c === 'Y') ? { c: c.toLowerCase(), floor: P(p) } : w ? { c, w: w / 10, pts: P(p) } : { c, box: P(p) }) })),
     };
   }
-  window.BFMaps = { MAPS, svg, legend, fromCompact, SHAPES, place, W, H };
+  window.BFMaps = { MAPS, svg, legend, fromCompact, SHAPES, place, dimLabelPos, W, H };
 })();
