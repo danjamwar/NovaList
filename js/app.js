@@ -529,8 +529,6 @@
       <button class="btn sm" data-act="show-add">Done</button></div></div>`;
     const errs = (S._errs || []).filter(x => x.sel && rootOf(x.sel) === root);
     if (errs.length) html += `<div class="unit-errs">${errs.map(x => `<div>⚠ ${esc(x.msg)}</div>`).join('')}</div>`;
-    const sz = !cfg && E.unitSizeNote && E.unitSizeNote(root);
-    if (sz) html += `<div class="unit-note">ℹ ${sz.n} models costs the same as ${sz.top} – you can add ${sz.spare} more model${sz.spare === 1 ? '' : 's'} for no extra points. <span class="muted">(Points are listed for ${sz.sizes.join(' / ')} models; in between you pay for the next size up.)</span></div>`;
     if (e.annotations.length) html += `<div class="muted small">${esc(e.annotations.join(', '))}</div>`;
     html += renderAttach(root);
     html += `<div class="opts">${renderOptions(root, S.catalog.children(root.node), [], 0)}</div>`;

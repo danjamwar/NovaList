@@ -106,7 +106,9 @@ label { display: inline-flex; align-items: center; gap: 5px; }
       <h2>Keys</h2>
       <ul class="keys">
         <li><b>Drag</b> to move · <b>Arrows</b> nudge ¼" (<b>Shift</b> 1")</li>
-        <li><b>Q</b> / <b>E</b> turn 1° (<b>Shift</b> 5°) · <b>R</b> turn 90°</li>
+        <li>Hold <b>Shift</b> while dragging a wall point to keep its corner in 15° steps (easy right angles)</li>
+        <li>Drag the <b>white turn handle</b> to turn a piece or wall (<b>Shift</b> = 15° steps)</li>
+        <li><b>Q</b> / <b>E</b> turn 1° (<b>Shift</b> 5°) · <b>R</b> turn 90° – pieces and walls</li>
         <li><b>T</b> cycle footprint type · <b>M</b> mirrored copy on/off</li>
         <li><b>Delete</b> remove (a selected corner or point removes just that point) · <b>Esc</b> deselect</li>
         <li>Click an empty part of a <b>deployment zone</b> to edit its corners · click a <b>wall</b> to edit it</li>
@@ -209,6 +211,41 @@ label { display: inline-flex; align-items: center; gap: 5px; }
     if (!t.poly) t.a = ((t.a + deg) % 360 + 360) % 360;
     eachPoint(t, ([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]);
   }
+  const featPts = (f) => f.pts || f.box || f.floor;
+  function featCentre(f) { const P = featPts(f); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; P.forEach(([x, y]) => { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); return [(x0 + x1) / 2, (y0 + y1) / 2]; }
+  function rotateFeat(f, deg, c) {
+    const [cx, cy] = c || featCentre(f), a = deg * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
+    const R = ([x, y]) => [cx + (x - cx) * co - (y - cy) * si, cy + (x - cx) * si + (y - cy) * co];
+    ['pts', 'box', 'floor'].forEach(k => { if (f[k]) f[k] = f[k].map(R); });
+  }
+  // what the turn handle works on: a piece, or a wall (turned round its middle)
+  function rotTarget() {
+    if (!sel) return null;
+    if (sel.kind === 'piece') { const t = M.terrain[sel.i]; return { c: centreOf(t), pts: piecePoly(t), turn: (d) => rotatePiece(t, d) }; }
+    if (sel.kind === 'feat') { const f = M.terrain[sel.i].f[sel.j]; return { c: featCentre(f), pts: featPts(f), turn: (d, c) => rotateFeat(f, d, c) }; }
+    return null;
+  }
+  // where a wall point goes with Shift held: the segment to its neighbour keeps a 15° step to the wall segment
+  // beyond that neighbour (so right angles are easy), or to the piece itself when there is no such segment
+  function snapWallPoint(i, j, v, raw) {
+    const t = M.terrain[i], f = t.f[j], P = featPts(f), n = P.length, closed = !f.pts;
+    const at = (k) => closed ? P[((k % n) + n) % n] : (k >= 0 && k < n ? P[k] : null);
+    const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    const pieceAng = t.poly ? 0 : t.a;
+    let anchor, ref;
+    // prefer the neighbour before; at the start of an open wall use the one after
+    const tries = closed || v > 0 ? [[-1, -2], [1, 2]] : [[1, 2], [-1, -2]];
+    for (const [a1, a2] of tries) {
+      const A = at(v + a1); if (!A || (closed && n < 3)) continue;
+      const A2 = at(v + a2);
+      anchor = A; ref = A2 && A2 !== P[v] ? ang(A2, A) : pieceAng; break;
+    }
+    if (!anchor) return raw.slice();
+    const a = ang(anchor, raw), step = Math.round((a - ref) / 15) * 15, d = (ref + step) * Math.PI / 180;
+    const ux = Math.cos(d), uy = Math.sin(d);
+    const len = Math.max(0.1, (raw[0] - anchor[0]) * ux + (raw[1] - anchor[1]) * uy);
+    return [anchor[0] + ux * len, anchor[1] + uy * len];
+  }
   function svgPoint(ev) {
     const svg = document.getElementById('board'), p = svg.createSVGPoint();
     p.x = ev.clientX; p.y = ev.clientY;
@@ -266,8 +303,20 @@ label { display: inline-flex; align-items: center; gap: 5px; }
     }
     if (sel && sel.kind === 'feat') {
       const f = M.terrain[sel.i].f[sel.j], P = f.pts || f.box || f.floor;
+      if (drag && drag.snapped && sel.v != null) { const q = P[sel.v]; hit += `<text x="${fx(q[0] + 0.8)}" y="${fx(q[1] - 0.7)}" font-size="1.2" font-weight="700" fill="#fff" stroke="#000" stroke-width=".22" paint-order="stroke">15° snap</text>`; }
       P.forEach((q, v) => { const on = sel.v === v; hit += `<circle data-k="fv" data-i="${sel.i}" data-j="${sel.j}" data-v="${v}" cx="${fx(q[0])}" cy="${fx(q[1])}" r="${on ? 0.5 : 0.4}" fill="${on ? '#ff3df5' : '#fff'}" stroke="#ff3df5" stroke-width=".12" style="cursor:move"/>`; });
       if (f.pts) P.slice(0, -1).forEach((q, v) => { const n = P[v + 1]; hit += `<circle data-k="fadd" data-i="${sel.i}" data-j="${sel.j}" data-v="${v}" cx="${fx((q[0] + n[0]) / 2)}" cy="${fx((q[1] + n[1]) / 2)}" r=".3" fill="rgba(255,255,255,.55)" stroke="#333" stroke-width=".06" style="cursor:copy"><title>Click to add a bend here</title></circle>`; });
+    }
+    // turn handle (drag it round, like a photo editor; hold Shift for 15° steps)
+    const rt = rotTarget();
+    if (rt) {
+      const rad = Math.max(...rt.pts.map(([x, y]) => Math.hypot(x - rt.c[0], y - rt.c[1]))) + 1.4;
+      const ang = (drag && drag.rot ? drag.handleAng : -90) * Math.PI / 180;
+      const hx = rt.c[0] + rad * Math.cos(ang), hy = rt.c[1] + rad * Math.sin(ang);
+      hit += `<line x1="${fx(rt.c[0])}" y1="${fx(rt.c[1])}" x2="${fx(hx)}" y2="${fx(hy)}" stroke="#ff3df5" stroke-width=".12" stroke-dasharray=".4 .3" style="pointer-events:none"/>
+        <circle cx="${fx(rt.c[0])}" cy="${fx(rt.c[1])}" r=".25" fill="#ff3df5" style="pointer-events:none"/>
+        <circle data-k="rot" cx="${fx(hx)}" cy="${fx(hy)}" r=".7" fill="#fff" stroke="#ff3df5" stroke-width=".2" style="cursor:grab"><title>Drag to turn (hold Shift for 15° steps)</title></circle>
+        ${drag && drag.rot ? `<text x="${fx(hx + 1)}" y="${fx(hy - 0.8)}" font-size="1.4" font-weight="700" fill="#fff" stroke="#000" stroke-width=".25" paint-order="stroke">${Math.round(drag.applied * 10) / 10}°</text>` : ''}`;
     }
     const orig = showOrig ? `<image href="${IMG}${l.file}" x="${fx(-OX / OS)}" y="${fx(-OY / OS)}" width="${fx(1535 / OS)}" height="${fx(1961 / OS)}" opacity="${op}" style="pointer-events:none" preserveAspectRatio="none"/>` : '';
     const svg = document.getElementById('board');
@@ -324,6 +373,7 @@ label { display: inline-flex; align-items: center; gap: 5px; }
         ${f.pts ? `<div class="row" style="margin-bottom:8px">thickness ${num('fw', f.w || 0.5, 0.1)}"</div>` : ''}
         <div class="muted" style="margin-bottom:8px">Drag the wall to move it, or drag a white dot to move one end or corner.${f.pts ? ' Click a grey dot to add a bend.' : ''} Select a dot and press Delete to remove that point.</div>
         ${v ? `<div class="row" style="margin-bottom:8px">point ${sel.v + 1}: x ${num('fx', v[0], 0.25)} y ${num('fy', v[1], 0.25)}</div>` : ''}
+        <div class="row" style="margin-bottom:8px"><span class="muted">turn</span><button class="btn" data-frot="-90">↺ 90°</button><button class="btn" data-frot="-15">↺ 15°</button><button class="btn" data-frot="15">↻ 15°</button><button class="btn" data-frot="90">↻ 90°</button></div>
         <div class="row">${v ? '<button class="btn" id="delpt">Remove point</button>' : ''}<button class="btn" id="backpiece">← Its piece</button><button class="btn danger" id="del">🗑 Delete feature</button></div>`;
     } else if (sel.kind === 'line') {
       const p = M.line[sel.end];
@@ -340,6 +390,12 @@ label { display: inline-flex; align-items: center; gap: 5px; }
     const el = ev.target.closest('[data-k]'); if (!el) return;
     const k = el.dataset.k;
     if (k === 'bg') { sel = null; render(); return; }
+    if (k === 'rot') {
+      const rt = rotTarget(); if (!rt) return;
+      const p = svgPoint(ev);
+      drag = { rot: true, c: rt.c, startAng: Math.atan2(p[1] - rt.c[1], p[0] - rt.c[0]) * 180 / Math.PI, applied: 0, handleAng: -90, moved: false, snap: JSON.stringify(M) };
+      board.setPointerCapture(ev.pointerId); ev.preventDefault(); return;
+    }
     if (k === 'piece') sel = { kind: 'piece', i: +el.dataset.i };
     else if (k === 'obj') sel = { kind: 'obj', i: +el.dataset.i };
     else if (k === 'mk') sel = { kind: 'mk', i: +el.dataset.i };
@@ -365,10 +421,30 @@ label { display: inline-flex; align-items: center; gap: 5px; }
   });
   board.addEventListener('pointermove', (ev) => {
     if (!drag) return;
+    if (drag.rot) {
+      const p = svgPoint(ev), rt = rotTarget(); if (!rt) return;
+      let delta = Math.atan2(p[1] - drag.c[1], p[0] - drag.c[0]) * 180 / Math.PI - drag.startAng;
+      delta = ((delta + 540) % 360) - 180;
+      // keep turning past ±180° smoothly
+      while (delta - drag.applied > 180) delta -= 360; while (delta - drag.applied < -180) delta += 360;
+      let target = ev.shiftKey ? Math.round(delta / 15) * 15 : Math.round(delta * 2) / 2;
+      if (target !== drag.applied) { rt.turn(target - drag.applied, drag.c); drag.applied = target; drag.moved = true; }
+      drag.handleAng = -90 + drag.applied;
+      render(); return;
+    }
     const p = svgPoint(ev); let dx = p[0] - drag.last[0], dy = p[1] - drag.last[1];
     if (!drag.moved && Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 0.15) return;
     drag.moved = true; drag.last = p;
     if (drag.turned) { dx = -dx; dy = -dy; }
+    // one point of a wall: follow the mouse, and with Shift keep its angle to the next part of the wall in 15° steps
+    if (sel && sel.kind === 'feat' && sel.v != null) {
+      const P = featPts(M.terrain[sel.i].f[sel.j]);
+      if (!drag.raw) drag.raw = P[sel.v].slice();
+      drag.raw[0] += dx; drag.raw[1] += dy;
+      P[sel.v] = ev.shiftKey ? snapWallPoint(sel.i, sel.j, sel.v, drag.raw) : drag.raw.slice();
+      drag.snapped = ev.shiftKey;
+      render(); return;
+    }
     applyMove(dx, dy); render();
   });
   const endDrag = () => {
@@ -422,6 +498,7 @@ label { display: inline-flex; align-items: center; gap: 5px; }
       const col = b.dataset.addf[0];
       t.f.push(b.dataset.addf === 'gb' ? { c: 'g', box: [R(-1, -1), R(1, -1), R(1, 1), R(-1, 1)] } : { c: col, w: col === 'g' ? 0.6 : 0.42, pts: [R(-1.5, -1), R(1, -1), R(1, 1.5)] });
       sel = { kind: 'feat', i: sel.i, j: t.f.length - 1, v: null }; }); return; }
+    if (b.dataset.frot) { change(() => rotateFeat(M.terrain[sel.i].f[sel.j], +b.dataset.frot)); return; }
     if (b.id === 'backpiece') { sel = { kind: 'piece', i: sel.i }; render(); return; }
     if (b.id === 'delpt') { change(() => { const f = M.terrain[sel.i].f[sel.j], P = f.pts || f.box || f.floor; if (P.length > (f.pts ? 2 : 3)) { P.splice(sel.v, 1); sel.v = null; } }); return; }
     if (b.dataset.fc) { change(() => { const f = M.terrain[sel.i].f[sel.j]; f.c = b.dataset.fc; if (f.pts) f.w = f.c === 'g' ? Math.max(f.w || 0.6, 0.5) : Math.min(f.w || 0.42, 0.5); }); return; }
@@ -440,7 +517,11 @@ label { display: inline-flex; align-items: center; gap: 5px; }
       else if (sel.kind === 'mk') M.markers.splice(sel.i, 1);
       else if (sel.kind === 'line') M.line = null;
       else if (sel.kind === 'zone') { if (sel.v == null || M.zones[sel.i].poly.length <= 3) return; M.zones[sel.i].poly.splice(sel.v, 1); sel = { kind: 'zone', i: sel.i, v: null }; return; }
-      else if (sel.kind === 'feat') { M.terrain[sel.i].f.splice(sel.j, 1); sel = { kind: 'piece', i: sel.i }; return; }
+      else if (sel.kind === 'feat') {
+        const f = M.terrain[sel.i].f[sel.j], P = featPts(f);
+        if (sel.v != null) { if (P.length > (f.pts ? 2 : 3)) { P.splice(sel.v, 1); sel = { kind: 'feat', i: sel.i, j: sel.j, v: null }; } return; }
+        M.terrain[sel.i].f.splice(sel.j, 1); sel = { kind: 'piece', i: sel.i }; return;
+      }
       sel = null;
     });
   }
@@ -486,6 +567,13 @@ label { display: inline-flex; align-items: center; gap: 5px; }
     const arrows = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
     if (arrows[k]) { ev.preventDefault(); change(() => applyMove(...arrows[k])); return; }
     if (k === 'Delete' || k === 'Backspace') { ev.preventDefault(); deleteSel(); return; }
+    if (sel.kind === 'feat') {
+      const f = M.terrain[sel.i].f[sel.j];
+      if (k === 'q' || k === 'Q') change(() => rotateFeat(f, ev.shiftKey ? -5 : -1));
+      else if (k === 'e' || k === 'E') change(() => rotateFeat(f, ev.shiftKey ? 5 : 1));
+      else if (k === 'r' || k === 'R') change(() => rotateFeat(f, 90));
+      return;
+    }
     if (sel.kind !== 'piece') return;
     const t = M.terrain[sel.i];
     if (k === 'q' || k === 'Q') change(() => rotatePiece(t, ev.shiftKey ? -5 : -1));
