@@ -1552,7 +1552,7 @@
   global.Engine = {
     Data, IDB, Catalog, Roster, Force, Sel, openCatalog,
     ev, evInfo, validate, limitOverride, overrideActive, computeEffects, textOp, tidyChar, numericEdit, attachOptions, attachedTarget, attachedLeaders, canAttach, collectInfo, addSel, removeSel, addDefaults, forceDefaults, makeVirtual,
-    constraintValue, selsOf, selsInGroup, unitSizeNote, upgradeRoster, FIX_LEVEL, keywordRule, totalCost, forceCost, rosterCost, costOf, serialize, deserialize, bump,
+    constraintValue, selsOf, selsInGroup, unitSizeNote, unitSizesFor, upgradeRoster, FIX_LEVEL, keywordRule, totalCost, forceCost, rosterCost, costOf, serialize, deserialize, bump,
     get GEN() { return GEN; },
   };
 })(window);

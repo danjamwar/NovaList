@@ -68,6 +68,7 @@
   }
 
   function modal(html, onMount) {
+    const mb = document.querySelector('#modal .modal-box'); if (mb) mb.classList.remove('pv-box');
     $('#modal-body').innerHTML = html; $('#modal').classList.remove('hidden');
     if (onMount) onMount($('#modal-body'));
   }
@@ -509,12 +510,78 @@
       html += `<div class="cat-head">${esc(c)}</div><ul class="add-list">`;
       list.forEach(i => {
         const count = E.selsOf(f, i.n).length;
-        html += `<li data-act="add" data-key="${esc(i.n.key)}"><span class="al-name">${esc(i.e.name)}${count ? ` <span class="badge">×${count}</span>` : ''}</span><span class="cost">${i.cost} pts</span><span class="plus">＋</span></li>`;
+        html += `<li data-act="add" data-key="${esc(i.n.key)}"><span class="al-name">${esc(i.e.name)}${count ? ` <span class="badge">×${count}</span>` : ''}</span><span class="cost">${i.cost} pts</span><button class="al-eye" data-act="preview" data-key="${esc(i.n.key)}" title="Preview this unit without adding it">👁</button><span class="plus">＋</span></li>`;
       });
       html += '</ul>';
     }
     if (!shown.length) html += '<p class="muted">No matching units.</p>';
     return html;
+  }
+
+  // every weapon a unit could take (from all its wargear options), for the preview; ones already equipped are left out
+  function optionWeapons(s, have) {
+    const cat = (s.force && s.force.roster ? s.force.roster.catalog : S.catalog);
+    const seen = new Set(have.map(p => (p.typeName || '') + '|' + p.name.toLowerCase()));
+    const out = [], visited = new Set();
+    const typeName = (p) => p.typeName || (cat.profileTypes.get(p.typeId) || {}).name || '';
+    const take = (p) => {
+      if (!p || !/weapon/i.test(typeName(p))) return;
+      let e; try { e = E.evInfo(p, s); } catch (er) { return; }
+      if (!e || e.hidden) return;
+      const k = typeName(p) + '|' + e.name.toLowerCase();
+      if (seen.has(k)) return; seen.add(k);
+      out.push({ key: 'opt|' + k, typeId: p.typeId, typeName: typeName(p), name: e.name, chars: e.chars, base: e.chars, count: 0, ann: [], changed: [], opt: true });
+    };
+    const fromInfo = (g) => { if (!g) return; (g.profiles || []).forEach(take); (g.infoGroups || []).forEach(fromInfo); (g.infoLinks || []).forEach(l => { const t = cat.get(l.targetId); if (!t) return; if (l.type === 'profile') take(t); else if (l.type === 'infoGroup') fromInfo(t); }); };
+    const walk = (node, depth) => {
+      if (depth > 7) return;
+      for (const c of cat.children(node)) {
+        if (visited.has(c)) continue; visited.add(c);
+        try { if (c.kind !== 'group' && E.ev(E.makeVirtual(s, c, [])).hidden) continue; } catch (er) { /* show it */ }
+        fromInfo(c);
+        walk(c, depth + 1);
+      }
+    };
+    walk(s.node, 0);
+    return out;
+  }
+
+  // ---- preview a unit without adding it: the unit is put in the army only while its datasheet is drawn,
+  // then taken out again straight away (no undo step, no save, the list never shows it)
+  function previewUnit(key) {
+    const f = S.roster.forces[0], cat = S.catalog;
+    const n = cat.rootNodes().find(x => x.key === key);
+    if (!n) return;
+    const keys = [...document.querySelectorAll('.add-list li[data-act="add"]')].map(li => li.dataset.key);
+    const at = keys.indexOf(key);
+    let u = null, body = '', name = '', cost = 0, sizes = '';
+    try {
+      u = E.addSel(f, n, [], 1);
+      const e = E.ev(u); name = e.name; cost = E.totalCost(u, pts());
+      // points for each listed size
+      try {
+        const z = E.unitSizesFor && E.unitSizesFor(cat, f.node.raw || f.node, u.node);
+        let b = null; const w = (x) => x.children.forEach(c => { if (c.node.type === 'model') { if (!b || c.number > b.number) b = c; } else w(c); }); w(u);
+        const models = () => { let m = 0; const ww = (x) => x.children.forEach(c => { if (c.node.type === 'model') m += c.number; ww(c); }); ww(u); return m; };
+        if (z && b && z.sizes.length > 1) {
+          const orig = b.number, base = models();
+          const list = z.sizes.map(sz => { b.number = orig + (sz - base); E.bump(); return `${sz} models: <b>${E.totalCost(u, pts())} pts</b>`; });
+          b.number = orig; E.bump();
+          sizes = `<div class="pv-sizes">${list.join(' · ')}<div class="muted small">Any size in between costs the same as the next size up.</div></div>`;
+        } else if (b) sizes = `<div class="pv-sizes">${models()} model${models() === 1 ? '' : 's'}: <b>${cost} pts</b></div>`;
+      } catch (er) { /* sizes are only a nice extra */ }
+      body = renderDatasheet(u, { allWeapons: true }) + `<h4 class="pv-h">Wargear and options <span class="muted small">(as it comes when added – change them after adding)</span></h4>
+        <div class="opts pv-opts" inert>${renderOptions(u, cat.children(u.node), [], 0)}</div>`;
+    } catch (er) {
+      console.error(er); body = `<p class="muted">Couldn't show this unit: ${esc(er.message)}</p>`;
+    } finally {
+      if (u) { try { E.removeSel(u); } catch (er) { /* ignore */ } E.bump(); }
+    }
+    const nav = keys.length > 1 ? `<button class="btn sm" data-act="preview" data-key="${esc(keys[(at - 1 + keys.length) % keys.length])}" title="Previous unit in the list">◀</button><span class="muted small">${at + 1} / ${keys.length}</span><button class="btn sm" data-act="preview" data-key="${esc(keys[(at + 1) % keys.length])}" title="Next unit in the list">▶</button>` : '';
+    modal(`<div class="pv-head"><h3>👁 ${esc(name)} <span class="muted small">– preview, not in your army</span></h3><div class="pv-nav">${nav}</div></div>
+      ${sizes}<div class="muted small pv-note">Weapon rows marked <span class="opt-tag">option</span> aren't in the default loadout – the unit can take them as wargear options.</div>${body}
+      <div class="row-end pv-foot"><button class="btn" data-act="close-modal">Close</button><button class="btn primary" data-act="preview-add" data-key="${esc(key)}">＋ Add to army</button></div>`);
+    const mb = document.querySelector('#modal .modal-box'); if (mb) { mb.classList.add('pv-box'); mb.scrollTop = 0; }
   }
 
   // ---- unit editor
@@ -919,6 +986,7 @@
     const R = (s.force && s.force.roster) || S.roster;   // the unit's own army (in play mode it can be the opponent's)
     const cat = R.catalog;
     const { profiles, rules } = E.collectInfo(s, true);
+    if (opts.allWeapons) profiles.push(...optionWeapons(s, profiles));
     const e = E.ev(s);
     const byType = new Map();
     profiles.forEach(p => { const k = p.typeName || 'Other'; if (!byType.has(k)) byType.set(k, []); byType.get(k).push(p); });
@@ -938,7 +1006,7 @@
         html += `<div class="sheet-sec"><h4>${esc(k)}</h4>${list.map(p => `<div class="ability"><b>${esc(p.name)}:</b>${(p.ann || []).map(a => ` <span class="ann">${esc(a)}</span>`).join('')} ${fmt(Object.values(p.chars).join(' '))}</div>`).join('')}</div>`;
       } else {
         html += `<div class="sheet-sec"><h4>${esc(k)}</h4><div class="tbl-wrap"><table><thead><tr><th></th>${cols.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
-          ${list.map(p => `<tr><td class="pname">${esc(p.name)}${p.count > 1 && k !== 'Unit' ? ` <span class="muted">×${Math.round(p.count)}</span>` : ''}${(p.ann || []).map(a => ` <span class="ann" title="Changed by ${esc(a)}">${esc(a)}</span>`).join('')}</td>${cols.map(c => D ? dmgCellHtml(p, c, k, D) : cellHtml(p, c)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+          ${list.map(p => `<tr${p.opt ? ' class="opt-w" title="Not in the default loadout – the unit can take it as an option"' : ''}><td class="pname">${esc(p.name)}${p.opt ? ' <span class="opt-tag">option</span>' : ''}${p.count > 1 && k !== 'Unit' ? ` <span class="muted">×${Math.round(p.count)}</span>` : ''}${(p.ann || []).map(a => ` <span class="ann" title="Changed by ${esc(a)}">${esc(a)}</span>`).join('')}</td>${cols.map(c => D ? dmgCellHtml(p, c, k, D) : cellHtml(p, c)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
       }
     }
     if (profiles.some(p => (p.changed || []).length)) html += `<div class="sheet-sec muted small">Values in <span class="modded-key">gold</span> are changed by abilities, wargear, enhancements, attached characters or your detachment.</div>`;
@@ -1276,6 +1344,17 @@
         commit(); break;
       }
       case 'open-showhide': { const sh = showHideSel(S.roster.forces[0]); if (sh) { S.selPath = pathOf(sh); S.mode = 'unit'; S.ptab = 'unit'; renderRoster(); phoneTop(); } break; }
+      case 'preview': previewUnit(el.dataset.key); break;
+      case 'preview-add': {
+        const f = S.roster.forces[0];
+        const n = S.catalog.rootNodes().find(x => x.key === el.dataset.key);
+        if (!n) return;
+        closeModal(); beginChange();
+        const s = E.addSel(f, n, [], 1);
+        S.selPath = pathOf(s); S.mode = 'unit'; S.ptab = 'unit';
+        commit(); phoneTop(); toast(`${E.ev(s).name} added`);
+        break;
+      }
       case 'add': {
         const f = S.roster.forces[0];
         const n = S.catalog.rootNodes().find(x => x.key === el.dataset.key);
