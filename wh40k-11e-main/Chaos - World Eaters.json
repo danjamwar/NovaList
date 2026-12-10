@@ -5076,6 +5076,28 @@
           {"name": "InSv", "$text": "", "typeId": "55a7-5b54-c60d-11dc"},
           {"name": "Base", "$text": "32mm", "typeId": "nr-base-size"}
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "6294-c046-1230-3888",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
+      },
+      {
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "id": "2321-e23e-b02c-2c93",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
       }
     ],
     "sharedRules": [
@@ -5126,7 +5148,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 330},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 350},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -5169,7 +5191,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D6"}]
           },
           {"name": "Deep Strike", "id": "77d5-5b00-c4ca-a7b6", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
-          {"name": "Blessings of Khorne", "id": "392b-d21e-7a78-16d5", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"}
+          {"name": "Blessings of Khorne", "id": "392b-d21e-7a78-16d5", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"},
+          {"name": "Strategic Commander", "id": "0d1d-bff8-b8b8-2c89", "hidden": false, "targetId": "6294-c046-1230-3888", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -5723,7 +5746,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "6\""}]
           },
           {"name": "Blessings of Khorne", "id": "5894-1c7e-9336-2c96", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"},
-          {"name": "Deep Strike", "id": "7076-b0da-b51c-1a6c", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"}
+          {"name": "Deep Strike", "id": "7076-b0da-b51c-1a6c", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
+          {"name": "Strategic Commander", "id": "6f3c-8964-62e7-17ec", "hidden": false, "targetId": "6294-c046-1230-3888", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -6011,7 +6035,7 @@
           {"id": "b004-9e9d-6fd9-b15b", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 200},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 180},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6058,7 +6082,8 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
-          {"name": "Blessings of Khorne", "id": "fe1b-14fd-b42f-2bbf", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"}
+          {"name": "Blessings of Khorne", "id": "fe1b-14fd-b42f-2bbf", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"},
+          {"name": "Strategic Commander", "id": "6a96-6267-8fdd-c9ff", "hidden": false, "targetId": "6294-c046-1230-3888", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -6258,18 +6283,12 @@
             ]
           },
           {
-            "name": "Direct the Slaughter",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "e9b7-b101-3b05-2a0e",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "Once per battle round, one model from your army with this ability can use it when a friendly ^^**World Eaters^^** unit within 12\" of this model is targeted with a Stratagem. If it does, reduce the CP cost of that Stratagem by 1CP.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           }
         ],
         "selectionEntryGroups": [
@@ -6494,7 +6513,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
           {"name": "Deep Strike", "id": "a436-293f-75c6-65dc", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
-          {"name": "Blessings of Khorne", "id": "41de-78e-b9aa-66f1", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"}
+          {"name": "Blessings of Khorne", "id": "41de-78e-b9aa-66f1", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"},
+          {"name": "Strategic Commander", "id": "2129-1538-9464-68b6", "hidden": false, "targetId": "6294-c046-1230-3888", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -6914,7 +6934,7 @@
           {"id": "66f3-99f4-403b-8314", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6956,7 +6976,8 @@
         ],
         "infoLinks": [
           {"name": "Leader", "id": "4f5c-e2fe-23b9-e4b4", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Blessings of Khorne", "id": "87e8-46cb-9300-fc4", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"}
+          {"name": "Blessings of Khorne", "id": "87e8-46cb-9300-fc4", "hidden": false, "targetId": "e68b-b42f-6f7c-4670", "type": "rule"},
+          {"name": "Strategic Commander", "id": "97c6-9795-6dc7-6deb", "hidden": false, "targetId": "6294-c046-1230-3888", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -7796,7 +7817,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 170},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 180},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7979,7 +8000,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 330,
+            "value": 340,
             "conditions": [
               {
                 "childId": "model",
@@ -12573,7 +12594,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 130},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 135},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12721,7 +12742,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 260,
+            "value": 270,
             "conditions": [
               {
                 "childId": "model",
@@ -12754,6 +12775,25 @@
             ]
           },
           {
+            "affects": "self.entries.recursive.profiles.Melee Weapons",
+            "comment": "Relentless Rage",
+            "field": "2337-daa1-6682-b110",
+            "type": "increment",
+            "value": 1,
+            "conditions": [
+              {
+                "childId": "3490-ec82-70b3-c5cf",
+                "childName": "Berzerker Warband",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 15,
@@ -12775,25 +12815,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "affects": "self.entries.recursive.profiles.Melee Weapons",
-            "comment": "Relentless Rage",
-            "field": "2337-daa1-6682-b110",
-            "type": "increment",
-            "value": 1,
-            "conditions": [
-              {
-                "childId": "3490-ec82-70b3-c5cf",
-                "childName": "Berzerker Warband",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -15062,6 +15083,25 @@
             ]
           },
           {
+            "affects": "self.entries.recursive.profiles.Melee Weapons",
+            "comment": "Relentless Rage",
+            "field": "2337-daa1-6682-b110",
+            "type": "increment",
+            "value": 1,
+            "conditions": [
+              {
+                "childId": "3490-ec82-70b3-c5cf",
+                "childName": "Berzerker Warband",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 40,
@@ -15083,25 +15123,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "affects": "self.entries.recursive.profiles.Melee Weapons",
-            "comment": "Relentless Rage",
-            "field": "2337-daa1-6682-b110",
-            "type": "increment",
-            "value": 1,
-            "conditions": [
-              {
-                "childId": "3490-ec82-70b3-c5cf",
-                "childName": "Berzerker Warband",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -15147,7 +15168,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "At the end of your opponent's Movement phase, you can select one enemy unit that was set up on the battlefield within 12\" of this model; this model can then either:\n- Shoot at that unit, but only if it is an eligible target.\n- Declare a charge against that unit (note that even if this charge is successful, this model does not receive any Charge bonus this turn).",
+                "$text": "At the end of your opponent's Movement phase, you can select one enemy unit that was set up on the battlefield within 12\" of this model this phase; this model can then either:\n- Shoot at that unit, but only if it is an eligible target.\n- Declare a charge. This unit must end that charge move engaged with the enemy unit you selected (note that even if this charge is successful, this unit does not receive any Charge bonus this turn).",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -15614,7 +15635,7 @@
           {"id": "ab24-c557-465a-ae46", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 140},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 150},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15785,6 +15806,25 @@
             ]
           },
           {
+            "affects": "self.entries.recursive.profiles.Melee Weapons",
+            "comment": "Relentless Rage",
+            "field": "2337-daa1-6682-b110",
+            "type": "increment",
+            "value": 1,
+            "conditions": [
+              {
+                "childId": "3490-ec82-70b3-c5cf",
+                "childName": "Berzerker Warband",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 15,
@@ -15806,25 +15846,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "affects": "self.entries.recursive.profiles.Melee Weapons",
-            "comment": "Relentless Rage",
-            "field": "2337-daa1-6682-b110",
-            "type": "increment",
-            "value": 1,
-            "conditions": [
-              {
-                "childId": "3490-ec82-70b3-c5cf",
-                "childName": "Berzerker Warband",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -17255,7 +17276,7 @@
           {"id": "4c08-ce28-c27e-8383", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 155},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -18169,7 +18190,7 @@
           {"id": "5572-ee70-6afd-f0ee", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -18355,6 +18376,25 @@
             ]
           },
           {
+            "affects": "self.entries.recursive.profiles.Melee Weapons",
+            "comment": "Relentless Rage",
+            "field": "2337-daa1-6682-b110",
+            "type": "increment",
+            "value": 1,
+            "conditions": [
+              {
+                "childId": "3490-ec82-70b3-c5cf",
+                "childName": "Berzerker Warband",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 10,
@@ -18376,25 +18416,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "affects": "self.entries.recursive.profiles.Melee Weapons",
-            "comment": "Relentless Rage",
-            "field": "2337-daa1-6682-b110",
-            "type": "increment",
-            "value": 1,
-            "conditions": [
-              {
-                "childId": "3490-ec82-70b3-c5cf",
-                "childName": "Berzerker Warband",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -18426,7 +18447,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your opponent's Movement phase, each time an enemy unit is set up or ends a Normal, Advance or Fall Back move within 8\" of this model, any units embarked within it can disembark.",
+                "$text": "In your opponent’s Movement phase, when an enemy unit ends a move within 8\" of this model, units embarked within this model can make a disembark move using the rapid disembark mode.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -25245,7 +25266,7 @@
         "type": "upgrade",
         "categoryLinks": [{"name": "Damage Dx+0 Modifier", "id": "47f4-1ee4-f926-106d", "hidden": false, "primary": false, "targetId": "982b-de77-dd2d-d9bd"}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},

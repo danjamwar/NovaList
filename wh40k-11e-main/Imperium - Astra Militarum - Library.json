@@ -589,7 +589,7 @@
         "characteristics": [
           {
             "name": "Description",
-            "$text": "*This unit can have up to two Leader units attached to it, provided no more than one of those units is a **^^Command Squad^^** unit. If it does, and this Bodyguard unit is destroyed, the Leader units attached to it become separate units, with their original Starting Strengths.*",
+            "$text": "*This unit can have up to two Leader units attached to it, provided no more than one of those units is a **^^Command Squad^^** unit.*",
             "typeId": "9b8f-694b-e5e-b573"
           }
         ]
@@ -838,7 +838,21 @@
         "characteristics": [
           {
             "name": "Description",
-            "$text": "In your Shooting phase, this unit can select one **visible** enemy unit within 12\". That enemy unit is **designated**:\n▪ While a unit is **designated**, that unit has +3\" **detection range**.",
+            "$text": "In your Shooting phase, this unit can select one **visible** enemy unit within 24\". That enemy unit is **designated**:\n▪ While a unit is **designated**, that unit has +3\" **detection range**.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "0f47-4f40-19d7-5d6c",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
             "typeId": "9b8f-694b-e5e-b573"
           }
         ]
@@ -4366,7 +4380,8 @@
         ],
         "infoLinks": [
           {"name": "Voice Of Command", "id": "8199-93f9-224-6c86", "hidden": false, "targetId": "53c9-34f6-2443-a95e", "type": "rule"},
-          {"name": "Leader", "id": "4241-9dc7-3a96-c30d", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "4241-9dc7-3a96-c30d", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "0224-0ea3-4e0e-f010", "hidden": false, "targetId": "0f47-4f40-19d7-5d6c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -5833,7 +5848,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6072,7 +6087,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 145,
+            "value": 130,
             "conditions": [
               {
                 "childId": "model",
@@ -6395,7 +6410,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6644,7 +6659,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 135,
+            "value": 120,
             "conditions": [
               {
                 "childId": "model",
@@ -8224,7 +8239,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8463,7 +8478,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 135,
+            "value": 130,
             "conditions": [
               {
                 "childId": "model",
@@ -12448,7 +12463,7 @@
           {"id": "3469-a8f0-6bb6-d7db", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12637,6 +12652,23 @@
             "conditions": [{"childId": "3bdf-a114-5035-c6ac", "field": "selections", "scope": "primary-catalogue", "shared": true, "type": "instanceOf", "value": 1}]
           },
           {
+            "field": "3469-a8f0-6bb6-d7db",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 10,
@@ -12658,23 +12690,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "3469-a8f0-6bb6-d7db",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -14437,17 +14452,6 @@
                         "type": "selectionEntry",
                         "entryLinks": [
                           {"name": "Weapon Modifications", "id": "e5e7-5f93-95f0-816e", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ]
-                      },
-                      {
-                        "name": "Power weapon",
-                        "id": "215e-6652-320c-525f",
-                        "hidden": false,
-                        "import": true,
-                        "targetId": "600b-6aef-1737-a654",
-                        "type": "selectionEntry",
-                        "entryLinks": [
-                          {"name": "Weapon Modifications", "id": "b143-ae57-cca5-0f1a", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
                         ]
                       }
                     ]
@@ -16743,7 +16747,8 @@
         ],
         "infoLinks": [
           {"name": "Voice Of Command", "id": "7c6f-4215-60e0-15b4", "hidden": false, "targetId": "53c9-34f6-2443-a95e", "type": "rule"},
-          {"name": "Leader", "id": "f3c7-984-639f-4bbc", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "f3c7-984-639f-4bbc", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "0486-f8f4-7456-2788", "hidden": false, "targetId": "0f47-4f40-19d7-5d6c", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -16786,12 +16791,12 @@
             ]
           },
           {
-            "name": "The Lord Solar",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "ea84-ea61-c0c8-2dd6",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [{"name": "Description", "$text": "At the start of your Command phase, If this model is on the battlefield, you gain 1CP.", "typeId": "9b8f-694b-e5e-b573"}]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "The Collegiate Astrolex",
@@ -17325,7 +17330,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -17587,9 +17592,26 @@
             "conditions": [{"childId": "b0ae-12a5-c84-ea45", "field": "selections", "scope": "primary-catalogue", "shared": true, "type": "notInstanceOf", "value": 1}]
           },
           {
+            "field": "3347-8298-3a6d-4341",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 10,
+            "value": 20,
             "conditionGroups": [
               {
                 "type": "and",
@@ -17616,23 +17638,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "3347-8298-3a6d-4341",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -21332,7 +21337,7 @@
           {"id": "7ef6-c8ae-814f-ff59", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 260},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 245},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -21508,6 +21513,23 @@
             "conditions": [{"childId": "3bdf-a114-5035-c6ac", "field": "selections", "scope": "primary-catalogue", "shared": true, "type": "instanceOf", "value": 1}]
           },
           {
+            "field": "7ef6-c8ae-814f-ff59",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 15,
@@ -21537,23 +21559,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "7ef6-c8ae-814f-ff59",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -24408,7 +24413,7 @@
           {"id": "ce80-784d-5dcb-cdbd", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 195},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 180},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -24450,7 +24455,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
           {"name": "Voice Of Command", "id": "7d91-a3df-19b7-952c", "hidden": false, "targetId": "53c9-34f6-2443-a95e", "type": "rule"},
-          {"name": "Damaged: 1-4 Wounds Remaining", "id": "70e8-be19-8ffa-116e", "hidden": false, "targetId": "a626-b90a-cf43-68b4", "type": "profile"}
+          {"name": "Damaged: 1-4 Wounds Remaining", "id": "70e8-be19-8ffa-116e", "hidden": false, "targetId": "a626-b90a-cf43-68b4", "type": "profile"},
+          {"name": "Strategic Commander", "id": "a2e6-15c4-8676-586e", "hidden": false, "targetId": "0f47-4f40-19d7-5d6c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -24591,6 +24597,23 @@
             "conditions": [{"childId": "3bdf-a114-5035-c6ac", "field": "selections", "scope": "primary-catalogue", "shared": true, "type": "instanceOf", "value": 1}]
           },
           {
+            "field": "ce80-784d-5dcb-cdbd",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 15,
@@ -24612,23 +24635,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "ce80-784d-5dcb-cdbd",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -25978,7 +25984,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -26428,31 +26434,6 @@
             "type": "set",
             "value": true,
             "conditions": [{"childId": "b0ae-12a5-c84-ea45", "field": "selections", "scope": "primary-catalogue", "shared": true, "type": "notInstanceOf", "value": 1}]
-          },
-          {
-            "field": "51b2-306e-1021-d207",
-            "type": "increment",
-            "value": 10,
-            "conditionGroups": [
-              {
-                "type": "and",
-                "localConditionGroups": [
-                  {
-                    "field": "selections",
-                    "includeChildForces": true,
-                    "includeChildSelections": true,
-                    "repeats": 1,
-                    "scope": "parent",
-                    "type": "atLeast",
-                    "value": 2,
-                    "conditions": [
-                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
-                      {"childId": "679b-f37f-2388-748", "childName": "Tempestus Scions", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
-                    ]
-                  }
-                ]
-              }
-            ]
           },
           {
             "field": "88ba-54e3-3c8d-6d8f",
@@ -27004,7 +26985,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -27029,7 +27010,8 @@
         ],
         "infoLinks": [
           {"name": "Voice Of Command", "id": "73f-8bd3-d2c2-8eca", "hidden": false, "targetId": "53c9-34f6-2443-a95e", "type": "rule"},
-          {"name": "Leader", "id": "fe0b-b38b-cfaa-bace", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "fe0b-b38b-cfaa-bace", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "800a-cbd7-4c8f-5772", "hidden": false, "targetId": "0f47-4f40-19d7-5d6c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -27113,18 +27095,12 @@
             ]
           },
           {
-            "name": "Tactical Genius",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "bb4d-65d3-bef6-db21",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "Once per battle round, one unit from your army with this ability can use it when a friendly **^^Regiment^^** unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that usage of that Stratagem by 1 CP.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ],
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}],
             "modifiers": [
               {
                 "field": "hidden",
@@ -56768,7 +56744,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "6+"}]
           },
           {"name": "Leader", "id": "126f-fc12-ba71-5e8a", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Devastating Wounds", "id": "e9b7-476f-01b8-e7a3", "hidden": false, "targetId": "be1e-ac8e-1e2c-3528", "type": "rule"}
+          {"name": "Devastating Wounds", "id": "e9b7-476f-01b8-e7a3", "hidden": false, "targetId": "be1e-ac8e-1e2c-3528", "type": "rule"},
+          {"name": "Strategic Commander", "id": "6e6a-54c4-7df3-3c44", "hidden": false, "targetId": "0f47-4f40-19d7-5d6c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -58129,7 +58106,7 @@
           {"id": "d08c-5a81-5975-0f8c", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 290},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 275},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -58169,7 +58146,8 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "D6"}]
           },
-          {"name": "Voice Of Command", "id": "c253-a4cf-7699-a072", "hidden": false, "targetId": "53c9-34f6-2443-a95e", "type": "rule"}
+          {"name": "Voice Of Command", "id": "c253-a4cf-7699-a072", "hidden": false, "targetId": "53c9-34f6-2443-a95e", "type": "rule"},
+          {"name": "Strategic Commander", "id": "7693-aa40-5a4d-0daa", "hidden": false, "targetId": "0f47-4f40-19d7-5d6c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -58310,6 +58288,23 @@
             "conditions": [{"childId": "3bdf-a114-5035-c6ac", "field": "selections", "scope": "primary-catalogue", "shared": true, "type": "instanceOf", "value": 1}]
           },
           {
+            "field": "d08c-5a81-5975-0f8c",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 15,
@@ -58339,23 +58334,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "d08c-5a81-5975-0f8c",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -64439,7 +64417,8 @@
           {"name": "Epic Hero", "id": "f6cf-2e96-02dd-005d", "primary": true, "targetId": "4f3a-f0f7-6647-348d"},
           {"name": "Officer", "id": "e02d-16bc-82c1-88cf", "primary": false, "targetId": "e4d8-c6a1-7c23-ae25"},
           {"name": "Commissar Yarrick", "id": "54bb-37ab-056a-e0b6", "hidden": false, "primary": false, "targetId": "47ba-841a-62ce-27cd"},
-          {"name": "Leader", "id": "0f07-fc7c-5b1c-ad93", "hidden": false, "primary": false, "targetId": "1556-9b56-fba6-4370"}
+          {"name": "Leader", "id": "0f07-fc7c-5b1c-ad93", "hidden": false, "primary": false, "targetId": "1556-9b56-fba6-4370"},
+          {"name": "Commissar", "id": "1fb3-3ad0-36ec-b411", "hidden": false, "primary": false, "targetId": "cf38-2338-aa71-ed56"}
         ],
         "constraints": [
           {
@@ -64454,7 +64433,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 130},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -64468,7 +64447,8 @@
         "entryLinks": [{"name": "Warlord", "id": "9864-aaef-916d-1a05", "hidden": false, "import": true, "sortIndex": 2, "targetId": "ea3f-b52b-8dc7-d365", "type": "selectionEntry"}],
         "infoLinks": [
           {"name": "Voice Of Command", "id": "f43f-2b3b-706f-fcb7", "hidden": false, "targetId": "53c9-34f6-2443-a95e", "type": "rule"},
-          {"name": "Leader", "id": "e6be-159b-8a3f-aac8", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "e6be-159b-8a3f-aac8", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "f68c-75b5-a860-8d2f", "hidden": false, "targetId": "0f47-4f40-19d7-5d6c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -64553,60 +64533,40 @@
             ]
           },
           {
-            "name": "Inspiring Hero (Aura)",
-            "id": "6fce-0499-96be-a4f9",
-            "hidden": false,
-            "typeId": "aecc-a2a4-54d6-841b",
-            "typeName": "Hero of Hades Hive",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "While a friendly **^^Astra Militarum^^** unit is within 6\" of this model, you can re‑roll Battle‑shock and Leadership tests taken for that unit.",
-                "typeId": "8c8a-dbca-6a03-6124"
-              }
-            ]
-          },
-          {
-            "name": "Hero of Hades Hive",
-            "id": "1f34-424e-d574-12f6",
+            "name": "Counterstrategist",
+            "id": "a5ae-afe6-a4f0-c7c0",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your Command phase, you can select one of the abilities in the Hero of Hades Hive section. Until the start of your next Command phase, this model has that ability.",
+                "$text": "In your opponent’s Movement phase, if this unit is unengaged, when an enemy unit ends a move within 8\" of this unit, you can use this ability. If you do, this unit can:\n■ Make a normal move of up to D3+3\".\n■ Or: Make a surge move of up to D6\".\n■ Or: Shoot at that enemy unit using snap shooting.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
           },
           {
-            "name": "Counterstrategist",
-            "id": "6cdd-cc41-84bf-2873",
+            "name": "Decisive Command (Once per battle round, per army)",
+            "id": "e2f0-96bb-816d-e919",
             "hidden": false,
-            "typeId": "aecc-a2a4-54d6-841b",
-            "typeName": "Hero of Hades Hive",
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "At the end of your opponent’s Movement phase, you can select one enemy unit that was set up or ended a move within 8\" of this model, and one friendly **^^Regiment^^** unit within 6\" of and visible to this model that has not made a Normal move or been targeted with the Fire Overwatch Stratagem this phase. That **^^Regiment^^**unit can then either:\n- Make a Normal move of up to D6\".\n- Shoot at that enemy unit, but only if it is an eligible target. Until the end of the phase, each time a model in that unit makes a ranged attack, an unmodified Hit roll of 6 is required to score a hit, irrespective of the attacking weapon’s Ballistic Skill or any modifiers.\n- Make a Surge move. To do so, roll one D6: models in that unit move a number of inches up to the result, but that unit must end that move as close as possible to the closest enemy unit (excluding **^^Aircraft^^**). When doing so, those models can be moved within Engagement Range of that enemy unit. That unit cannot make a Surge move while it is Battle‑shocked or within Engagement Range of one or more enemy units, and can only make one Surge move per phase.",
-                "typeId": "8c8a-dbca-6a03-6124"
+                "$text": "When this model issues an Order to a friendly unit, you can use this ability. If you do, that Order is also issued to each eligible unit within 6\" of that friendly unit.",
+                "typeId": "9b8f-694b-e5e-b573"
               }
             ]
           },
           {
-            "name": "Decisive Command",
-            "id": "198f-5dab-db07-14e3",
+            "name": "Inspiring Hero (Aura)",
+            "id": "58da-f75a-c23f-f4d9",
             "hidden": false,
-            "typeId": "aecc-a2a4-54d6-841b",
-            "typeName": "Hero of Hades Hive",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "The next Order issued by this model can be issued to one eligible friendly unit within 12\" of this model; if this is the first Order issued by a unit from your army this Command phase, that Order affects not only that eligible unit, but every other eligible friendly unit within 6\" of that eligible unit.",
-                "typeId": "8c8a-dbca-6a03-6124"
-              }
-            ]
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [{"name": "Description", "$text": "Friendly **ASTRA MILITARUM** units within 6\" of this model can re-roll leadership rolls.", "typeId": "9b8f-694b-e5e-b573"}]
           }
         ],
         "selectionEntries": [
@@ -64784,7 +64744,8 @@
           {"name": "Squadron", "id": "5268-628a-8b7b-5f21", "hidden": false, "primary": false, "targetId": "4780-be29-8c52-1d20"},
           {"name": "Commissar Graves", "id": "9540-aec9-b62d-059f", "hidden": false, "primary": false, "targetId": "b207-2651-7723-66ef"},
           {"name": "Character", "id": "2503-8bf3-68f4-4dcc", "hidden": false, "primary": false, "targetId": "9cfd-1c32-585f-7d5c"},
-          {"name": "Frame", "id": "0a07-6e7c-b83e-881d", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"}
+          {"name": "Frame", "id": "0a07-6e7c-b83e-881d", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"},
+          {"name": "Commissar", "id": "c993-9761-7398-ae86", "hidden": false, "primary": false, "targetId": "cf38-2338-aa71-ed56"}
         ],
         "constraints": [
           {
@@ -64900,6 +64861,28 @@
             ]
           },
           {
+            "name": "Rush Them!",
+            "id": "e4ee-89d6-adab-6969",
+            "hidden": false,
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [
+              {
+                "name": "Description",
+                "$text": "In your Movement phase, select up to one visible friendly **REGIMENT** unit within 9\" of this model. That unit has +1 to advance/charge rolls until the end of the turn.",
+                "typeId": "9b8f-694b-e5e-b573"
+              }
+            ]
+          },
+          {
+            "name": "Vox-net",
+            "id": "b6c6-5216-8e26-03e3",
+            "hidden": false,
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [{"name": "Description", "$text": "Each time this model issues an Order, it can issue it to an eligible unit up to 12\" away.", "typeId": "9b8f-694b-e5e-b573"}]
+          },
+          {
             "name": "Orders",
             "id": "868d-689e-386a-1415",
             "hidden": false,
@@ -64922,7 +64905,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your Movement phase, each time a friendly **^^Astra Militarum Regiment^^** unit disembarks from a **^^Transport^^** that is within 6\" of this model, after that unit has been set up, this model can issue 1 Order to that **^^Regiment^^** unit, regardless of how many Orders this model has already issued this turn.",
+                "$text": "In your Movement phase, each time a friendly **^^Astra Militarum Regiment^^** unit disembarks from a **^^Transport^^** that is within 12\" of this model, after that unit has been set up, this model can issue 1 Order to that **^^Regiment^^** unit, regardless of how many Orders this model has already issued this turn.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -65177,7 +65160,8 @@
           {"name": "Character", "id": "7471-b8ef-dd84-6421", "hidden": false, "primary": false, "targetId": "9cfd-1c32-585f-7d5c"},
           {"name": "Infantry", "id": "3872-6880-372b-1cd0", "hidden": false, "primary": false, "targetId": "cf47-a0d7-7207-29dc"},
           {"name": "Leader", "id": "70fa-94c1-79c1-e1ef", "hidden": false, "primary": false, "targetId": "1556-9b56-fba6-4370"},
-          {"name": "Officer", "id": "0c60-09b5-8b42-2c89", "hidden": false, "primary": false, "targetId": "e4d8-c6a1-7c23-ae25"}
+          {"name": "Officer", "id": "0c60-09b5-8b42-2c89", "hidden": false, "primary": false, "targetId": "e4d8-c6a1-7c23-ae25"},
+          {"name": "Commissar", "id": "fe82-b7e6-c7d2-73ec", "hidden": false, "primary": false, "targetId": "cf38-2338-aa71-ed56"}
         ],
         "constraints": [
           {
@@ -65298,6 +65282,20 @@
               {
                 "name": "Description",
                 "$text": "Once per turn, at the start of any phase, you can select one friendly **^^Astra Militarum Infantry^^** (excluding units that only contain one model) unit that is Battle‑shocked and within 12\" of this model. If you do, one model in that unit is destroyed, and that unit is no longer Battle‑shocked.",
+                "typeId": "9b8f-694b-e5e-b573"
+              }
+            ]
+          },
+          {
+            "name": "Rush Them!",
+            "id": "fdc1-99ca-facc-be17",
+            "hidden": false,
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [
+              {
+                "name": "Description",
+                "$text": "In your Movement phase, select up to one visible friendly **REGIMENT** unit within 9\" of this model. That unit has +1 to advance/charge rolls until the end of the turn.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -65448,6 +65446,7 @@
           {"id": "6918-6a3f-4c27-f312", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -65627,6 +65626,23 @@
         ],
         "modifiers": [
           {
+            "field": "51b2-306e-1021-d207",
+            "type": "set",
+            "value": 130,
+            "conditions": [
+              {
+                "childId": "model",
+                "field": "selections",
+                "includeChildForces": false,
+                "includeChildSelections": true,
+                "scope": "b566-8903-3a36-62f1",
+                "shared": true,
+                "type": "atLeast",
+                "value": 2
+              }
+            ]
+          },
+          {
             "field": "category",
             "type": "set-primary",
             "value": "8247-35f6-ec2a-7caa",
@@ -65685,7 +65701,7 @@
                 "import": true,
                 "type": "model",
                 "costs": [
-                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0},
                   {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                   {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -67761,7 +67777,7 @@
               {
                 "name": "Fire Zone Purge",
                 "id": "c0cb-43e7-e7e6-11ea",
-                "description": "- If a friendly **MILITARUM TEMPESTUS OFFICER** model is your **WARLORD**, friendly **TEMPESTUS SCIONS** units have:\n-- **BATTLELINE**.\n-- +1 **OC**.\n- When a friendly **MILITARUM TEMPESTUS** unit is **selected to shoot**, if that unit was set up this turn, that unit’s ranged attacks have +1 to **hit rolls**.",
+                "description": "- If a friendly **MILITARUM TEMPESTUS OFFICER** model is your **WARLORD**, friendly **TEMPESTUS SCIONS** units have:\n-- **BATTLELINE**.\n-- +1 **OC**.\n- When a friendly **MILITARUM TEMPESTUS** unit is **selected to shoot**, if that unit was set up this turn, that unit’s ranged attacks have +1 to **hit rolls**.\n- Friendly **MILITARUM TEMPESTUS COMMAND SQUAD** units have the following ability:\n-- **Enemy Position Identified (Once per phase, per army):** In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly **ASTRA MILITARUM** units’ ranged attacks that target that enemy unit have **[IGNORES COVER]**.",
                 "hidden": false
               }
             ]
@@ -67913,7 +67929,7 @@
               {
                 "name": "Masters of Camouflage",
                 "id": "9878-8c91-dee3-c0a1",
-                "description": "Friendly **ASTRA MILITARUM** units (excluding **TITANIC** units) have **Stealth**.",
+                "description": "In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly **ASTRA MILITARUM** units (excluding **TITANIC** units) more than 12\" from that enemy unit have **Stealth** until that unit has shot.",
                 "hidden": false
               }
             ]
@@ -68199,7 +68215,7 @@
               {
                 "name": "Absolutist Principles",
                 "id": "6abe-1ad7-db07-37df",
-                "description": "Friendly **BULLGRYN SQUAD/OGRYN SQUAD/RATLINGS** units have **ABHUMAN**.\n- Friendly **COMMISSAR** models can:\n-- Issue the Take Aim! Order.\n-- Issue 1 Order to a friendly **ABHUMAN** unit.\nThis **detachment** has the **ABHUMAN** tag and cannot be taken with another **ABHUMAN detachment**.",
+                "description": "Friendly **BULLGRYN SQUAD/OGRYN SQUAD/RATLINGS** units have **ABHUMAN**.\n- Friendly **COMMISSAR** models can:\n-- Issue the Take Aim! Order.\n-- Issue 1 Order to a friendly **ABHUMAN** unit.\nFriendly **COMMISSAR/RATLINGS** units have the following ability:\n- **Enemy Position Identified (Once per phase, per army):** In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly **ASTRA MILITARUM** units’ ranged attacks that target that enemy unit have **[IGNORES COVER]**.\n\nThis **detachment** has the **ABHUMAN** tag and cannot be taken with another **ABHUMAN detachment**.",
                 "hidden": false
               }
             ]
@@ -68240,7 +68256,7 @@
               {
                 "name": "Designated Targets",
                 "id": "0887-d27e-6238-e2b7",
-                "description": "Friendly **SCOUT SENTINEL/ASTRA MILITARUM INFANTRY SMOKE** units have the Signal Flares ability.\n\nThis **detachment** has the **RECON** tag and cannot be taken with another **RECON detachment**.",
+                "description": "Friendly **SCOUT SENTINEL/ASTRA MILITARUM INFANTRY SMOKE** units have the Signal Flares and Enemy Position Identified abilities:\n- **Enemy Position Identified (Once per phase, per army):** In your Shooting phase, you can select one visible enemy unit within 18\" of this unit. Friendly **ASTRA MILITARUM** units’ ranged attacks that target that enemy unit have **[IGNORES COVER]**.\n\nThis **detachment** has the **RECON** tag and cannot be taken with another **RECON detachment**.",
                 "hidden": false
               }
             ]
@@ -68419,7 +68435,7 @@
                     "characteristics": [
                       {
                         "name": "Description",
-                        "$text": "**^^Officer^^** model only. While the bearer is leading a unit, each time a model in that unit makes a ranged attack, if that unit Remained Stationary this turn, a Critical Hit is scored on a successful unmodified Hit roll of 5+.",
+                        "$text": "**OFFICER** model only. Add 1 to the number of Orders this **OFFICER** can issue and this **OFFICER** can issue Orders to:\n- **REGIMENT** units.\n- **SQUADRON** units.\n- **TITANIC** units.",
                         "typeId": "9b8f-694b-e5e-b573"
                       }
                     ]

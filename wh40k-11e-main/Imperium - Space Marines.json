@@ -5977,7 +5977,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6135,7 +6135,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 170,
+            "value": 150,
             "conditions": [
               {
                 "id": "9ff8-b14b-f8b3-c6ac",
@@ -7384,7 +7384,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7542,7 +7542,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 170,
+            "value": 160,
             "conditions": [
               {
                 "id": "7fb-b246-7f73-7065",
@@ -8970,7 +8970,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -9144,6 +9144,23 @@
             ]
           },
           {
+            "field": "4db1-8323-7f04-4f08",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 10,
@@ -9165,23 +9182,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "4db1-8323-7f04-4f08",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -12225,7 +12225,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12383,7 +12383,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 180,
+            "value": 190,
             "conditions": [
               {
                 "id": "392e-6b9-8a3c-cc35",
@@ -12410,6 +12410,23 @@
                 "shared": true,
                 "type": "instanceOf",
                 "value": 0
+              }
+            ]
+          },
+          {
+            "field": "9c48-11e8-9134-1696",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
               }
             ]
           },
@@ -12443,23 +12460,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "9c48-11e8-9134-1696",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -12732,7 +12732,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12891,7 +12891,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 220,
+            "value": 210,
             "conditions": [
               {
                 "id": "c465-ba04-3a7-cc0a",
@@ -12918,39 +12918,6 @@
                 "shared": true,
                 "type": "instanceOf",
                 "value": 0
-              }
-            ]
-          },
-          {
-            "field": "51b2-306e-1021-d207",
-            "type": "increment",
-            "value": 20,
-            "conditionGroups": [
-              {
-                "type": "and",
-                "localConditionGroups": [
-                  {
-                    "field": "selections",
-                    "includeChildForces": true,
-                    "includeChildSelections": true,
-                    "repeats": 1,
-                    "scope": "parent",
-                    "type": "atLeast",
-                    "value": 2,
-                    "conditions": [
-                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
-                      {
-                        "childId": "9e9c-bf4d-2d40-be82",
-                        "childName": "Vanguard Veteran Squad with Jump Packs",
-                        "field": "selections",
-                        "scope": "self",
-                        "shared": true,
-                        "type": "instanceOf",
-                        "value": 1
-                      }
-                    ]
-                  }
-                ]
               }
             ]
           },
@@ -13016,6 +12983,39 @@
                     "shared": true,
                     "type": "atLeast",
                     "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 20,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {
+                        "childId": "9e9c-bf4d-2d40-be82",
+                        "childName": "Vanguard Veteran Squad with Jump Packs",
+                        "field": "selections",
+                        "scope": "self",
+                        "shared": true,
+                        "type": "instanceOf",
+                        "value": 1
+                      }
+                    ]
                   }
                 ]
               }
@@ -15073,7 +15073,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15231,7 +15231,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 180,
+            "value": 190,
             "conditions": [
               {
                 "id": "c997-19f1-338e-a1ad",
@@ -15898,7 +15898,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 340,
+            "value": 360,
             "conditions": [
               {
                 "id": "94ce-62b2-5a-8904",
@@ -16064,7 +16064,7 @@
                       {"id": "a999-9249-9872-3fe5", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}
                     ],
                     "costs": [
-                      {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5},
+                      {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
                       {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                       {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                       {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -16594,7 +16594,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 380,
+            "value": 400,
             "conditions": [
               {
                 "id": "20bd-62ed-123-c8f9",
@@ -16781,7 +16781,8 @@
                         "type": "selectionEntry",
                         "entryLinks": [
                           {"name": "Weapon Modifications", "id": "6f5a-4e13-0881-424d", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ]
+                        ],
+                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                       },
                       {
                         "name": "Power fist",
@@ -16881,7 +16882,8 @@
                     "constraints": [
                       {"id": "c48e-22d0-9e81-6bcb", "field": "selections", "scope": "parent", "shared": true, "type": "min", "value": 1},
                       {"id": "949f-e7fc-bc3c-b0d3", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                   }
                 ],
                 "profiles": [
@@ -17020,7 +17022,15 @@
                       {"id": "5a50-35b1-6ad0-687", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}
                     ],
                     "entryLinks": [
-                      {"name": "Chainfist", "id": "3c30-e2f9-b246-61c1", "hidden": false, "import": true, "targetId": "5a2-c6a5-9b4b-605f", "type": "selectionEntry"},
+                      {
+                        "name": "Chainfist",
+                        "id": "3c30-e2f9-b246-61c1",
+                        "hidden": false,
+                        "import": true,
+                        "targetId": "5a2-c6a5-9b4b-605f",
+                        "type": "selectionEntry",
+                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
+                      },
                       {"name": "Power fist", "id": "24dc-f621-033b-474a", "hidden": false, "import": true, "targetId": "f8d8-7e77-4b71-faac", "type": "selectionEntry"}
                     ]
                   }
@@ -19180,7 +19190,7 @@
           {"id": "b079-b683-e6bc-eda7", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 135},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 145},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -20841,7 +20851,7 @@
           {"id": "afca-6976-8a32-3357", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 170},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 180},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -21030,6 +21040,23 @@
             ]
           },
           {
+            "field": "afca-6976-8a32-3357",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 20,
@@ -21059,23 +21086,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "afca-6976-8a32-3357",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -24021,7 +24031,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -24179,7 +24189,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 160,
+            "value": 180,
             "conditions": [
               {
                 "id": "eff2-ccdd-9f4d-9f41",
@@ -27934,7 +27944,7 @@
           {"id": "d2ab-7a17-5a55-fff7", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 140},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 155},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -28135,7 +28145,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 10,
+            "value": 15,
             "conditionGroups": [
               {
                 "type": "and",
@@ -28556,7 +28566,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 10,
+            "value": 15,
             "conditionGroups": [
               {
                 "type": "and",
@@ -30233,6 +30243,31 @@
                 "value": 1
               }
             ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {"childId": "d6c3-e9d2-430d-6c2f", "childName": "Eliminator Squad", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ],
         "profiles": [
@@ -30367,7 +30402,8 @@
                         "constraints": [{"id": "d55f-44c2-e1cd-ad15", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}],
                         "entryLinks": [
                           {"name": "Weapon Modifications", "id": "cf6f-4e63-9e72-f7a7", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                        ]
+                        ],
+                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                       }
                     ],
                     "selectionEntries": [
@@ -30483,7 +30519,8 @@
                         "import": true,
                         "targetId": "631b-bd1f-e76a-e166",
                         "type": "selectionEntry",
-                        "constraints": [{"id": "608b-58c9-7ce4-1563", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}]
+                        "constraints": [{"id": "608b-58c9-7ce4-1563", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}],
+                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                       }
                     ],
                     "selectionEntries": [
@@ -30580,7 +30617,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -30753,6 +30790,23 @@
             ]
           },
           {
+            "field": "49f9-95f4-ca8d-1aec",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 20,
@@ -30774,23 +30828,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "49f9-95f4-ca8d-1aec",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -37213,7 +37250,7 @@
           {"id": "3bf8-e13f-aa70-e10f", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 230},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 220},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -37438,6 +37475,23 @@
             ]
           },
           {
+            "field": "3bf8-e13f-aa70-e10f",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 20,
@@ -37467,23 +37521,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "3bf8-e13f-aa70-e10f",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -37668,7 +37705,7 @@
           {"id": "193a-78ee-5d4d-dd09", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 245},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 260},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -37894,6 +37931,23 @@
             ]
           },
           {
+            "field": "193a-78ee-5d4d-dd09",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 20,
@@ -37923,23 +37977,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "193a-78ee-5d4d-dd09",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -38157,7 +38194,7 @@
           {"id": "8100-9eaa-2e38-3de5", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 190},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 200},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -38387,6 +38424,23 @@
             ]
           },
           {
+            "field": "8100-9eaa-2e38-3de5",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 20,
@@ -38408,23 +38462,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "8100-9eaa-2e38-3de5",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -38667,7 +38704,7 @@
           {"id": "af18-23a4-2b0b-3ef2", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 260},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 270},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -38897,6 +38934,23 @@
             ]
           },
           {
+            "field": "af18-23a4-2b0b-3ef2",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 20,
@@ -38926,23 +38980,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "af18-23a4-2b0b-3ef2",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -39153,7 +39190,7 @@
           {"id": "39c3-82ac-b5ce-3a83", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 6}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -39890,7 +39927,7 @@
           {"id": "7ee5-9b75-91cb-d4a4", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 6}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -40236,7 +40273,8 @@
                     "type": "selectionEntry",
                     "entryLinks": [
                       {"name": "Weapon Modifications", "id": "72ae-89c7-04e4-8635", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                   }
                 ],
                 "selectionEntries": [
@@ -40314,7 +40352,8 @@
                           {"name": "Keywords", "$text": "Rapid Fire 6", "typeId": "7f1b-8591-2fcf-d01c"}
                         ]
                       }
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                   }
                 ]
               },
@@ -45561,7 +45600,7 @@
           {"id": "c6af-c9f4-97c0-3812", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -45766,6 +45805,39 @@
                 "shared": true,
                 "type": "atLeast",
                 "value": 1
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {
+                        "childId": "137c-2add-1a51-ee96",
+                        "childName": "Librarian in Phobos Armour",
+                        "field": "selections",
+                        "scope": "self",
+                        "shared": true,
+                        "type": "instanceOf",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -47951,7 +48023,7 @@
           {"id": "ea26-d291-7cb9-7a11", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -48173,7 +48245,32 @@
             "type": "append",
             "value": "Lance"
           },
-          {"affects": "group", "field": "add-info", "type": "add", "value": "2ebc-abdf-8129-6c57"}
+          {"affects": "group", "field": "add-info", "type": "add", "value": "2ebc-abdf-8129-6c57"},
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {"childId": "5d1d-2230-8199-3ab3", "childName": "Chaplain on Bike", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         ],
         "profiles": [
           {
@@ -52295,7 +52392,7 @@
           {"id": "fa36-ba2c-cc44-6173", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -66047,7 +66144,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -66206,7 +66303,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 190,
+            "value": 180,
             "conditions": [
               {
                 "id": "e634-3709-1823-c93",
@@ -66217,6 +66314,23 @@
                 "shared": true,
                 "type": "atLeast",
                 "value": 6
+              }
+            ]
+          },
+          {
+            "field": "97a8-2507-5003-1c12",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
               }
             ]
           },
@@ -66250,23 +66364,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "97a8-2507-5003-1c12",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -66661,7 +66758,7 @@
           {"id": "55d4-3355-4a5b-4f5b", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 125},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 135},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -66849,7 +66946,7 @@
                     "repeats": 1,
                     "scope": "parent",
                     "type": "atLeast",
-                    "value": 2,
+                    "value": 1,
                     "conditions": [
                       {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
                       {"childId": "2f2e-d99b-b235-163a", "childName": "Company Heroes", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
@@ -72793,7 +72890,7 @@
         ],
         "constraints": [{"id": "11b1-404d-a5fd-f5b2", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -72861,6 +72958,31 @@
                 "shared": true,
                 "type": "instanceOf",
                 "value": 0
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {"childId": "2e1f-9342-f5e8-37ab", "childName": "Land Speeder", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -76323,7 +76445,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 380,
+            "value": 400,
             "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "390e-706b-a059-378b", "shared": true, "type": "greaterThan", "value": 5}]
           },
           {
@@ -76339,6 +76461,39 @@
                 "scope": "force",
                 "shared": true,
                 "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "field": "category",
+            "type": "add",
+            "value": "e21f-8e64-c5d-7df0",
+            "conditions": [
+              {
+                "childId": "470a-6daa-9014-12df",
+                "field": "selections",
+                "includeChildForces": false,
+                "includeChildSelections": false,
+                "scope": "primary-catalogue",
+                "shared": true,
+                "type": "instanceOf",
+                "value": 0
+              }
+            ]
+          },
+          {
+            "field": "category",
+            "type": "set-primary",
+            "value": "8886-848f-a0f9-1e19",
+            "conditions": [
+              {
+                "childId": "f89b-84e0-6e3b-f1e2",
+                "childName": "Imperium - Adeptus Astartes - Deathwatch",
+                "field": "selections",
+                "scope": "primary-catalogue",
+                "shared": true,
+                "type": "notInstanceOf",
                 "value": 1
               }
             ]
@@ -76373,39 +76528,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "category",
-            "type": "add",
-            "value": "e21f-8e64-c5d-7df0",
-            "conditions": [
-              {
-                "childId": "470a-6daa-9014-12df",
-                "field": "selections",
-                "includeChildForces": false,
-                "includeChildSelections": false,
-                "scope": "primary-catalogue",
-                "shared": true,
-                "type": "instanceOf",
-                "value": 0
-              }
-            ]
-          },
-          {
-            "field": "category",
-            "type": "set-primary",
-            "value": "8886-848f-a0f9-1e19",
-            "conditions": [
-              {
-                "childId": "f89b-84e0-6e3b-f1e2",
-                "childName": "Imperium - Adeptus Astartes - Deathwatch",
-                "field": "selections",
-                "scope": "primary-catalogue",
-                "shared": true,
-                "type": "notInstanceOf",
-                "value": 1
               }
             ]
           }
@@ -87419,7 +87541,7 @@
                 "type": "upgrade",
                 "constraints": [{"id": "2602-e027-268f-7970", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 1}],
                 "costs": [
-                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
+                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 25},
                   {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                   {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -89918,7 +90040,7 @@
                   }
                 ],
                 "costs": [
-                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
+                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 30},
                   {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                   {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -89987,7 +90109,7 @@
                   }
                 ],
                 "costs": [
-                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
+                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
                   {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                   {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -110587,7 +110709,8 @@
                     "type": "selectionEntry",
                     "entryLinks": [
                       {"name": "Weapon Modifications", "id": "9a76-0c62-4557-7e96", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                   },
                   {
                     "name": "Power weapon",
@@ -110656,7 +110779,8 @@
                     "type": "selectionEntry",
                     "entryLinks": [
                       {"name": "Weapon Modifications", "id": "8b9c-5169-ef2a-98fe", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                   },
                   {
                     "name": "Power weapon",
@@ -110768,7 +110892,8 @@
                     "type": "selectionEntry",
                     "entryLinks": [
                       {"name": "Weapon Modifications", "id": "f0d4-6554-59e3-5997", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                   },
                   {
                     "name": "Power weapon",
@@ -110784,7 +110909,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10}]
           },
           {
             "name": "Cyclone Missile Launcher, Storm Bolter and/or melee weapon",
@@ -110927,7 +111053,7 @@
                   {"id": "109c-0278-4f49-26b5", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}
                 ],
                 "costs": [
-                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5},
+                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
                   {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                   {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -110991,7 +111117,8 @@
                 ],
                 "entryLinks": [
                   {"name": "Weapon Modifications", "id": "b001-5c0f-c524-6f70", "hidden": false, "import": true, "targetId": "f9da-852a-d7f0-92e9", "type": "selectionEntryGroup"}
-                ]
+                ],
+                "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
               }
             ]
           },

@@ -1725,7 +1725,7 @@
         ],
         "constraints": [{"id": "a38-8830-2c5f-3c8f", "field": "selections", "scope": "roster", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 415},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 385},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -2310,7 +2310,7 @@
           {"id": "e09c-adde-4d09-b66f", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 200},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 210},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -3035,7 +3035,7 @@
           {"id": "6612-f6f7-c1c0-0708", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 150},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 160},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -3218,7 +3218,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 10,
+            "value": 15,
             "conditionGroups": [
               {
                 "type": "and",
@@ -3394,7 +3394,7 @@
           {"id": "0a08-710c-0f4c-679c", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -4292,7 +4292,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 135},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -4446,6 +4446,7 @@
               }
             ]
           },
+          {"affects": "self.entries.group.recursive.profiles.Unit", "field": "bef7-942a-1a23-59f8", "type": "increment", "value": 1},
           {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
@@ -4461,7 +4462,7 @@
                     "repeats": 1,
                     "scope": "parent",
                     "type": "atLeast",
-                    "value": 2,
+                    "value": 1,
                     "conditions": [
                       {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
                       {
@@ -4478,8 +4479,7 @@
                 ]
               }
             ]
-          },
-          {"affects": "self.entries.group.recursive.profiles.Unit", "field": "bef7-942a-1a23-59f8", "type": "increment", "value": 1}
+          }
         ],
         "profiles": [
           {
@@ -5545,7 +5545,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 380,
+            "value": 400,
             "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "6135-d842-8e61-889d", "shared": true, "type": "greaterThan", "value": 5}]
           },
           {
@@ -5719,7 +5719,15 @@
                       {"id": "812d-224b-33c6-a18f-max", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "max", "value": 1}
                     ],
                     "entryLinks": [
-                      {"name": "Chainfist", "id": "f388-cec0-e3a1-8d35", "hidden": false, "import": true, "targetId": "5a2-c6a5-9b4b-605f", "type": "selectionEntry"},
+                      {
+                        "name": "Chainfist",
+                        "id": "f388-cec0-e3a1-8d35",
+                        "hidden": false,
+                        "import": true,
+                        "targetId": "5a2-c6a5-9b4b-605f",
+                        "type": "selectionEntry",
+                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
+                      },
                       {"name": "Power fist", "id": "9b62-9df7-0972-12f6", "hidden": false, "import": true, "targetId": "f8d8-7e77-4b71-faac", "type": "selectionEntry"}
                     ],
                     "selectionEntries": [
@@ -5820,7 +5828,8 @@
                     "constraints": [
                       {"id": "1d0d-d688-0798-e520-min", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "min", "value": 1},
                       {"id": "1d0d-d688-0798-e520-max", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "max", "value": 1}
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                   }
                 ],
                 "infoLinks": [{"name": "Deathwing Terminator", "id": "6436-7572-8273-78d0", "hidden": false, "targetId": "2081-666b-15c3-57cc", "type": "profile"}]

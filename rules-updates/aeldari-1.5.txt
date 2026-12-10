@@ -1,0 +1,53 @@
+AELDARI FACTION PACK 1.5 – NEW ABILITY WORDING
+=============================================
+Paste the wording for each ability from the Faction Pack PDF under its heading
+(between the === line and the next one). Just the rule text – no quote marks needed.
+Leave a section empty to skip it. Save the file, then tell Claude it's ready.
+
+Tip: for **bold** keywords (e.g. AELDARI, VEHICLE) you can type them in CAPITALS –
+NovaList shows them as keywords either way.
+
+=== Strategic Commander
+(new army rule – PDF page 30, "Army Rules". It will be added to Autarch, Autarch Wayleaper,
+ Eldrad Ulthran and Prince Yriel)
+At the start of the battle round, if a model with this ability is your WARLORD, gain 1CP
+
+=== Tactical Leader
+(PDF page 31 – replaces Path of Command on Autarch and Autarch Wayleaper, Diviner of the
+ Futures on Eldrad Ulthran, and Reborn Mastermind on the Ynnari Archon)
+When you target this unit with a core stratagem, that use is -1 CP.’
+
+
+=== Relentless Fusillade
+(PDF page 32 – Wraithknight: replaces Point-blank Devastation)
+When this unit is selected to make a fall-back move, that fall-back move does not prevent this unit from being eligible to shoot
+
+=== Acrobatic Escape
+(PDF page 31 – Starweaver: new ability)
+When a unit embarked within this unit is selected to make an emergency disembark move, +1 to those hazard rolls.
+
+=== Harassment Fire
+(PDF page 32 – Vypers: replaces the current wording)
+‘In your Shooting phase, when this unit has shot, if this unit is
+unengaged, you can use this ability. If you do:
+▪ This unit can make a normal move of up to D6".
+▪ This unit is not eligible to declare a charge until the end of the turn
+
+=== Herald of Ynnead
+(PDF page 32/33 – Yvraine: replaces the current wording)
+At the start of the Fight phase, select one enemy unit within
+Engagement Range of this model. Until the end of the phase, each time
+a friendly AELDARI model makes an attack that targets that unit, that
+model’s attacks can:
+▪ Re‑roll hit rolls of 1.
+▪ Re‑roll wound rolls of 1.
+
+=== Hallucinogen Grenades
+(PDF page 1, "What's new" – Starfangs: replaces the current wording)
+‘In your Shooting phase, when this unit has shot, select up to one
+enemy unit (excluding MONSTER/VEHICLE units) hit by those Starfang
+Grenade Launcher attacks. That enemy unit is hallucinating until the
+start of your next turn:
+▫ While a unit is hallucinating, that unit’s ranged attacks have ‑6" R
+(to a minimum of 6" R)
+

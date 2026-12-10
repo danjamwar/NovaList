@@ -312,6 +312,20 @@
           {"name": "D", "$text": "1", "typeId": "3254-9fe6-d824-513e"},
           {"name": "Keywords", "typeId": "893f-9000-ccf7-648e"}
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "a6cf-7f63-3ab4-1b5c",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
       }
     ],
     "sharedRules": [
@@ -393,7 +407,8 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "5+"}]
           },
-          {"name": "Lone Operative", "id": "0583-ed31-4145-7a1e", "hidden": false, "targetId": "a8a0-8fe7-898-e0f3", "type": "rule"}
+          {"name": "Lone Operative", "id": "0583-ed31-4145-7a1e", "hidden": false, "targetId": "a8a0-8fe7-898-e0f3", "type": "rule"},
+          {"name": "Strategic Commander", "id": "2a53-3db4-b35f-d57c", "hidden": false, "targetId": "a6cf-7f63-3ab4-1b5c", "type": "profile"}
         ],
         "profiles": [
           {
@@ -552,7 +567,7 @@
         ],
         "constraints": [{"id": "f5ce-3f52-3eba-2880", "field": "selections", "includeChildSelections": true, "scope": "roster", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 340},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 315},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -622,7 +637,8 @@
             "targetId": "b68a-5ded-65ac-98c",
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "D6"}]
-          }
+          },
+          {"name": "Strategic Commander", "id": "7ec8-4aff-bd47-5d0c", "hidden": false, "targetId": "a6cf-7f63-3ab4-1b5c", "type": "profile"}
         ],
         "profiles": [
           {
@@ -974,7 +990,8 @@
               },
               {"field": "name", "type": "append", "value": "6\""}
             ]
-          }
+          },
+          {"name": "Strategic Commander", "id": "1463-abca-7191-c173", "hidden": false, "targetId": "a6cf-7f63-3ab4-1b5c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -2908,7 +2925,8 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
-          {"name": "Thrill Seekers", "id": "b68c-27d6-00e2-5277", "hidden": false, "targetId": "1674-23e6-eacf-9624", "type": "rule"}
+          {"name": "Thrill Seekers", "id": "b68c-27d6-00e2-5277", "hidden": false, "targetId": "1674-23e6-eacf-9624", "type": "rule"},
+          {"name": "Strategic Commander", "id": "6d9d-837d-db5b-658e", "hidden": false, "targetId": "a6cf-7f63-3ab4-1b5c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -3306,7 +3324,7 @@
           {"id": "d5b8-1ef3-ea6d-1b93", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 205},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 190},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -3355,7 +3373,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
           {"name": "Thrill Seekers", "id": "3c13-f5e5-b73b-d7f4", "hidden": false, "targetId": "1674-23e6-eacf-9624", "type": "rule"},
-          {"name": "Deep Strike", "id": "7f25-4c6d-39a4-2b3a", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"}
+          {"name": "Deep Strike", "id": "7f25-4c6d-39a4-2b3a", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
+          {"name": "Strategic Commander", "id": "b644-6bd4-97e8-d5f5", "hidden": false, "targetId": "a6cf-7f63-3ab4-1b5c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -4358,7 +4377,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8000,7 +8019,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 160},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 150},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8745,7 +8764,7 @@
           {"id": "8163-74a2-748f-1370", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 155},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -9589,7 +9608,7 @@
           {"id": "73b1-cb96-78ab-c1ba", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15345,7 +15364,7 @@
         "type": "upgrade",
         "categoryLinks": [{"name": "Damage Dx+0 Modifier", "id": "ef16-8810-ed8d-f346", "hidden": false, "primary": false, "targetId": "982b-de77-dd2d-d9bd"}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -16932,7 +16951,13 @@
                 "hidden": false,
                 "typeId": "9cc3-6d83-4dd3-9b64",
                 "typeName": "Abilities",
-                "characteristics": [{"name": "Description", "$text": "When you target this unit with the **Heroic Intervention stratagem**, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
+                "characteristics": [
+                  {
+                    "name": "Description",
+                    "$text": "**EMPEROR’S CHILDREN** model only. When you target this unit with the **Heroic Intervention stratagem**, that use is -1 CP.",
+                    "typeId": "9b8f-694b-e5e-b573"
+                  }
+                ]
               }
             ]
           },

@@ -925,13 +925,27 @@
         "typeId": "9cc3-6d83-4dd3-9b64",
         "typeName": "Abilities",
         "characteristics": [{"name": "Description", "$text": "This model has a 5+ invulnerable save against ranged attacks.", "typeId": "9b8f-694b-e5e-b573"}]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "179e-bbd8-6ce5-b0a3",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
       }
     ],
     "sharedRules": [
       {
         "name": "Harbingers of Dread",
         "id": "d71a-a59f-aafd-3723",
-        "description": "If your Army Faction is ^^**Chaos Knights^^**, each model from your army with this ability gains Dread abilities, depending which are active for your army. The Deathly Terror ability is active for your army from the start of the battle. In addition, at the start of the first, third and fifth battle rounds, you can either select one of the other Dread abilities or randomly select two Dread abilities to apply by rolling two D6 and applying the results rolled, from those numbered 1-6 below.\n\nAny Dread abilities that have been selected are active until the end of the battle. You cannot select the same Dread ability more than once, and any duplicated Dread abilities (as a result of randomly selecting them) have no additional effect.\n\n\n**N/A - Deathly Terror (Aura)**\nWhile an enemy unit is within 9\" of this model, worsen the Leadership characteristic of models in that unit by 1.\n\n**1 - Despair (Aura)**\nWhile an enemy unit is within 9\" of this model, worsen the Leadership characteristic of models in that unit by 1. This is cumulative with the Deathly Terror ability (see above).\n\n**2 - Doom**\nEach time this model makes an attack, if the target is Battle-shocked, add 1 to the Wound roll.\n\n**3 - Darkness**\nThis model has **Stealth**.\n\n**4 - Dismay (Aura)**\nIn the Battle-shock step of your opponent's Command phase, for each enemy unit that is below its Starting Strength and within 9\" of this model, that enemy unit must take a Battle-shock test.\n\n**5 - Delirium (Aura)**\nWhile an enemy unit that is Below Half-strength is within 9\" of this model, each time that model fails a Battle-shock test, it suffers D3 mortal wounds.\n\n**6 - Dominion**\nAdd 3\" to the range of this model's Aura abilities.",
+        "description": "If your Army Faction is ^^**Chaos Knights^^**, each unit from your army with this ability has Dread abilities, depending which are active for your army (see below). The Deathly Terror ability is active for your army from the start of the battle. In addition, at the start of the first, second and fourth battle rounds, you can either select one of the other Dread abilities or randomly select two Dread abilities to be active for your army by rolling two D6, re-rolling duplicate results, and applying the results rolled, from those numbered 1-6 below.\n\nAny Dread abilities that have been selected are active for your army until the end of the battle. You cannot select the same Dread ability more than once per battle and any duplicated Dread abilities (as a result of randomly selecting them) have no additional effect.\n\n\n**N/A - Deathly Terror (Aura)**\nWhile an enemy unit is within 9\" of this unit, worsen the Leadership characteristic of models in that unit by 1.\n\n**1 - Despair (Aura)**\nIn your Command phase, you can select one enemy unit within 12\" of a friendly **CHARACTER** unit with this ability. That enemy unit makes a battle-shock roll.\n\n**2 - Doom**\nEach time a model in this unit makes an attack that targets a Battle-shocked unit, add 1 to the Wound roll.\n\n**3 - Darkness**\nIn your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly **CHAOS KNIGHTS** units more than 12\" from that enemy unit have **Stealth** until that unit has shot.\n\n**4 - Dismay (Aura)**\nIn the Battle-shock step of your opponent's Command phase, for each enemy unit that is below its Starting Strength and within 9\" of this model, that enemy unit must take a Battle-shock test.\n\n**5 - Delirium (Aura)**\nWhile an enemy unit that is Below Half-strength is within 9\" of this model, each time that unit fails a Battle-shock test, it suffers D3 mortal wounds.\n\n**6 - Dominion**\nAdd 3\" to the range of this model's Aura abilities.",
         "hidden": false,
         "modifiers": [
           {
@@ -3715,7 +3729,8 @@
           },
           {"name": "Harbingers of Dread", "id": "daaf-7ef7-c7cb-462b", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Damaged: 1-9 wounds remaining", "id": "e4ea-9586-78bd-615b", "hidden": false, "targetId": "12ce-2a62-9fea-74bd", "type": "profile"},
-          {"name": "*Invulnerable Save", "id": "0b67-c7a8-b249-135d", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "0b67-c7a8-b249-135d", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "5720-8083-c5a0-f8de", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -4151,7 +4166,7 @@
                     "collective": false,
                     "hidden": false,
                     "import": true,
-                    "targetId": "5eca-c264-36cf-172e",
+                    "targetId": "2463-2966-7aba-0baf",
                     "type": "selectionEntry",
                     "selectionEntryGroups": [
                       {
@@ -4896,6 +4911,51 @@
         ]
       },
       {
+        "name": "Reaper chainsword",
+        "id": "2463-2966-7aba-0baf",
+        "collective": false,
+        "hidden": false,
+        "import": true,
+        "type": "upgrade",
+        "categoryLinks": [{"name": "Melee Weapon", "id": "3c50-1a86-0cb5-e7f6", "hidden": false, "primary": false, "targetId": "ccdd-3987-11ed-90cd"}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0}],
+        "profiles": [
+          {
+            "name": "➤ Reaper chainsword - strike",
+            "id": "0c3b-790b-2a40-a09d",
+            "hidden": false,
+            "typeId": "8a40-4aaa-c780-9046",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+              {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
+              {"name": "A", "$text": "5", "typeId": "2337-daa1-6682-b110"},
+              {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
+              {"name": "S", "$text": "14", "typeId": "ab33-d393-96ce-ccba"},
+              {"name": "AP", "$text": "-4", "typeId": "41a0-1301-112a-e2f2"},
+              {"name": "D", "$text": "6", "typeId": "3254-9fe6-d824-513e"},
+              {"name": "Keywords", "typeId": "893f-9000-ccf7-648e"}
+            ]
+          },
+          {
+            "name": "➤ Reaper chainsword - sweep",
+            "id": "0b6b-284a-4a46-7b46",
+            "hidden": false,
+            "typeId": "8a40-4aaa-c780-9046",
+            "typeName": "Melee Weapons",
+            "characteristics": [
+              {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
+              {"name": "A", "$text": "15", "typeId": "2337-daa1-6682-b110"},
+              {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
+              {"name": "S", "$text": "9", "typeId": "ab33-d393-96ce-ccba"},
+              {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
+              {"name": "D", "$text": "2", "typeId": "3254-9fe6-d824-513e"},
+              {"name": "Keywords", "typeId": "893f-9000-ccf7-648e"}
+            ]
+          }
+        ],
+        "comment": "Knight Desecrator/Despoiler (Faction Pack 1.3)"
+      },
+      {
         "name": "Warpstrike claw",
         "id": "5623-efa6-bed8-fa42",
         "collective": false,
@@ -4913,7 +4973,7 @@
             "typeName": "Melee Weapons",
             "characteristics": [
               {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-              {"name": "A", "$text": "4", "typeId": "2337-daa1-6682-b110"},
+              {"name": "A", "$text": "5", "typeId": "2337-daa1-6682-b110"},
               {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
               {"name": "S", "$text": "20", "typeId": "ab33-d393-96ce-ccba"},
               {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
@@ -4929,7 +4989,7 @@
             "typeName": "Melee Weapons",
             "characteristics": [
               {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-              {"name": "A", "$text": "8", "typeId": "2337-daa1-6682-b110"},
+              {"name": "A", "$text": "10", "typeId": "2337-daa1-6682-b110"},
               {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
               {"name": "S", "$text": "10", "typeId": "ab33-d393-96ce-ccba"},
               {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
@@ -5271,7 +5331,8 @@
           },
           {"name": "Harbingers of Dread", "id": "053e-d6d6-3ef0-be8e", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Damaged: 1-9 wounds remaining", "id": "ed66-ef4e-c2-b782", "hidden": false, "targetId": "12ce-2a62-9fea-74bd", "type": "profile"},
-          {"name": "*Invulnerable Save", "id": "d0be-44df-8f46-ae6a", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "d0be-44df-8f46-ae6a", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "b744-12b2-7652-218b", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -5477,7 +5538,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "This unit’s ranged attacks that target a MONSTER/VEHICLE unit can ignore modifiers to this unit’s: \n- BS. \n- Hit rolls and wound rolls.",
+                "$text": "This unit’s ranged attacks that target a MONSTER/VEHICLE unit can ignore modifiers to this unit’s: \n- BS and WS. \n- Hit rolls and wound rolls.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -5673,7 +5734,7 @@
                     "collective": false,
                     "hidden": false,
                     "import": true,
-                    "targetId": "5eca-c264-36cf-172e",
+                    "targetId": "2463-2966-7aba-0baf",
                     "type": "selectionEntry",
                     "selectionEntryGroups": [
                       {
@@ -5818,7 +5879,8 @@
           {"name": "Sustained Hits", "id": "6ad4-77bf-0a46-8d85", "hidden": false, "targetId": "1897-c22c-9597-12b1", "type": "rule"},
           {"name": "Harbingers of Dread", "id": "13cb-a4f0-dc88-7b1f", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Damaged: 1-9 wounds remaining", "id": "a17-18d3-8c51-c8b4", "hidden": false, "targetId": "12ce-2a62-9fea-74bd", "type": "profile"},
-          {"name": "*Invulnerable Save", "id": "316f-d8c8-ab3c-8135", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "316f-d8c8-ab3c-8135", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "87c0-af5e-725e-7e26", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -6360,7 +6422,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D6"}]
           },
           {"name": "Harbingers of Dread", "id": "8b67-d967-873f-8919", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
-          {"name": "Damaged: 1-9 wounds remaining", "id": "c9f9-667d-d596-a1d7", "hidden": false, "targetId": "12ce-2a62-9fea-74bd", "type": "profile"}
+          {"name": "Damaged: 1-9 wounds remaining", "id": "c9f9-667d-d596-a1d7", "hidden": false, "targetId": "12ce-2a62-9fea-74bd", "type": "profile"},
+          {"name": "Strategic Commander", "id": "0970-eb12-1321-7634", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -6891,7 +6954,7 @@
           {"id": "0bdf-821e-0d47-0b79", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 390},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 400},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6943,7 +7006,8 @@
           },
           {"name": "Harbingers of Dread", "id": "3e23-1899-b1ea-0d4f", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Damaged: 1-10 wounds remaining", "id": "bd9f-efd3-8aee-df65", "hidden": false, "targetId": "7400-7387-dae-781f", "type": "profile"},
-          {"name": "*Invulnerable Save", "id": "3c96-c167-5c0d-9c7f", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "3c96-c167-5c0d-9c7f", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "c63c-28dc-8ac7-d413", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -7132,13 +7196,7 @@
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "While a friendly ^^**War Dog^^** model is within 6\" of this model, that ^^**War Dog^^** model has the Benefit of Cover.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ]
+            "characteristics": [{"name": "Description", "$text": "Friendly **WAR DOG** units within 6\" of this unit have Feel No Pain 6+.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "Bastion of Corruption",
@@ -7697,7 +7755,7 @@
                               {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
                               {"name": "A", "$text": "D6+3", "typeId": "3bb-c35f-f54-fb08"},
                               {"name": "BS", "$text": "3+", "typeId": "94d-8a98-cf90-183e"},
-                              {"name": "S", "$text": "8", "typeId": "2229-f494-25db-c5d3"},
+                              {"name": "S", "$text": "9", "typeId": "2229-f494-25db-c5d3"},
                               {"name": "AP", "$text": "-3", "typeId": "9ead-8a10-520-de15"},
                               {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
                               {"name": "Keywords", "$text": "Blast", "typeId": "7f1b-8591-2fcf-d01c"}
@@ -7713,7 +7771,7 @@
                               {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
                               {"name": "A", "$text": "D6+3", "typeId": "3bb-c35f-f54-fb08"},
                               {"name": "BS", "$text": "3+", "typeId": "94d-8a98-cf90-183e"},
-                              {"name": "S", "$text": "9", "typeId": "2229-f494-25db-c5d3"},
+                              {"name": "S", "$text": "10", "typeId": "2229-f494-25db-c5d3"},
                               {"name": "AP", "$text": "-4", "typeId": "9ead-8a10-520-de15"},
                               {"name": "D", "$text": "3", "typeId": "a354-c1c8-a745-f9e3"},
                               {"name": "Keywords", "$text": "Blast, Hazardous", "typeId": "7f1b-8591-2fcf-d01c"}
@@ -7778,10 +7836,10 @@
                             "typeName": "Ranged Weapons",
                             "characteristics": [
                               {"name": "Range", "$text": "18\"", "typeId": "9896-9419-16a1-92fc"},
-                              {"name": "A", "$text": "3D6", "typeId": "3bb-c35f-f54-fb08"},
+                              {"name": "A", "$text": "D6+6", "typeId": "3bb-c35f-f54-fb08"},
                               {"name": "BS", "$text": "N/A", "typeId": "94d-8a98-cf90-183e"},
-                              {"name": "S", "$text": "8", "typeId": "2229-f494-25db-c5d3"},
-                              {"name": "AP", "$text": "-1", "typeId": "9ead-8a10-520-de15"},
+                              {"name": "S", "$text": "10", "typeId": "2229-f494-25db-c5d3"},
+                              {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
                               {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
                               {"name": "Keywords", "$text": "Ignores Cover, Torrent", "typeId": "7f1b-8591-2fcf-d01c"}
                             ]
@@ -8116,7 +8174,7 @@
                   {
                     "name": "Paragons of Terror",
                     "id": "d6b0-94f1-ee06-6fa3",
-                    "description": "At the start of the first battle round, after selecting one or more Dread abilities to be active for your army, you can select one additional Dread ability to be active for your army (this additional Dread ability cannot be randomly selected).",
+                    "description": "Instead of selecting Dread abilities as part of the Harbingers of Dread army rule, at the start of the first battle round, all Dread abilities are active for your army.",
                     "hidden": false
                   }
                 ]
@@ -8195,7 +8253,7 @@
                   {
                     "name": "Marked Prey",
                     "id": "012f-2864-25e8-4ff6",
-                    "description": "At the start of your Command phase, select one unit from your opponent's army. Until the start of your next Command phase, each time a ^^**War Dog^^** model from your army makes an attack that targets that enemy unit, if that unit is visible to the attacking model, that attack has the [Sustained Hits 1] ability.\n\n\n**Keywords**\nWhile using the Houndpack Lance Detachment, the following rules apply:\n\n\n- Your army must include 3 or more ^^**War Dog^^** units.\n- ^^**War Dog^^** units from your army have the ^^**Battleline^^** keyword.\n- When mustering your army, select 3 ^^**War Dog^^** units from your army. Until the end of the battle, those units have the ^^**Character^^** keyword.*\n\n\n*** Designer's Note:** *This means that the selected units can be given Enhancements and one of them can be selected as your* ^^**Warlord^^**.",
+                    "description": "In your Command phase, select up to one enemy unit. That enemy unit is marked prey until the end of the turn:\n- When a friendly **WAR DOGS** unit is selected to attack, that unit’s attacks that target a marked prey unit have:\n-- **[LETHAL HITS]**.\n-- Or: **[SUSTAINED HITS 1]**.\n\n\n**Keywords**\nWhile using the Houndpack Lance Detachment, the following rules apply:\n\n\n- Your army must include 3 or more ^^**War Dog^^** units.\n- ^^**War Dog^^** units from your army have the ^^**Battleline^^** keyword.\n- When mustering your army, select 3 ^^**War Dog^^** units from your army. Until the end of the battle, those units have the ^^**Character^^** keyword and the Strategic Commander army rule.*\n\n\n*** Designer's Note:** *This means that the selected units can be given Enhancements and one of them can be selected as your* ^^**Warlord^^**.",
                     "hidden": false
                   }
                 ]
@@ -8251,7 +8309,7 @@
                   {
                     "name": "Masters of the Pack",
                     "id": "a9a1-45c1-9b4a-e8db",
-                    "description": "If a ^^**Titanic Chaos Knights^^** unit from your army has an Aura ability that affects friendly ^^**War Dog^^** units, while two or more friendly ^^**War Dog^^** models are within range of that ^^**Titanic Chaos Knights^^** unit’s Aura ability, that ^^**Titanic Chaos Knights^^** unit is affected by that Aura ability as well.",
+                    "description": "If a ^^**Titanic Chaos Knights^^** unit from your army has an Aura ability that affects friendly ^^**War Dog^^** units, while one or more friendly ^^**War Dog^^** models are within range of that ^^**Titanic Chaos Knights^^** unit’s Aura ability, that ^^**Titanic Chaos Knights^^** unit is affected by that Aura ability as well.\n\n*Example: One or more friendly **WAR DOG** models are within 9\" of a **KNIGHT DESECRATOR** when it is selected to shoot. As a result, the **KNIGHT DESECRATOR** Taskmaster ability also affects itself, even though it does not have the **WAR DOG** keyword, so each time that **KNIGHT DESECRATOR** makes a ranged attack, Hit rolls of 1 are re-rolled.*",
                     "hidden": false
                   }
                 ]
@@ -8277,7 +8335,7 @@
                   {
                     "name": "Annihilate the Unworthy",
                     "id": "eedb-a369-c603-9634",
-                    "description": "Friendly **KNIGHT TYRANT** units’ attacks that target a **battle-shocked** unit have +1 to the **hit roll**.",
+                    "description": "Friendly **KNIGHT TYRANT** units’ attacks that target a unit below starting strength have +1 to hit rolls.",
                     "hidden": false
                   }
                 ]
@@ -8303,7 +8361,7 @@
                   {
                     "name": "Scenting Fear",
                     "id": "c163-864f-9e86-7862",
-                    "description": "(Once per battle round, per army) In your Shooting phase, you can select one **visible** enemy unit within 12\" of a friendly **WAR DOG** unit. That enemy unit has +6\" **detection range**.\nThis detachment has the WAR DOGS tag and cannot be taken with another WAR DOGS detachment.",
+                    "description": "Friendly **WAR DOG** units have the following ability:\n**Scenting Fear:** In your Shooting phase, you can select one visible enemy unit within 24\" of this unit. That unit is scented:\n- While a unit is scented, that unit has +3\" detection range.\n\nThis detachment has the WAR DOGS tag and cannot be taken with another WAR DOGS detachment.",
                     "hidden": false
                   }
                 ]
@@ -8328,7 +8386,8 @@
           {"name": "Chaos", "id": "5ae1-e768-493a-39e", "hidden": false, "primary": false, "targetId": "4c00-2578-faf5-6918"},
           {"name": "Acastus", "id": "a1-3a3b-67d3-4da1", "hidden": false, "primary": false, "targetId": "4ba6-5e16-28e6-835a"},
           {"name": "Knight Asterius", "id": "b38c-9b39-38ed-ea03", "hidden": false, "primary": false, "targetId": "1ae4-6e5e-c5b3-37fa"},
-          {"name": "Frame", "id": "695c-6394-b978-d01d", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"}
+          {"name": "Frame", "id": "695c-6394-b978-d01d", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"},
+          {"name": "Character", "id": "4603-6915-682f-42c3", "hidden": false, "primary": false, "targetId": "9cfd-1c32-585f-7d5c"}
         ],
         "constraints": [
           {
@@ -8379,7 +8438,8 @@
           {"name": "Harbingers of Dread", "id": "2b3-6e05-b3a3-4b04", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Super-Heavy Walker", "id": "7536-4ece-da3f-ff96", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
           {"name": "Damaged: 1-10 wounds remaining", "id": "9538-9dad-5e30-2c0", "hidden": false, "targetId": "7400-7387-dae-781f", "type": "profile"},
-          {"name": "*Invulnerable Save", "id": "9374-8790-4eec-aeac", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "9374-8790-4eec-aeac", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "0918-62e8-0799-1b9d", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -8589,6 +8649,14 @@
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
+          },
+          {
+            "name": "A Class of Their Own",
+            "id": "cdac-c61c-63c4-2ccb",
+            "hidden": false,
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [{"name": "Description", "$text": "This unit cannot be given an enhancement, unless otherwise stated.", "typeId": "9b8f-694b-e5e-b573"}]
           }
         ],
         "selectionEntryGroups": [
@@ -8864,7 +8932,8 @@
           {"name": "Chaos", "id": "5412-e79e-763c-3348", "hidden": false, "primary": false, "targetId": "4c00-2578-faf5-6918"},
           {"name": "Acastus", "id": "7925-3868-95c1-387b", "hidden": false, "primary": false, "targetId": "4ba6-5e16-28e6-835a"},
           {"name": "Knight Porphyrion", "id": "59c7-f4e8-1642-e81d", "hidden": false, "primary": false, "targetId": "ecea-92b8-f73b-4b95"},
-          {"name": "Frame", "id": "3271-2563-bdde-ce23", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"}
+          {"name": "Frame", "id": "3271-2563-bdde-ce23", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"},
+          {"name": "Character", "id": "3229-f0cc-0092-54c3", "hidden": false, "primary": false, "targetId": "9cfd-1c32-585f-7d5c"}
         ],
         "constraints": [
           {
@@ -8915,7 +8984,8 @@
           },
           {"name": "Harbingers of Dread", "id": "93eb-c5b0-872e-cc77", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Super-Heavy Walker", "id": "a226-6784-bacd-ed18", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
-          {"name": "*Invulnerable Save", "id": "0a1f-d9c6-a40c-4564", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "0a1f-d9c6-a40c-4564", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "a37e-c239-72b1-688b", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -9125,6 +9195,14 @@
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
+          },
+          {
+            "name": "A Class of Their Own",
+            "id": "a60f-993b-c271-4e6d",
+            "hidden": false,
+            "typeId": "9cc3-6d83-4dd3-9b64",
+            "typeName": "Abilities",
+            "characteristics": [{"name": "Description", "$text": "This unit cannot be given an enhancement, unless otherwise stated.", "typeId": "9b8f-694b-e5e-b573"}]
           }
         ],
         "selectionEntryGroups": [
@@ -9520,7 +9598,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D6+2"}]
           },
           {"name": "Harbingers of Dread", "id": "778c-9b9-8529-c419", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
-          {"name": "Super-Heavy Walker", "id": "dc7b-e107-b327-4001", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"}
+          {"name": "Super-Heavy Walker", "id": "dc7b-e107-b327-4001", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
+          {"name": "Strategic Commander", "id": "cadd-ccfc-c689-242e", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -9961,7 +10040,8 @@
           {"name": "Harbingers of Dread", "id": "a1c9-29ef-8029-36e9", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Super-Heavy Walker", "id": "a4a4-248c-a0c1-87d3", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
           {"name": "Damaged: 1-10 wounds remaining", "id": "500-6af5-592-7e7", "hidden": false, "targetId": "7400-7387-dae-781f", "type": "profile"},
-          {"name": "*Invulnerable Save", "id": "cbd2-ab4a-9416-1ffb", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "cbd2-ab4a-9416-1ffb", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "16b3-3a0c-e827-01dc", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -10236,7 +10316,7 @@
                       {"name": "S", "$text": "6", "typeId": "2229-f494-25db-c5d3"},
                       {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
                       {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
-                      {"name": "Keywords", "$text": "Twin-linked", "typeId": "7f1b-8591-2fcf-d01c"}
+                      {"name": "Keywords", "$text": "Ignores Cover, Twin-linked", "typeId": "7f1b-8591-2fcf-d01c"}
                     ]
                   }
                 ],
@@ -10302,7 +10382,7 @@
                     "typeName": "Melee Weapons",
                     "characteristics": [
                       {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-                      {"name": "A", "$text": "4", "typeId": "2337-daa1-6682-b110"},
+                      {"name": "A", "$text": "5", "typeId": "2337-daa1-6682-b110"},
                       {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
                       {"name": "S", "$text": "14", "typeId": "ab33-d393-96ce-ccba"},
                       {"name": "AP", "$text": "-4", "typeId": "41a0-1301-112a-e2f2"},
@@ -10318,7 +10398,7 @@
                     "typeName": "Melee Weapons",
                     "characteristics": [
                       {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-                      {"name": "A", "$text": "12", "typeId": "2337-daa1-6682-b110"},
+                      {"name": "A", "$text": "15", "typeId": "2337-daa1-6682-b110"},
                       {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
                       {"name": "S", "$text": "9", "typeId": "ab33-d393-96ce-ccba"},
                       {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
@@ -10438,7 +10518,8 @@
           {"name": "Damaged: 1-10 wounds remaining", "id": "a836-d284-5da1-45f2", "hidden": false, "targetId": "7400-7387-dae-781f", "type": "profile"},
           {"name": "Harbingers of Dread", "id": "cc30-31f9-d62d-48b7", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Super-Heavy Walker", "id": "a431-ff8-a3f-a1a5", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
-          {"name": "*Invulnerable Save", "id": "174a-6809-5222-9f1b", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "174a-6809-5222-9f1b", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "ceaf-9d3b-dad0-5b71", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -10714,12 +10795,12 @@
                     "typeName": "Ranged Weapons",
                     "characteristics": [
                       {"name": "Range", "$text": "18\"", "typeId": "9896-9419-16a1-92fc"},
-                      {"name": "A", "$text": "2D6", "typeId": "3bb-c35f-f54-fb08"},
+                      {"name": "A", "$text": "D6+6", "typeId": "3bb-c35f-f54-fb08"},
                       {"name": "BS", "$text": "N/A", "typeId": "94d-8a98-cf90-183e"},
                       {"name": "S", "$text": "8", "typeId": "2229-f494-25db-c5d3"},
-                      {"name": "AP", "$text": "-1", "typeId": "9ead-8a10-520-de15"},
+                      {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
                       {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
-                      {"name": "Keywords", "$text": "Ignores Cover, Torrent", "typeId": "7f1b-8591-2fcf-d01c"}
+                      {"name": "Keywords", "$text": "Torrent", "typeId": "7f1b-8591-2fcf-d01c"}
                     ]
                   }
                 ],
@@ -10785,7 +10866,7 @@
                     "typeName": "Melee Weapons",
                     "characteristics": [
                       {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-                      {"name": "A", "$text": "4", "typeId": "2337-daa1-6682-b110"},
+                      {"name": "A", "$text": "5", "typeId": "2337-daa1-6682-b110"},
                       {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
                       {"name": "S", "$text": "14", "typeId": "ab33-d393-96ce-ccba"},
                       {"name": "AP", "$text": "-4", "typeId": "41a0-1301-112a-e2f2"},
@@ -10801,7 +10882,7 @@
                     "typeName": "Melee Weapons",
                     "characteristics": [
                       {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-                      {"name": "A", "$text": "12", "typeId": "2337-daa1-6682-b110"},
+                      {"name": "A", "$text": "15", "typeId": "2337-daa1-6682-b110"},
                       {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
                       {"name": "S", "$text": "9", "typeId": "ab33-d393-96ce-ccba"},
                       {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
@@ -11007,7 +11088,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D6+2"}]
           },
           {"name": "Harbingers of Dread", "id": "881f-e74a-194a-d75d", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
-          {"name": "Super-Heavy Walker", "id": "8fb2-c7cc-fd8-f9ea", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"}
+          {"name": "Super-Heavy Walker", "id": "8fb2-c7cc-fd8-f9ea", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
+          {"name": "Strategic Commander", "id": "b8ac-b7d3-f586-963c", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -11556,7 +11638,8 @@
           },
           {"name": "Harbingers of Dread", "id": "e0f7-8e3e-7a32-51af", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Super-Heavy Walker", "id": "c204-d4e2-a47e-ed16", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
-          {"name": "Huntmaster (Aura)", "id": "e70d-97f1-3540-3e87", "hidden": false, "targetId": "73ac-6b3a-8480-d08a", "type": "profile"}
+          {"name": "Huntmaster (Aura)", "id": "e70d-97f1-3540-3e87", "hidden": false, "targetId": "73ac-6b3a-8480-d08a", "type": "profile"},
+          {"name": "Strategic Commander", "id": "1303-6592-f1f0-df75", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -12199,7 +12282,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D6"}]
           },
           {"name": "Harbingers of Dread", "id": "82f0-908f-8f58-a62e", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
-          {"name": "Super-Heavy Walker", "id": "5b52-a7e7-e494-ce42", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"}
+          {"name": "Super-Heavy Walker", "id": "5b52-a7e7-e494-ce42", "hidden": false, "targetId": "5e13-1624-d280-418d", "type": "rule"},
+          {"name": "Strategic Commander", "id": "dd2c-0925-48e1-cdf2", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -13562,7 +13646,8 @@
           },
           {"name": "Harbingers of Dread", "id": "c44f-3420-4a51-98e9", "hidden": false, "targetId": "d71a-a59f-aafd-3723", "type": "rule"},
           {"name": "Damaged: 1-9 wounds remaining", "id": "0be2-d03c-7ff6-3564", "hidden": false, "targetId": "12ce-2a62-9fea-74bd", "type": "profile"},
-          {"name": "*Invulnerable Save", "id": "ee52-ddc0-e0f5-2b88", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"}
+          {"name": "*Invulnerable Save", "id": "ee52-ddc0-e0f5-2b88", "hidden": false, "targetId": "4e9b-b002-b008-6077", "type": "profile"},
+          {"name": "Strategic Commander", "id": "b7d4-39ca-571a-7e6c", "hidden": false, "targetId": "179e-bbd8-6ce5-b0a3", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -13833,7 +13918,7 @@
                       {"name": "A", "$text": "D6+6", "typeId": "3bb-c35f-f54-fb08"},
                       {"name": "BS", "$text": "N/A", "typeId": "94d-8a98-cf90-183e"},
                       {"name": "S", "$text": "8", "typeId": "2229-f494-25db-c5d3"},
-                      {"name": "AP", "$text": "-1", "typeId": "9ead-8a10-520-de15"},
+                      {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
                       {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
                       {"name": "Keywords", "$text": "Ignores Cover, Torrent", "typeId": "7f1b-8591-2fcf-d01c"}
                     ]
@@ -13902,7 +13987,7 @@
                     "typeName": "Melee Weapons",
                     "characteristics": [
                       {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
-                      {"name": "A", "$text": "4", "typeId": "2337-daa1-6682-b110"},
+                      {"name": "A", "$text": "5", "typeId": "2337-daa1-6682-b110"},
                       {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
                       {"name": "S", "$text": "14", "typeId": "ab33-d393-96ce-ccba"},
                       {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
@@ -13920,7 +14005,7 @@
                       {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
                       {"name": "A", "$text": "10", "typeId": "2337-daa1-6682-b110"},
                       {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
-                      {"name": "S", "$text": "9", "typeId": "ab33-d393-96ce-ccba"},
+                      {"name": "S", "$text": "10", "typeId": "ab33-d393-96ce-ccba"},
                       {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
                       {"name": "D", "$text": "2", "typeId": "3254-9fe6-d824-513e"},
                       {"name": "Keywords", "typeId": "893f-9000-ccf7-648e"}
@@ -13970,10 +14055,10 @@
                     "typeId": "f77d-b953-8fa4-b762",
                     "typeName": "Ranged Weapons",
                     "characteristics": [
-                      {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
+                      {"name": "Range", "$text": "18\"", "typeId": "9896-9419-16a1-92fc"},
                       {"name": "A", "$text": "D6+6", "typeId": "3bb-c35f-f54-fb08"},
                       {"name": "BS", "$text": "3+", "typeId": "94d-8a98-cf90-183e"},
-                      {"name": "S", "$text": "8", "typeId": "2229-f494-25db-c5d3"},
+                      {"name": "S", "$text": "10", "typeId": "2229-f494-25db-c5d3"},
                       {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
                       {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
                       {"name": "Keywords", "$text": "Blast", "typeId": "7f1b-8591-2fcf-d01c"}
@@ -14050,7 +14135,7 @@
               }
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 30},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -14102,7 +14187,7 @@
                 "characteristics": [
                   {
                     "name": "Description",
-                    "$text": "Each time you roll dice to randomly select which Dread abilities are active for your army, if the bearer is on the battlefield, you can re-roll one or both results rolled.",
+                    "$text": "**CHAOS KNIGHTS** model only. While an enemy unit is within 9\" of this unit, that enemy unit has -1 Ld.",
                     "typeId": "9b8f-694b-e5e-b573"
                   }
                 ]
@@ -14460,7 +14545,7 @@
               }
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 35},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 25},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -14713,7 +14798,7 @@
               }
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 30},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15299,7 +15384,7 @@
             "type": "upgrade",
             "constraints": [{"id": "6dae-aa5e-f005-6452", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 1}],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 35},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 25},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15938,7 +16023,7 @@
                 "characteristics": [
                   {
                     "name": "Description",
-                    "$text": "At the start of your Command phase, select one Dread ability to be active for the bearer until the start of your next Command phase, in addition to the Dread abilities active for your army.",
+                    "$text": "**CHAOS KNIGHTS** model only. The bearer has the following ability:\n- **Aspect of the Beast (Aura):** While a friendly **WAR DOG** unit is within 9\" of this unit, that unit’s attacks can re-roll wound rolls of 1.",
                     "typeId": "9b8f-694b-e5e-b573"
                   }
                 ]

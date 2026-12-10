@@ -1984,13 +1984,35 @@
           {"name": "InSv", "$text": "", "typeId": "55a7-5b54-c60d-11dc"},
           {"name": "Base", "$text": "32mm", "typeId": "nr-base-size"}
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "f9f7-9b80-c849-ac37",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
+      },
+      {
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "id": "b631-cb2c-a743-948d",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
       }
     ],
     "sharedRules": [
       {
         "name": "Assigned Agents",
         "id": "58c1-ec7a-74f5-26b9",
-        "description": "If your army Faction is not AGENTS OF THE IMPERIUM, but every model in your army has the IMPERIUM keyword, you can include AGENTS OF THE IMPERIUM units in your army even if they do not have the Faction keyword you selected in the Select Army Faction step. In this case, the maximum number of AGENTS OF THE IMPERIUM units you can include in your army depends on the battle size, as shown below.\n\nIncursion: 1 RETINUE, 1 CHARACTER, 1 REQUISITIONED\nStrike Force: 2 RETINUE, 2 CHARACTER, 1 REQUISITIONED\nOnslaught: 3 RETINUE, 3 CHARACTER, 2 REQUISITIONED\n\n\nNote that you can include AGENTS OF THE IMPERIUM DEDICATED TRANSPORT units in such an army as normal, but each unit must start the battle with one or more units embarked within it, or it cannot be deployed for that battle and will count as having been destroyed during the first battle round.",
+        "description": "If your Army Faction is **AGENTS OF THE IMPERIUM**, then in the Select Detachment Rules step, you can select one or more of the available Detachments from this book as normal.\n\nIf your army Faction is not AGENTS OF THE IMPERIUM, but every model in your army has the IMPERIUM keyword, you can include AGENTS OF THE IMPERIUM units in your army even if they do not have the Faction keyword you selected in the Select Army Faction step. In this case, the maximum number of AGENTS OF THE IMPERIUM units you can include in your army depends on the battle size, as shown below.\n\nIncursion: 1 RETINUE, 1 CHARACTER, 1 REQUISITIONED\nStrike Force: 2 RETINUE, 2 CHARACTER, 1 REQUISITIONED\nOnslaught: 3 RETINUE, 3 CHARACTER, 2 REQUISITIONED\n\n\nNote that you can include AGENTS OF THE IMPERIUM DEDICATED TRANSPORT units in such an army as normal, but each unit must start the battle with one or more units embarked within it, or it cannot be deployed for that battle and will count as having been destroyed during the first battle round.",
         "hidden": false,
         "modifiers": [
           {
@@ -2035,7 +2057,7 @@
           {"name": "Vindicare Assassin", "id": "1a2b-c659-2355-cec8", "primary": false, "targetId": "bbce-4a66-765f-6f5f"},
           {"name": "Officio Assassinorum", "id": "1118-2860-eef5-aa28", "hidden": false, "primary": false, "targetId": "a4ee-37ff-8c62-fd6b"}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100}],
         "infoLinks": [
           {"name": "Assigned Agents", "id": "41c9-9539-975a-4b1e", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"},
           {"name": "Lone Operative", "id": "ebd6-94c9-1462-91fe", "hidden": false, "targetId": "a8a0-8fe7-898-e0f3", "type": "rule"},
@@ -2367,7 +2389,7 @@
           {"name": "Officio Assassinorum", "id": "e83c-6a76-2c20-0dfb", "hidden": false, "primary": false, "targetId": "a4ee-37ff-8c62-fd6b"}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -2610,7 +2632,7 @@
           {"name": "Officio Assassinorum", "id": "0029-cbc7-e205-8c11", "hidden": false, "primary": false, "targetId": "a4ee-37ff-8c62-fd6b"}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -2863,7 +2885,7 @@
           {"name": "Callidus Assassin", "id": "5642-2f63-e61d-fce2", "primary": false, "targetId": "9063-fa49-9ba2-9350"},
           {"name": "Officio Assassinorum", "id": "4609-e99b-cb43-36fd", "hidden": false, "primary": false, "targetId": "a4ee-37ff-8c62-fd6b"}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90}],
         "infoLinks": [
           {"name": "Assigned Agents", "id": "b6f5-167-9b7a-40f0", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"},
           {"name": "Deep Strike", "id": "c7b6-1da2-946c-cf66", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
@@ -4481,7 +4503,7 @@
             "value": 1
           }
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80}],
         "entryLinks": [
           {
             "name": "Crusade",
@@ -5885,7 +5907,7 @@
             "value": 1
           }
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80}],
         "entryLinks": [
           {
             "name": "Cyber-mastiff",
@@ -6744,7 +6766,7 @@
             "value": 1
           }
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75}],
         "entryLinks": [
           {
             "name": "Cyber-mastiff",
@@ -7367,7 +7389,8 @@
         "infoLinks": [
           {"name": "Assigned Agents", "id": "8f32-427e-2c83-89d8", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"},
           {"name": "Leader", "id": "6e20-77fb-353-40d1", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Authority of the Inquisition", "id": "59ba-7984-7233-ab7f", "hidden": false, "targetId": "730a-dcfd-f2aa-cdd6", "type": "profile"}
+          {"name": "Authority of the Inquisition", "id": "59ba-7984-7233-ab7f", "hidden": false, "targetId": "730a-dcfd-f2aa-cdd6", "type": "profile"},
+          {"name": "Strategic Commander", "id": "7483-e07a-8924-5179", "hidden": false, "targetId": "f9f7-9b80-c849-ac37", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -7683,7 +7706,8 @@
         "infoLinks": [
           {"name": "Assigned Agents", "id": "f1c5-64a2-4d54-9276", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"},
           {"name": "Authority of the Inquisition", "id": "5805-a8ea-bf85-c95b", "hidden": false, "targetId": "730a-dcfd-f2aa-cdd6", "type": "profile"},
-          {"name": "Leader", "id": "9d3c-500e-8eaa-1527", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "9d3c-500e-8eaa-1527", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "3b3c-6a1a-2d33-b88c", "hidden": false, "targetId": "f9f7-9b80-c849-ac37", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -7780,18 +7804,12 @@
             ]
           },
           {
-            "name": "Spy Network",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "19cd-fd4e-a442-e532",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "Each time your opponent gains a CP as the result of an ability, roll one D6: on a 2+, you also gain 1CP.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "Leader",
@@ -8027,7 +8045,8 @@
         "infoLinks": [
           {"name": "Assigned Agents", "id": "e19f-bf10-49a6-ce48", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"},
           {"name": "Authority of the Inquisition", "id": "cbc5-b264-4089-b3eb", "hidden": false, "targetId": "730a-dcfd-f2aa-cdd6", "type": "profile"},
-          {"name": "Leader", "id": "21ec-a2bd-f775-36ee", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "21ec-a2bd-f775-36ee", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "8146-3018-a942-31bb", "hidden": false, "targetId": "f9f7-9b80-c849-ac37", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -8592,7 +8611,8 @@
           {"name": "Assigned Agents", "id": "ad79-2dda-f83b-42b9", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"},
           {"name": "Authority of the Inquisition", "id": "542f-99af-d250-5688", "hidden": false, "targetId": "730a-dcfd-f2aa-cdd6", "type": "profile"},
           {"name": "Leader", "id": "a2a0-5489-2410-da2f", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Power of the Rosette", "id": "e20-46fe-896a-6a6f", "hidden": false, "targetId": "45a6-4631-f66e-3ca2", "type": "profile"}
+          {"name": "Tactical Leader (Once per battle round, per army)", "id": "e20-46fe-896a-6a6f", "hidden": false, "targetId": "b631-cb2c-a743-948d", "type": "profile"},
+          {"name": "Strategic Commander", "id": "9fe4-a370-f3f8-2a12", "hidden": false, "targetId": "f9f7-9b80-c849-ac37", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -15719,7 +15739,7 @@
             "value": 1
           }
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90}],
         "entryLinks": [
           {
             "name": "Crusade",
@@ -16800,7 +16820,7 @@
           {"id": "de06-3afe-b941-6d46", "field": "selections", "includeChildSelections": true, "scope": "roster", "shared": true, "type": "max", "value": 6}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -27367,7 +27387,8 @@
         ],
         "infoLinks": [
           {"name": "Leader", "id": "fd46-c438-bc82-f757", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Feel No Pain 6+", "id": "5067-bff4-679a-465f", "hidden": false, "targetId": "676c-ecb5-d24d-3540", "type": "rule"}
+          {"name": "Feel No Pain 6+", "id": "5067-bff4-679a-465f", "hidden": false, "targetId": "676c-ecb5-d24d-3540", "type": "rule"},
+          {"name": "Strategic Commander", "id": "0d67-d7f7-9e50-fe53", "hidden": false, "targetId": "f9f7-9b80-c849-ac37", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -27611,7 +27632,8 @@
           {"name": "Watch Master", "id": "9508-b24b-64db-52c9", "hidden": false, "primary": false, "targetId": "428f-8c3b-d212-3eab"},
           {"name": "Ordo Xenos", "id": "7c47-284d-4d60-af0d", "hidden": false, "primary": false, "targetId": "ab1c-1334-d1cc-08df"},
           {"name": "Leader", "id": "e554-80d0-b06a-9022", "hidden": false, "primary": false, "targetId": "1556-9b56-fba6-4370"},
-          {"name": "Explosives", "id": "cb2b-d197-afca-a425", "hidden": false, "primary": false, "targetId": "e33d-891d-33aa-e9bf"}
+          {"name": "Explosives", "id": "cb2b-d197-afca-a425", "hidden": false, "primary": false, "targetId": "e33d-891d-33aa-e9bf"},
+          {"name": "Captain", "id": "8203-c476-4b3d-8182", "hidden": false, "primary": false, "targetId": "2d7f-1892-2fd0-e29c"}
         ],
         "constraints": [
           {"id": "0cbd-9c00-31cb-5ab8", "field": "75bb-ded1-c86d-bdf0", "includeChildSelections": false, "scope": "self", "shared": true, "type": "max", "value": 6},
@@ -27640,7 +27662,10 @@
             "type": "selectionEntryGroup"
           }
         ],
-        "infoLinks": [{"name": "Leader", "id": "d899-ff9d-6071-010e", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}],
+        "infoLinks": [
+          {"name": "Leader", "id": "d899-ff9d-6071-010e", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "cbbd-8bdd-1c17-7fa4", "hidden": false, "targetId": "f9f7-9b80-c849-ac37", "type": "profile"}
+        ],
         "modifierGroups": [
           {
             "comment": "Crusade modifiers",
@@ -33032,7 +33057,8 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "6\""}]
           },
-          {"name": "Assigned Agents", "id": "d739-cfef-e8ba-f176", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"}
+          {"name": "Assigned Agents", "id": "d739-cfef-e8ba-f176", "hidden": false, "targetId": "58c1-ec7a-74f5-26b9", "type": "rule"},
+          {"name": "Strategic Commander", "id": "4168-ec93-a1a7-4db4", "hidden": false, "targetId": "f9f7-9b80-c849-ac37", "type": "profile"}
         ],
         "modifiers": [
           {

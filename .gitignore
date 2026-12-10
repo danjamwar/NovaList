@@ -13,3 +13,6 @@ wh40k-11e-main/_backups/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Local backup of the data folder
+wh40k-11e-main - backup/

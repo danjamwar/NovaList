@@ -415,6 +415,28 @@
           {"name": "InSv", "$text": "4+", "typeId": "55a7-5b54-c60d-11dc"},
           {"name": "Base", "$text": "40mm", "typeId": "nr-base-size"}
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "21f6-833d-31c0-5012",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
+      },
+      {
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "id": "fe6a-39a1-b038-0edd",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
       }
     ],
     "sharedSelectionEntries": [
@@ -492,7 +514,8 @@
           },
           {"name": "Shadow in the Warp", "id": "7300-fb6b-da38-8f07", "hidden": false, "targetId": "395b-a159-b293-27aa", "type": "rule"},
           {"name": "Synapse", "id": "1b95-16c8-e173-49d", "hidden": false, "targetId": "86aa-437f-260b-5cad", "type": "rule"},
-          {"name": "Damaged: 1-5 Wounds Remaining", "id": "b482-7059-4d45-669e", "hidden": false, "targetId": "384f-e5ff-31a2-1295", "type": "profile"}
+          {"name": "Damaged: 1-5 Wounds Remaining", "id": "b482-7059-4d45-669e", "hidden": false, "targetId": "384f-e5ff-31a2-1295", "type": "profile"},
+          {"name": "Strategic Commander", "id": "134d-b876-acfc-e54f", "hidden": false, "targetId": "21f6-833d-31c0-5012", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -969,7 +992,8 @@
           {"name": "Shadow in the Warp", "id": "da26-aec0-ce49-9117", "hidden": false, "targetId": "395b-a159-b293-27aa", "type": "rule"},
           {"name": "Synapse", "id": "d127-3b0d-807d-155", "hidden": false, "targetId": "86aa-437f-260b-5cad", "type": "rule"},
           {"name": "Lord of Deceit (Aura)", "id": "66fb-740a-84ad-e491", "hidden": true, "targetId": "8332-466b-a51f-63ab", "type": "profile"},
-          {"name": "Leader", "id": "5ad4-f334-918e-d9b1", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "5ad4-f334-918e-d9b1", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "9a46-152c-0238-12dd", "hidden": false, "targetId": "21f6-833d-31c0-5012", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -1004,12 +1028,12 @@
             ]
           },
           {
-            "name": "Hive Commander",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "ba65-9542-51dd-8200",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [{"name": "Description", "$text": "At the start of your Command phase, if this model is on the battlefield, you gain 1CP", "typeId": "9b8f-694b-e5e-b573"}]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "Malign Presence (Aura)",
@@ -1214,7 +1238,7 @@
           {"id": "459a-e6bd-33c8-d8fd", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0},
           {"id": "a2fc-8113-ddf9-b112", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85}],
         "entryLinks": [
           {
             "name": "Enhancements",
@@ -1551,7 +1575,7 @@
                       {"name": "WS", "$text": "2+", "typeId": "95d1-95f-45b4-11d6"},
                       {"name": "S", "$text": "6", "typeId": "ab33-d393-96ce-ccba"},
                       {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
-                      {"name": "D", "$text": "2", "typeId": "3254-9fe6-d824-513e"},
+                      {"name": "D", "$text": "3", "typeId": "3254-9fe6-d824-513e"},
                       {"name": "Keywords", "$text": "Devastating Wounds, Twin-linked", "typeId": "893f-9000-ccf7-648e"}
                     ]
                   }
@@ -1611,7 +1635,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 130},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 140},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -1739,7 +1763,7 @@
                 "characteristics": [
                   {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
                   {"name": "A", "$text": "6", "typeId": "2337-daa1-6682-b110"},
-                  {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
+                  {"name": "WS", "$text": "2+", "typeId": "95d1-95f-45b4-11d6"},
                   {"name": "S", "$text": "14", "typeId": "ab33-d393-96ce-ccba"},
                   {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
                   {"name": "D", "$text": "D6+1", "typeId": "3254-9fe6-d824-513e"},
@@ -1755,10 +1779,10 @@
                 "characteristics": [
                   {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
                   {"name": "A", "$text": "12", "typeId": "2337-daa1-6682-b110"},
-                  {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
+                  {"name": "WS", "$text": "2+", "typeId": "95d1-95f-45b4-11d6"},
                   {"name": "S", "$text": "6", "typeId": "ab33-d393-96ce-ccba"},
                   {"name": "AP", "$text": "-1", "typeId": "41a0-1301-112a-e2f2"},
-                  {"name": "D", "$text": "1", "typeId": "3254-9fe6-d824-513e"},
+                  {"name": "D", "$text": "2", "typeId": "3254-9fe6-d824-513e"},
                   {"name": "Keywords", "$text": "", "typeId": "893f-9000-ccf7-648e"}
                 ]
               }
@@ -7115,7 +7139,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 55},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7274,7 +7298,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 110,
+            "value": 140,
             "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "b563-c6d3-d0e5-1b78", "shared": true, "type": "greaterThan", "value": 3}]
           },
           {
@@ -7302,7 +7326,13 @@
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [{"name": "Description", "$text": "Friendly **TYRANIDS** units within 6\" of this unit have **Stealth**.", "typeId": "9b8f-694b-e5e-b573"}]
+            "characteristics": [
+              {
+                "name": "Description",
+                "$text": "While a friendly **TYRANIDS** unit is within 6\" of this unit, that unit is shrouded:\n- While a unit is shrouded, when an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have **Stealth** until that unit has shot.",
+                "typeId": "9b8f-694b-e5e-b573"
+              }
+            ]
           }
         ],
         "selectionEntryGroups": [
@@ -8444,7 +8474,7 @@
           {"id": "b2d0-7f92-2730-df98", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 135},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 145},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8609,6 +8639,23 @@
         ],
         "modifiers": [
           {
+            "field": "b2d0-7f92-2730-df98",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 10,
@@ -8630,23 +8677,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "b2d0-7f92-2730-df98",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -8719,7 +8749,7 @@
                       {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
                       {"name": "A", "$text": "D6+3", "typeId": "3bb-c35f-f54-fb08"},
                       {"name": "BS", "$text": "3+", "typeId": "94d-8a98-cf90-183e"},
-                      {"name": "S", "$text": "9", "typeId": "2229-f494-25db-c5d3"},
+                      {"name": "S", "$text": "10", "typeId": "2229-f494-25db-c5d3"},
                       {"name": "AP", "$text": "-3", "typeId": "9ead-8a10-520-de15"},
                       {"name": "D", "$text": "3", "typeId": "a354-c1c8-a745-f9e3"},
                       {"name": "Keywords", "$text": "Blast, Heavy", "typeId": "7f1b-8591-2fcf-d01c"}
@@ -9590,7 +9620,7 @@
                                 "characteristics": [
                                   {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
                                   {"name": "A", "$text": "6", "typeId": "2337-daa1-6682-b110"},
-                                  {"name": "WS", "$text": "4+", "typeId": "95d1-95f-45b4-11d6"},
+                                  {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
                                   {"name": "S", "$text": "9", "typeId": "ab33-d393-96ce-ccba"},
                                   {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
                                   {"name": "D", "$text": "3", "typeId": "3254-9fe6-d824-513e"},
@@ -9676,15 +9706,16 @@
                                 "typeName": "Ranged Weapons",
                                 "characteristics": [
                                   {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
-                                  {"name": "A", "$text": "D3", "typeId": "3bb-c35f-f54-fb08"},
+                                  {"name": "A", "$text": "2", "typeId": "3bb-c35f-f54-fb08"},
                                   {"name": "BS", "$text": "4+", "typeId": "94d-8a98-cf90-183e"},
-                                  {"name": "S", "$text": "9", "typeId": "2229-f494-25db-c5d3"},
-                                  {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
-                                  {"name": "D", "$text": "3", "typeId": "a354-c1c8-a745-f9e3"},
+                                  {"name": "S", "$text": "12", "typeId": "2229-f494-25db-c5d3"},
+                                  {"name": "AP", "$text": "-3", "typeId": "9ead-8a10-520-de15"},
+                                  {"name": "D", "$text": "D3+3", "typeId": "a354-c1c8-a745-f9e3"},
                                   {"name": "Keywords", "$text": "Blast", "typeId": "7f1b-8591-2fcf-d01c"}
                                 ]
                               }
-                            ]
+                            ],
+                            "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
                           },
                           {
                             "name": "Stranglethorn cannon",
@@ -9705,12 +9736,12 @@
                                 "typeName": "Ranged Weapons",
                                 "characteristics": [
                                   {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
-                                  {"name": "A", "$text": "D6+1", "typeId": "3bb-c35f-f54-fb08"},
+                                  {"name": "A", "$text": "4", "typeId": "3bb-c35f-f54-fb08"},
                                   {"name": "BS", "$text": "4+", "typeId": "94d-8a98-cf90-183e"},
-                                  {"name": "S", "$text": "7", "typeId": "2229-f494-25db-c5d3"},
-                                  {"name": "AP", "$text": "-1", "typeId": "9ead-8a10-520-de15"},
+                                  {"name": "S", "$text": "8", "typeId": "2229-f494-25db-c5d3"},
+                                  {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
                                   {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
-                                  {"name": "Keywords", "$text": "Blast", "typeId": "7f1b-8591-2fcf-d01c"}
+                                  {"name": "Keywords", "$text": "Blast 2", "typeId": "7f1b-8591-2fcf-d01c"}
                                 ]
                               }
                             ]
@@ -9735,7 +9766,7 @@
                                 "characteristics": [
                                   {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
                                   {"name": "A", "$text": "2", "typeId": "2337-daa1-6682-b110"},
-                                  {"name": "WS", "$text": "4+", "typeId": "95d1-95f-45b4-11d6"},
+                                  {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
                                   {"name": "S", "$text": "9", "typeId": "ab33-d393-96ce-ccba"},
                                   {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
                                   {"name": "D", "$text": "3", "typeId": "3254-9fe6-d824-513e"},
@@ -9820,7 +9851,7 @@
             "characteristics": [
               {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
               {"name": "A", "$text": "4", "typeId": "2337-daa1-6682-b110"},
-              {"name": "WS", "$text": "4+", "typeId": "95d1-95f-45b4-11d6"},
+              {"name": "WS", "$text": "3+", "typeId": "95d1-95f-45b4-11d6"},
               {"name": "S", "$text": "12", "typeId": "ab33-d393-96ce-ccba"},
               {"name": "AP", "$text": "-3", "typeId": "41a0-1301-112a-e2f2"},
               {"name": "D", "$text": "D6+1", "typeId": "3254-9fe6-d824-513e"},
@@ -11427,7 +11458,7 @@
           {"id": "534c-2f47-fa7a-2ac6", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 185},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -11734,12 +11765,12 @@
                         "typeName": "Ranged Weapons",
                         "characteristics": [
                           {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
-                          {"name": "A", "$text": "D6+1", "typeId": "3bb-c35f-f54-fb08"},
+                          {"name": "A", "$text": "4", "typeId": "3bb-c35f-f54-fb08"},
                           {"name": "BS", "$text": "2+", "typeId": "94d-8a98-cf90-183e"},
-                          {"name": "S", "$text": "7", "typeId": "2229-f494-25db-c5d3"},
-                          {"name": "AP", "$text": "-1", "typeId": "9ead-8a10-520-de15"},
+                          {"name": "S", "$text": "8", "typeId": "2229-f494-25db-c5d3"},
+                          {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
                           {"name": "D", "$text": "2", "typeId": "a354-c1c8-a745-f9e3"},
-                          {"name": "Keywords", "$text": "Blast, Twin-linked", "typeId": "7f1b-8591-2fcf-d01c"}
+                          {"name": "Keywords", "$text": "Blast 2, Twin-linked", "typeId": "7f1b-8591-2fcf-d01c"}
                         ]
                       }
                     ]
@@ -11767,11 +11798,11 @@
                         "typeName": "Ranged Weapons",
                         "characteristics": [
                           {"name": "Range", "$text": "36\"", "typeId": "9896-9419-16a1-92fc"},
-                          {"name": "A", "$text": "D3", "typeId": "3bb-c35f-f54-fb08"},
+                          {"name": "A", "$text": "2", "typeId": "3bb-c35f-f54-fb08"},
                           {"name": "BS", "$text": "3+", "typeId": "94d-8a98-cf90-183e"},
-                          {"name": "S", "$text": "9", "typeId": "2229-f494-25db-c5d3"},
-                          {"name": "AP", "$text": "-2", "typeId": "9ead-8a10-520-de15"},
-                          {"name": "D", "$text": "3", "typeId": "a354-c1c8-a745-f9e3"},
+                          {"name": "S", "$text": "12", "typeId": "2229-f494-25db-c5d3"},
+                          {"name": "AP", "$text": "-3", "typeId": "9ead-8a10-520-de15"},
+                          {"name": "D", "$text": "D3+3", "typeId": "a354-c1c8-a745-f9e3"},
                           {"name": "Keywords", "$text": "Blast, Twin-linked", "typeId": "7f1b-8591-2fcf-d01c"}
                         ]
                       }
@@ -14303,7 +14334,7 @@
             "value": 1
           }
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80}],
         "entryLinks": [
           {
             "name": "Crusade",
@@ -14558,7 +14589,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 140,
+            "value": 150,
             "conditions": [
               {
                 "id": "52ff-9693-18ed-8ce1",
@@ -14569,6 +14600,23 @@
                 "shared": true,
                 "type": "atLeast",
                 "value": 6
+              }
+            ]
+          },
+          {
+            "field": "7eaa-2f2c-2716-4a55",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
               }
             ]
           },
@@ -14594,23 +14642,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "7eaa-2f2c-2716-4a55",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -14698,7 +14729,7 @@
                               {"name": "Range", "$text": "Melee", "typeId": "914c-b413-91e3-a132"},
                               {"name": "A", "$text": "4", "typeId": "2337-daa1-6682-b110"},
                               {"name": "WS", "$text": "2+", "typeId": "95d1-95f-45b4-11d6"},
-                              {"name": "S", "$text": "4", "typeId": "ab33-d393-96ce-ccba"},
+                              {"name": "S", "$text": "6", "typeId": "ab33-d393-96ce-ccba"},
                               {"name": "AP", "$text": "-2", "typeId": "41a0-1301-112a-e2f2"},
                               {"name": "D", "$text": "1", "typeId": "3254-9fe6-d824-513e"},
                               {"name": "Keywords", "$text": "", "typeId": "893f-9000-ccf7-648e"}
@@ -15817,9 +15848,26 @@
         ],
         "modifiers": [
           {
+            "field": "a168-e982-0c03-01e3",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 20,
+            "value": 40,
             "conditionGroups": [
               {
                 "type": "and",
@@ -15838,23 +15886,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "a168-e982-0c03-01e3",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -16233,9 +16264,26 @@
         ],
         "modifiers": [
           {
+            "field": "bffa-5632-06ec-389b",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 20,
+            "value": 30,
             "conditionGroups": [
               {
                 "type": "and",
@@ -16254,23 +16302,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "bffa-5632-06ec-389b",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -16902,8 +16933,15 @@
           },
           {"name": "Shadow in the Warp", "id": "fda-4228-90fc-4631", "hidden": false, "targetId": "395b-a159-b293-27aa", "type": "rule"},
           {"name": "Synapse", "id": "91fc-ae63-809d-8c5a", "hidden": false, "targetId": "86aa-437f-260b-5cad", "type": "rule"},
-          {"name": "Will of the Hive Mind", "id": "66ae-5330-e14a-6f07", "hidden": false, "targetId": "13-98c1-d481-eb95", "type": "profile"},
-          {"name": "Leader", "id": "ca22-f570-1167-42b4", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {
+            "name": "Tactical Leader (Once per battle round, per army)",
+            "id": "66ae-5330-e14a-6f07",
+            "hidden": false,
+            "targetId": "fe6a-39a1-b038-0edd",
+            "type": "profile"
+          },
+          {"name": "Leader", "id": "ca22-f570-1167-42b4", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "4d16-c4d3-f5e7-0cac", "hidden": false, "targetId": "21f6-833d-31c0-5012", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -17177,7 +17215,8 @@
                         "value": 0,
                         "conditions": [{"childId": "b9ec-cb81-44f6-49", "field": "selections", "includeChildSelections": true, "scope": "model", "shared": true, "type": "atLeast", "value": 1}]
                       }
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10}]
                   },
                   {
                     "name": "Stranglethorn cannon",
@@ -17323,7 +17362,8 @@
                         "value": 0,
                         "conditions": [{"childId": "b9ec-cb81-44f6-49", "field": "selections", "includeChildSelections": true, "scope": "model", "shared": true, "type": "atLeast", "value": 1}]
                       }
-                    ]
+                    ],
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10}]
                   }
                 ]
               }

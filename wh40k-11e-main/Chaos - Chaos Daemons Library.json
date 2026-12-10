@@ -903,7 +903,7 @@
         "characteristics": [
           {
             "name": "Description",
-            "$text": " This unit has **Stealth**. Each time a melee attack targets this unit, subtract 1 from the Hit roll.",
+            "$text": "**SHADOW LEGION TZEENTCH** units only.\n- In your opponent’s Shooting phase, when an enemy unit is selected to shoot, friendly **SHADOW LEGION TZEENTCH** units more than 12\" from that enemy unit have **Stealth** until that unit has shot.\n- Melee attacks that target this unit have -1 to hit rolls.",
             "typeId": "9b8f-694b-e5e-b573"
           }
         ],
@@ -1002,6 +1002,20 @@
                 ]
               }
             ]
+          }
+        ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "9808-fdc2-c2c8-f813",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
           }
         ]
       }
@@ -1538,7 +1552,8 @@
           {"name": "Deep Strike", "id": "baa5-6319-c0b4-4663", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
           {"name": "The Shadow of Chaos", "id": "7fd0-efd-b163-9979", "hidden": false, "targetId": "a312-a2f1-e1c0-30ed", "type": "rule"},
           {"name": "Warp Rifts", "id": "a6b6-96d5-6d6a-f9f9", "hidden": false, "targetId": "877e-cc0c-8a1d-be46", "type": "rule"},
-          {"name": "Greater Daemon of Khorne (Aura)", "id": "e4a6-ba25-d314-1c58", "hidden": false, "targetId": "9d61-cb44-2518-f584", "type": "profile"}
+          {"name": "Greater Daemon of Khorne (Aura)", "id": "e4a6-ba25-d314-1c58", "hidden": false, "targetId": "9d61-cb44-2518-f584", "type": "profile"},
+          {"name": "Strategic Commander", "id": "87ec-d861-8dcf-71bf", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -1810,7 +1825,7 @@
           {"id": "a1ab-4cce-166a-c174", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 320},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 310},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -1864,7 +1879,8 @@
           {"name": "Warp Rifts", "id": "3a9d-9053-3135-6f8e", "hidden": false, "targetId": "877e-cc0c-8a1d-be46", "type": "rule"},
           {"name": "Damaged: 1-6 wounds remaining", "id": "4084-6ec6-6ff1-cb09", "hidden": false, "targetId": "80ea-c6e-ee51-da61", "type": "profile"},
           {"name": "Greater Daemon of Khorne (Aura)", "id": "d5ff-691d-efe3-bb07", "hidden": false, "targetId": "9d61-cb44-2518-f584", "type": "profile"},
-          {"name": "Murderer's Cowl", "id": "9d92-df8a-473f-c762", "hidden": false, "targetId": "b864-9b7d-e224-f6be", "type": "profile"}
+          {"name": "Murderer's Cowl", "id": "9d92-df8a-473f-c762", "hidden": false, "targetId": "b864-9b7d-e224-f6be", "type": "profile"},
+          {"name": "Strategic Commander", "id": "84ae-0cc0-5f8d-1b2e", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -2802,7 +2818,7 @@
           {"id": "a86b-d4e1-051a-5277", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "max", "value": 0},
           {"id": "4a0e-f2dc-98ea-4e01", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 55}],
         "entryLinks": [
           {
             "name": "Enhancements",
@@ -4385,7 +4401,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6565,7 +6581,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D6"}]
           },
           {"name": "Damaged: 1-6 wounds remaining", "id": "70f1-8b66-bb64-f00f", "hidden": false, "targetId": "80ea-c6e-ee51-da61", "type": "profile"},
-          {"name": "Disciples of Be'lakor", "id": "5437-3b44-2a85-c4a4", "hidden": false, "targetId": "d4db-ebd5-8c2f-3616", "type": "profile"}
+          {"name": "Disciples of Be'lakor", "id": "5437-3b44-2a85-c4a4", "hidden": false, "targetId": "d4db-ebd5-8c2f-3616", "type": "profile"},
+          {"name": "Strategic Commander", "id": "7867-076d-1d1e-5507", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -8366,7 +8383,7 @@
           {"id": "e561-f975-b998-e967", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 165},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 190},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8696,7 +8713,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "While a friendly LEGIONES DAEMONICA unit is within 6\" of this model, models in that unit have the Stealth ability.",
+                "$text": "While a friendly **LEGIONES DAEMONICA** unit is within 6\" of this unit, that unit is shrouded:\n- While a unit is shrouded, when an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have **Stealth** until that unit has shot.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -9205,7 +9222,7 @@
           {"id": "dbd3-235a-2d0c-b0c7", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 190},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -10029,7 +10046,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 305},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 285},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -10062,7 +10079,8 @@
           {"name": "The Shadow of Chaos", "id": "9bc2-6cab-9ef7-5d6f", "hidden": false, "targetId": "a312-a2f1-e1c0-30ed", "type": "rule"},
           {"name": "Warp Rifts", "id": "9ad2-2eaa-f73c-e257", "hidden": false, "targetId": "877e-cc0c-8a1d-be46", "type": "rule"},
           {"name": "Damaged: 1-7 wounds remaining", "id": "928f-fb92-e509-4e7b", "hidden": false, "targetId": "3a30-3e69-8e3e-f3f9", "type": "profile"},
-          {"name": "Greater Daemon of Tzeentch (Aura)", "id": "6c2d-fb77-7185-4724", "hidden": false, "targetId": "7213-ada6-8b04-e001", "type": "profile"}
+          {"name": "Greater Daemon of Tzeentch (Aura)", "id": "6c2d-fb77-7185-4724", "hidden": false, "targetId": "7213-ada6-8b04-e001", "type": "profile"},
+          {"name": "Strategic Commander", "id": "13a0-9cb5-7ac2-9ed7", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -10127,18 +10145,12 @@
             ]
           },
           {
-            "name": "One Head Looks Forward",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "7b59-bde5-96c3-d746",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "At the end of your Command phase, if this model is on the battlefield, take a Leadership test for this model; if that test is passed, you gain 1CP.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "One Head Looks Back (Aura)",
@@ -10337,7 +10349,7 @@
           {"id": "fa22-5371-a5b0-3d88", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 320},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 310},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -10406,7 +10418,8 @@
                 "conditions": [{"childId": "5063-25bd-d22e-665b", "field": "selections", "includeChildSelections": true, "scope": "roster", "shared": true, "type": "lessThan", "value": 1}]
               }
             ]
-          }
+          },
+          {"name": "Strategic Commander", "id": "0ad7-0dff-6583-2d09", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -11004,7 +11017,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12926,7 +12939,7 @@
           {"id": "7768-6a2d-90d5-2b21", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0},
           {"id": "1b05-0c24-ca30-b1fe", "field": "associations", "scope": "self", "shared": true, "type": "max", "value": 1}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 125}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115}],
         "entryLinks": [
           {
             "name": "Crusade",
@@ -15403,7 +15416,7 @@
           {"id": "ea3d-41b8-5b7b-05df", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "max", "value": 0},
           {"id": "8bc3-3d3a-675c-cd8c", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105}],
         "entryLinks": [
           {
             "name": "Crusade",
@@ -15906,7 +15919,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 280},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 270},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15947,7 +15960,8 @@
             "targetId": "9bf4-280f-bbe2-6fbb",
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "6+"}]
-          }
+          },
+          {"name": "Strategic Commander", "id": "9c55-32fb-8f5d-3344", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -16216,7 +16230,7 @@
           {"id": "56f9-182a-0d98-7ff0", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 265},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 255},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -16278,7 +16292,8 @@
             "targetId": "9bf4-280f-bbe2-6fbb",
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "6+"}]
-          }
+          },
+          {"name": "Strategic Commander", "id": "1d13-728e-9f92-291c", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -18819,7 +18834,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -19279,7 +19294,7 @@
           {"id": "360d-abce-bd98-352b", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 45},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 40},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -20082,7 +20097,7 @@
             "value": 1
           }
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100}],
         "entryLinks": [
           {
             "name": "Daemonic Icon",
@@ -20254,7 +20269,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 220,
+            "value": 200,
             "conditions": [
               {
                 "childId": "model",
@@ -20953,7 +20968,8 @@
           {"name": "Warp Rifts", "id": "dfdb-99bb-3f9a-7828", "hidden": false, "targetId": "877e-cc0c-8a1d-be46", "type": "rule"},
           {"name": "Damaged: 1-7 wounds remaining", "id": "5b02-c956-3b0b-2509", "hidden": false, "targetId": "3a30-3e69-8e3e-f3f9", "type": "profile"},
           {"name": "Greater Daemon of Slaanesh (Aura)", "id": "bd17-aba4-234e-729b", "hidden": false, "targetId": "81e4-b168-9ab7-a32d", "type": "profile"},
-          {"name": "Seductive Gambit", "id": "0377-e3dd-bef9-e3e9", "hidden": false, "targetId": "25c8-c84a-4f3d-7b60", "type": "profile"}
+          {"name": "Seductive Gambit", "id": "0377-e3dd-bef9-e3e9", "hidden": false, "targetId": "25c8-c84a-4f3d-7b60", "type": "profile"},
+          {"name": "Strategic Commander", "id": "a200-0ba6-3369-f70b", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -21380,7 +21396,8 @@
           {"name": "Warp Rifts", "id": "c6a9-fc4f-47a2-7c0a", "hidden": false, "targetId": "877e-cc0c-8a1d-be46", "type": "rule"},
           {"name": "Greater Daemon of Slaanesh (Aura)", "id": "fe12-2aaa-5d33-af20", "hidden": false, "targetId": "81e4-b168-9ab7-a32d", "type": "profile"},
           {"name": "Seductive Gambit", "id": "b06d-0eb7-cdb4-3b15", "hidden": false, "targetId": "25c8-c84a-4f3d-7b60", "type": "profile"},
-          {"name": "Shadow's Caress", "id": "409a-4f22-2118-2493", "hidden": false, "targetId": "1d4c-b5d1-2e67-43f6", "type": "profile"}
+          {"name": "Shadow's Caress", "id": "409a-4f22-2118-2493", "hidden": false, "targetId": "1d4c-b5d1-2e67-43f6", "type": "profile"},
+          {"name": "Strategic Commander", "id": "ab22-e26f-44ba-cd45", "hidden": false, "targetId": "9808-fdc2-c2c8-f813", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -22534,7 +22551,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -23145,7 +23162,7 @@
           {"id": "b87e-6fd8-9ca8-9154", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -24646,7 +24663,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -25265,7 +25282,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 190,
+            "value": 180,
             "conditions": [
               {
                 "childId": "model",

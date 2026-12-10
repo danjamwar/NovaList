@@ -890,7 +890,7 @@
           {"name": "Leader", "id": "c3ae-1f0d-f23f-7ace", "primary": false, "targetId": "1556-9b56-fba6-4370"}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 150},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 170},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7845,7 +7845,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 365,
+            "value": 385,
             "conditions": [
               {
                 "id": "f400-1fa2-8969-b370",
@@ -7856,6 +7856,23 @@
                 "shared": true,
                 "type": "atLeast",
                 "value": 6
+              }
+            ]
+          },
+          {
+            "field": "8fa3-4666-3ca7-4e0f",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
               }
             ]
           },
@@ -7889,23 +7906,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "8fa3-4666-3ca7-4e0f",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -8118,7 +8118,7 @@
                           {"id": "454c-59ec-a3b0-82c4", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "min", "value": 1},
                           {"id": "d159-1d9e-6064-233c", "field": "selections", "includeChildSelections": false, "scope": "parent", "shared": true, "type": "max", "value": 1}
                         ],
-                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
+                        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10}]
                       },
                       {
                         "name": "Master-crafted power weapon",
@@ -10000,7 +10000,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 230,
+            "value": 240,
             "conditions": [
               {
                 "id": "75dd-2178-4086-f46e",
@@ -10011,6 +10011,23 @@
                 "shared": true,
                 "type": "atLeast",
                 "value": 4
+              }
+            ]
+          },
+          {
+            "field": "f270-fe31-4cbc-39d6",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "force",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
               }
             ]
           },
@@ -10036,23 +10053,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "f270-fe31-4cbc-39d6",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "force",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -10241,7 +10241,7 @@
                     "import": true,
                     "targetId": "14d9-290f-100f-881c",
                     "type": "selectionEntry",
-                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5}]
+                    "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10}]
                   }
                 ],
                 "infoLinks": [
@@ -17465,7 +17465,7 @@
           {"id": "08dc-54e0-cf9c-c503", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 130},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 140},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -19974,7 +19974,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 125},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 130},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -20132,7 +20132,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 250,
+            "value": 275,
             "conditions": [
               {
                 "id": "8078-7a71-8c1a-2887",
@@ -20166,7 +20166,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 20,
+            "value": 30,
             "conditionGroups": [
               {
                 "type": "and",

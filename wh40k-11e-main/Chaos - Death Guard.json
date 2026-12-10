@@ -3986,6 +3986,20 @@
           {"name": "D", "$text": "3", "typeId": "3254-9fe6-d824-513e"},
           {"name": "Keywords", "typeId": "893f-9000-ccf7-648e"}
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "99bc-9f79-b4b5-67d1",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
       }
     ],
     "sharedRules": [
@@ -4338,7 +4352,7 @@
           {"id": "5b11-6a3c-c6e2-1664", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 185},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 170},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -4378,7 +4392,8 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
-          {"name": "Nurgle's Gift (Aura)", "id": "8a8-9010-3dbb-9c5b", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"}
+          {"name": "Nurgle's Gift (Aura)", "id": "8a8-9010-3dbb-9c5b", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"},
+          {"name": "Strategic Commander", "id": "baec-c843-77a7-456b", "hidden": false, "targetId": "99bc-9f79-b4b5-67d1", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -4545,18 +4560,12 @@
             ]
           },
           {
-            "name": "Fevered Strategist",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "0f8a-2008-862e-8af6",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "Once per Battle Round, one model from your army with this ability can use it when a friendly ^^**Death Guard^^** unit within 12\" of that model is targeted with a Stratagem. If it does, reduce the CP cost of that Stratagem by 1CP.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "Miasma of Pestilence (Aura)",
@@ -4712,7 +4721,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
           {"name": "Nurgle's Gift (Aura)", "id": "314-90e6-366c-bf66", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"},
-          {"name": "Deep Strike", "id": "96e0-a037-7586-63c9", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"}
+          {"name": "Deep Strike", "id": "96e0-a037-7586-63c9", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
+          {"name": "Strategic Commander", "id": "67dc-81cc-ea18-59cb", "hidden": false, "targetId": "99bc-9f79-b4b5-67d1", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -5025,7 +5035,7 @@
         ],
         "constraints": [{"id": "6414-ab21-60a3-1209", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -5038,7 +5048,8 @@
         "infoLinks": [
           {"name": "Nurgle's Gift (Aura)", "id": "a479-83fd-f742-47b4", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"},
           {"name": "Deep Strike", "id": "3fa1-1c61-8d3d-7417", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
-          {"name": "Leader", "id": "fab3-4597-8608-e9d4", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "fab3-4597-8608-e9d4", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "1cb2-233e-a0a3-938e", "hidden": false, "targetId": "99bc-9f79-b4b5-67d1", "type": "profile"}
         ],
         "profiles": [
           {
@@ -5096,7 +5107,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your Shooting phase, you can select one enemy unit within 18\" of and visible to this ^^**Psyker^^** (excluding units with the Lone Operative ability that are not part of an Attached unit and are not within 12\" of this ^^**Psyker^^** and roll one D6: on a 1, this ^^**Psyker^^**'s unit suffers D3 mortal wounds; on a 2-5, that enemy unit suffers D6 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
+                "$text": "In your Shooting phase, you can select one enemy unit within 18\" of and visible to this ^^**Psyker^^** (excluding units with the Lone Operative ability that are not part of an Attached unit and are not within 12\" of this ^^**Psyker^^**) and roll one D6: on a 1, this ^^**Psyker^^**'s unit suffers D3 mortal wounds; on a 2-5, that enemy unit suffers D6 mortal wounds; on a 6, that enemy unit suffers D3+3 mortal wounds.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -6773,7 +6784,8 @@
         "infoLinks": [
           {"name": "Nurgle's Gift (Aura)", "id": "ba99-1167-43aa-b571", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"},
           {"name": "Deep Strike", "id": "49-6391-66a7-31d4", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
-          {"name": "Leader", "id": "663e-1092-1749-4810", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "663e-1092-1749-4810", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "d88b-20cb-f357-9948", "hidden": false, "targetId": "99bc-9f79-b4b5-67d1", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -7208,7 +7220,8 @@
         "infoLinks": [
           {"name": "Nurgle's Gift (Aura)", "id": "baf7-1281-3eba-e637", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"},
           {"name": "Deep Strike", "id": "f205-3837-632d-c4be", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
-          {"name": "Leader", "id": "88bc-314-dfba-6c1f", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "88bc-314-dfba-6c1f", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "dc12-e382-7793-d63e", "hidden": false, "targetId": "99bc-9f79-b4b5-67d1", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -7412,7 +7425,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "The first time a model with this ability is destroyed in a battle round, roll one D6 at the end of the phase. On a 2+, set that model back up on the battlefield, as close as possible to where it was destroyed and not within Engagement Range of any enemy units, with 3 wounds remaining. Each model can only be set up in this way once per battle.",
+                "$text": "(Once per battle, per unit) When a friendly model with this ability is destroyed, roll one D6 at the end of the phase. On a 2+, set that model back up on the battlefield, as close as possible to where it was destroyed, unengaged, with 3 wounds remaining. Each model can only be set up in this way once per battle.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -8286,7 +8299,7 @@
           {"id": "dddb-6d9e-d977-adc1", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 60},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8467,6 +8480,39 @@
                     "shared": true,
                     "type": "atLeast",
                     "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {
+                        "childId": "9900-77d7-10e3-5c91",
+                        "childName": "Malignant Plaguecaster",
+                        "field": "selections",
+                        "scope": "self",
+                        "shared": true,
+                        "type": "instanceOf",
+                        "value": 1
+                      }
+                    ]
                   }
                 ]
               }
@@ -8788,7 +8834,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8950,7 +8996,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 175,
+            "value": 190,
             "conditions": [
               {
                 "childId": "model",
@@ -11207,7 +11253,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 130,
+            "value": 140,
             "conditions": [
               {
                 "id": "f3c9-f1b2-86e0-341f",
@@ -13597,7 +13643,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your Movement phase, when this unit is set up on the battlefield using the Deep Strike ability, it can be set up anywhere on the battlefield that is more than 6\" horizontally away from all Afflicted enemy units, and more than 8\" horizontally away from any other enemy units.",
+                "$text": "In your Movement phase, each time this unit is set up on the battlefield using the Deep Strike ability, it can be set up anywhere on the battlefield that is more than 6\" horizontally away from all Afflicted enemy units, and more than 8\" horizontally away from all other enemy units.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -15310,7 +15356,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 370,
+            "value": 390,
             "conditions": [
               {
                 "id": "995e-4eaa-5f0c-fe61",
@@ -16678,6 +16724,23 @@
         ],
         "modifiers": [
           {
+            "field": "51b2-306e-1021-d207",
+            "type": "set",
+            "value": 190,
+            "conditions": [
+              {
+                "childId": "model",
+                "field": "selections",
+                "includeChildForces": false,
+                "includeChildSelections": true,
+                "scope": "35b2-7490-1a7b-cd99",
+                "shared": true,
+                "type": "atLeast",
+                "value": 2
+              }
+            ]
+          },
+          {
             "field": "cd34-c1c8-b382-a8c9",
             "type": "set",
             "value": 2,
@@ -16691,6 +16754,39 @@
                 "shared": true,
                 "type": "atLeast",
                 "value": 1
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {
+                        "childId": "35b2-7490-1a7b-cd99",
+                        "childName": "Myphitic Blight-hauler",
+                        "field": "selections",
+                        "scope": "self",
+                        "shared": true,
+                        "type": "instanceOf",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
               }
             ]
           }
@@ -16724,7 +16820,7 @@
               {"id": "96c7-1375-f90c-bf7b", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 2}
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 0},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -17018,7 +17114,8 @@
               }
             ]
           }
-        ]
+        ],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105}]
       },
       {
         "name": "Foetid Bloat-drone",
@@ -20051,7 +20148,7 @@
           {"id": "e858-032d-6580-49ef", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -20472,7 +20569,7 @@
         ],
         "constraints": [{"id": "c78f-ad97-6d23-f857", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 375},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 390},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -20510,7 +20607,8 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "5+"}]
           },
-          {"name": "Deep Strike", "id": "cbdc-3975-fcbe-7869", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"}
+          {"name": "Deep Strike", "id": "cbdc-3975-fcbe-7869", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
+          {"name": "Strategic Commander", "id": "20ce-9302-612d-fa9d", "hidden": false, "targetId": "99bc-9f79-b4b5-67d1", "type": "profile"}
         ],
         "profiles": [
           {
@@ -24851,7 +24949,8 @@
         ],
         "infoLinks": [
           {"name": "Leader", "id": "5719-1fb3-c846-6cb5", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Nurgle's Gift (Aura)", "id": "845a-110a-828b-a411", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"}
+          {"name": "Nurgle's Gift (Aura)", "id": "845a-110a-828b-a411", "hidden": false, "targetId": "ea42-7d15-fd81-73d6", "type": "rule"},
+          {"name": "Strategic Commander", "id": "ff9b-c720-863d-cabf", "hidden": false, "targetId": "99bc-9f79-b4b5-67d1", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -30009,7 +30108,7 @@
         "type": "upgrade",
         "categoryLinks": [{"name": "Damage Dx+0 Modifier", "id": "9bff-8f46-a31a-cdba", "hidden": false, "primary": false, "targetId": "982b-de77-dd2d-d9bd"}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -30171,7 +30270,7 @@
               {"id": "abc9-bdfd-f455-c350", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 1}
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 40},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 25},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -30261,7 +30360,7 @@
               {"id": "af70-1bba-6d57-6504", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 1}
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 30},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -31975,7 +32074,7 @@
             "type": "upgrade",
             "constraints": [{"id": "440b-7411-cf78-1450", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 1}],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 35},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},

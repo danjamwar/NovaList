@@ -1764,19 +1764,41 @@
             ]
           }
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "9ae1-7be3-5657-dcd4",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
+      },
+      {
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "id": "357b-99fb-7862-6cd3",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
       }
     ],
     "sharedRules": [
       {
         "name": "Reanimation Protocols",
         "id": "a511-d9ca-17d0-42c5",
-        "description": "If your Army Faction is NECRONS, at the end of your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols: \n- When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.",
+        "description": "If your Army Faction is NECRONS, in your Command phase, each friendly unit with this ability that is on the battlefield activates its Reanimation Protocols: \n- When a unit’s Reanimation Protocols activate, that unit heals D3 wounds.",
         "hidden": false
       },
       {
         "name": "Annihilation Protocol",
         "id": "cb2f-c68b-f66e-93ae",
-        "description": "Each time a DESTROYER CULT or FLAYED ONES unit from your army declares a charge, you can re-roll the Charge roll. If one or more targets of that charge are Below Half-strength, add 1 to the charge roll as well.\nEach time a DESTROYER CULT unit from your army makes a ranged attack that targets the closest eligible target, add 1 to the Armour Penetration characteristic of that attack.",
+        "description": "Friendly **NEKROSOR AMMENTAR** models have Strategic Commander.\nEach time a DESTROYER CULT or FLAYED ONES unit from your army declares a charge, you can re-roll the Charge roll. If one or more targets of that charge are Below Half-strength, add 1 to the charge roll as well.\nEach time a DESTROYER CULT unit from your army makes a ranged attack that targets the closest eligible target, add 1 to the Armour Penetration characteristic of that attack.",
         "hidden": false
       },
       {
@@ -1818,7 +1840,7 @@
       {
         "name": "Cold Fervour",
         "id": "6033-8abb-9299-a5dc",
-        "description": "- Add 2 to the Strength characteristic of weapons equipped by ^^**Destroyer Cult^^** models from your army. \n- The first time each turn that a ^^**Destroyer Cult^^** unit from your army makes attacks that destroy a unit or cause it to become Below Half‑strength, after that unit has finished resolving its attacks, until the end of the turn, add 2 to the Strength characteristic of weapons equipped by friendly ^^**Necrons^^** models (excluding ^^**Destroyer Cult, Monster^^** and ^^**Titanic^^** models).",
+        "description": "Friendly **NEKROSOR AMMENTAR** models have Strategic Commander.\n- Add 2 to the Strength characteristic of weapons equipped by ^^**Destroyer Cult^^** models from your army. \n- The first time each turn that a ^^**Destroyer Cult^^** unit from your army makes attacks that destroy a unit or cause it to become Below Half‑strength, after that unit has finished resolving its attacks, until the end of the turn, add 2 to the Strength characteristic of weapons equipped by friendly ^^**Necrons^^** models (excluding ^^**Destroyer Cult, Monster^^** and ^^**Titanic^^** models).",
         "hidden": false
       },
       {
@@ -2415,7 +2437,8 @@
         "infoLinks": [
           {"name": "Reanimation Protocols", "id": "7f82-50f6-ef12-62a7", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"},
           {"name": "Leader", "id": "9ce4-7376-83f8-cfb8", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Detachment Rules", "id": "4fca-8136-8318-9f9e", "hidden": false, "targetId": "4ee-d749-4ddc-323d", "type": "infoGroup"}
+          {"name": "Detachment Rules", "id": "4fca-8136-8318-9f9e", "hidden": false, "targetId": "4ee-d749-4ddc-323d", "type": "infoGroup"},
+          {"name": "Strategic Commander", "id": "f8fc-cfb9-0f37-6d2c", "hidden": false, "targetId": "9ae1-7be3-5657-dcd4", "type": "profile"}
         ],
         "profiles": [
           {
@@ -2427,12 +2450,12 @@
             "characteristics": [{"name": "Description", "$text": "This model can be attached to the following units: IMMORTALS, LYCHGUARD, NECRON WARRIORS", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
-            "name": "Grand Strategist",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "2547-8479-5963-9153",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [{"name": "Description", "$text": "At the start of your Command phase, if this model is on the battlefield, you gain 1CP.", "typeId": "9b8f-694b-e5e-b573"}]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "Lord of the Storm",
@@ -3446,7 +3469,8 @@
         "infoLinks": [
           {"name": "Leader", "id": "7b5b-6ad4-9e08-f4e9", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
           {"name": "Detachment Rules", "id": "1340-842-4223-5c19", "hidden": false, "targetId": "4ee-d749-4ddc-323d", "type": "infoGroup"},
-          {"name": "Reanimation Protocols", "id": "65d0-6517-761-8d48", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"}
+          {"name": "Reanimation Protocols", "id": "65d0-6517-761-8d48", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"},
+          {"name": "Strategic Commander", "id": "11e8-835b-5758-3c1c", "hidden": false, "targetId": "9ae1-7be3-5657-dcd4", "type": "profile"}
         ],
         "profiles": [
           {
@@ -5298,7 +5322,8 @@
             "targetId": "b68a-5ded-65ac-98c",
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": 1}]
-          }
+          },
+          {"name": "Strategic Commander", "id": "794a-3b68-3b7b-047c", "hidden": false, "targetId": "9ae1-7be3-5657-dcd4", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -5818,7 +5843,13 @@
         "infoLinks": [
           {"name": "Detachment Rules", "id": "5fde-9e66-380-1aed", "hidden": false, "targetId": "4ee-d749-4ddc-323d", "type": "infoGroup"},
           {"name": "Reanimation Protocols", "id": "e5c5-9468-2f96-e54b", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"},
-          {"name": "My Will Be Done", "id": "2c2f-0ed2-3e0e-1b0d", "hidden": false, "targetId": "95f2-8c65-7342-354d", "type": "profile"},
+          {
+            "name": "Tactical Leader (Once per battle round, per army)",
+            "id": "2c2f-0ed2-3e0e-1b0d",
+            "hidden": false,
+            "targetId": "357b-99fb-7862-6cd3",
+            "type": "profile"
+          },
           {
             "name": "Leader",
             "id": "26e8-dad1-ac3f-4b26",
@@ -5857,7 +5888,8 @@
                 ]
               }
             ]
-          }
+          },
+          {"name": "Strategic Commander", "id": "6ca5-a820-7bb9-9685", "hidden": false, "targetId": "9ae1-7be3-5657-dcd4", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -7236,7 +7268,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 60},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7421,6 +7453,7 @@
               }
             ]
           },
+          {"affects": "group", "field": "add-info", "type": "add", "value": "bec5-4288-34a6-ccfa"},
           {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
@@ -7445,8 +7478,7 @@
                 ]
               }
             ]
-          },
-          {"affects": "group", "field": "add-info", "type": "add", "value": "bec5-4288-34a6-ccfa"}
+          }
         ],
         "profiles": [
           {
@@ -8012,7 +8044,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 80},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8227,7 +8259,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 190,
+            "value": 180,
             "conditions": [
               {
                 "id": "db70-3966-b824-3330",
@@ -8888,7 +8920,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 130,
+            "value": 120,
             "conditions": [
               {
                 "id": "db70-3966-b824-3330",
@@ -9626,7 +9658,7 @@
           {"id": "4bea-dad8-ec76-0c38", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -13495,7 +13527,7 @@
           {"id": "85fc-8c6f-2737-898e", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 60},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -13677,7 +13709,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 110,
+            "value": 100,
             "conditions": [{"childId": "model", "childName": "model", "field": "selections", "scope": "cae9-5277-87f4-54b8", "shared": true, "type": "greaterThan", "value": 1}]
           }
         ],
@@ -16382,7 +16414,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "In your Shooting phase, each time you select a target for this model’s twin tesla destructor, roll one D6 for the target unit and one D6 for every other enemy unit within 3\" of the target unit. On a 5+, the unit being rolled for is struck by arcing energies; after resolving all of this model’s attacks against the target unit, each unit struck by arcing energies suffers D3 mortal wounds.",
+                "$text": "In your Shooting phase, after this model has shot, select up to one enemy unit hit by an attack made by this model’s twin tesla destructor this phase. Roll one D6 for that enemy unit and one D6 for every other enemy unit within 3\" of the target unit. On a 5+, the unit being rolled for is struck by arcing energies; after resolving all of this model’s attacks against the target unit, each unit struck by arcing energies suffers D3 mortal wounds.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -18007,7 +18039,7 @@
           {"id": "8aca-90cc-506d-72a6", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 130},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 125},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -20820,7 +20852,8 @@
         ],
         "infoLinks": [
           {"name": "Detachment Rules", "id": "dc4e-dd7a-33cf-a1c2", "hidden": false, "targetId": "4ee-d749-4ddc-323d", "type": "infoGroup"},
-          {"name": "Reanimation Protocols", "id": "fbd0-1de0-3066-5d83", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"}
+          {"name": "Reanimation Protocols", "id": "fbd0-1de0-3066-5d83", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"},
+          {"name": "Strategic Commander", "id": "b73e-a7fe-03ab-cbff", "hidden": false, "targetId": "9ae1-7be3-5657-dcd4", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -24085,7 +24118,13 @@
         "infoLinks": [
           {"name": "Detachment Rules", "id": "7245-1194-8609-4339", "hidden": false, "targetId": "4ee-d749-4ddc-323d", "type": "infoGroup"},
           {"name": "Reanimation Protocols", "id": "f542-a8af-c9f7-5eda", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"},
-          {"name": "My Will Be Done", "id": "5b03-dbbd-8e81-2ce4", "hidden": false, "targetId": "95f2-8c65-7342-354d", "type": "profile"},
+          {
+            "name": "Tactical Leader (Once per battle round, per army)",
+            "id": "5b03-dbbd-8e81-2ce4",
+            "hidden": false,
+            "targetId": "357b-99fb-7862-6cd3",
+            "type": "profile"
+          },
           {
             "name": "Leader",
             "id": "2fb0-894f-7e5b-534a",
@@ -24124,7 +24163,8 @@
                 ]
               }
             ]
-          }
+          },
+          {"name": "Strategic Commander", "id": "b322-6b9c-7438-abf9", "hidden": false, "targetId": "9ae1-7be3-5657-dcd4", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -25597,7 +25637,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -25983,7 +26023,48 @@
           {"name": "Reanimation Protocols", "id": "d53b-d2b5-43c7-9387", "hidden": false, "targetId": "a511-d9ca-17d0-42c5", "type": "rule"},
           {"name": "Detachment Rules", "id": "af08-5b4c-4157-371a", "hidden": false, "targetId": "4ee-d749-4ddc-323d", "type": "infoGroup"},
           {"name": "Deep Strike", "id": "5774-548b-ac97-2ee5", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
-          {"name": "Fights First", "id": "8b05-ea13-aefe-e4a4", "hidden": false, "targetId": "24-c886-e8ba-5a89", "type": "rule"}
+          {"name": "Fights First", "id": "8b05-ea13-aefe-e4a4", "hidden": false, "targetId": "24-c886-e8ba-5a89", "type": "rule"},
+          {
+            "name": "Strategic Commander",
+            "id": "5285-e2c3-dd73-f9dc",
+            "hidden": false,
+            "targetId": "9ae1-7be3-5657-dcd4",
+            "type": "profile",
+            "modifiers": [
+              {
+                "field": "hidden",
+                "type": "set",
+                "value": true,
+                "conditionGroups": [
+                  {
+                    "type": "and",
+                    "conditions": [
+                      {
+                        "childId": "6493-9079-727d-d95f",
+                        "childName": "Annihilation Legion",
+                        "field": "selections",
+                        "includeChildSelections": true,
+                        "scope": "force",
+                        "shared": true,
+                        "type": "lessThan",
+                        "value": 1
+                      },
+                      {
+                        "childId": "c4ee-83c7-812c-5ff0",
+                        "childName": "Cursed Legion",
+                        "field": "selections",
+                        "includeChildSelections": true,
+                        "scope": "force",
+                        "shared": true,
+                        "type": "lessThan",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
         ],
         "modifierGroups": [
           {

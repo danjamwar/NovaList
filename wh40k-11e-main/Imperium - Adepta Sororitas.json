@@ -463,18 +463,12 @@
         ]
       },
       {
-        "name": "Sacred Command",
+        "name": "Tactical Leader (Once per battle round, per army)",
         "id": "e8c6-0df9-48c0-7c29",
         "hidden": false,
         "typeId": "9cc3-6d83-4dd3-9b64",
         "typeName": "Abilities",
-        "characteristics": [
-          {
-            "name": "Description",
-            "$text": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-            "typeId": "9b8f-694b-e5e-b573"
-          }
-        ]
+        "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
       },
       {
         "name": "Condemnatory Psalms",
@@ -525,6 +519,20 @@
           {"name": "InSv", "$text": "5+", "typeId": "55a7-5b54-c60d-11dc"},
           {"name": "Base", "$text": "32mm", "typeId": "nr-base-size"}
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "303d-9279-fbc6-520c",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
       }
     ],
     "sharedRules": [
@@ -543,7 +551,7 @@
       {
         "name": "Desperate for Redemption",
         "id": "909a-664e-ff1a-1985",
-        "description": "At the start of your Command phase, you can select one of the following Vows of Atonement to be active for your army until the start of the your next Command phase. You can only select each Vow of Atonement once per battle.\n\n\nThe Path of the Penitent: Add 3\" to the Move characteristic of PENITENT model from your army.\n\n\nAbsolution in Battle: Each time a unit from your army is selected to fight, if that units made a Charge move this turn, until the end of the phase, add 1 to the Attacks and Strength characteristics of melee weapons equipped by PENITENT models in that unit.\n\n\nDeath Before Disgrace: Each time a PENITENT model from your army is destroyed by a melee attack, if that model has not fought this phase, roll one D6. On a 2+, do not remove it from play; the destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.",
+        "description": "At the start of your Command phase, you can select one of the following Vows of Atonement to be active for your army until the start of your next Command phase. You can only select each Vow of Atonement once per battle.\n\n\nThe Path of the Penitent: Add 3\" to the Move characteristic of PENITENT model from your army.\n\n\nAbsolution in Battle: Each time a unit from your army is selected to fight, if that units made a Charge move this turn, until the end of the phase, add 1 to the Attacks and Strength characteristics of melee weapons equipped by PENITENT models in that unit.\n\n\nDeath Before Disgrace: Each time a PENITENT model from your army is destroyed by a melee attack, if that model has not fought this phase, roll one D6. On a 2+, do not remove it from play; the destroyed model can fight after the attacking unit has finished making its attacks, and is then removed from play.",
         "hidden": false
       },
       {
@@ -2623,8 +2631,15 @@
         ],
         "infoLinks": [
           {"name": "Acts of Faith", "id": "21ed-31a3-958c-23f4", "hidden": false, "targetId": "7ef7-dca6-e2ea-ecc8", "type": "rule"},
-          {"name": "Sacred Command", "id": "664e-dc7d-430c-b8e7", "hidden": false, "targetId": "e8c6-0df9-48c0-7c29", "type": "profile"},
-          {"name": "Leader", "id": "cbee-955d-9cb3-177b", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {
+            "name": "Tactical Leader (Once per battle round, per army)",
+            "id": "664e-dc7d-430c-b8e7",
+            "hidden": false,
+            "targetId": "e8c6-0df9-48c0-7c29",
+            "type": "profile"
+          },
+          {"name": "Leader", "id": "cbee-955d-9cb3-177b", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "91e7-0190-6d9d-3c8a", "hidden": false, "targetId": "303d-9279-fbc6-520c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -3649,7 +3664,7 @@
           {"id": "2596-8803-d951-36e3", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 165},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -5270,7 +5285,7 @@
           {"id": "21b2-76fd-cf29-26da", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 40},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 30},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -5691,7 +5706,7 @@
           {"id": "ff8f-2fbb-344b-179f", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0},
           {"id": "420f-8de5-bcb2-cd63", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 45}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 35}],
         "entryLinks": [
           {"name": "Warlord", "id": "24e1-89a8-87bc-ee4a", "hidden": false, "import": true, "sortIndex": 2, "targetId": "66c6-be4b-a1dc-10d0", "type": "selectionEntry"},
           {
@@ -6097,7 +6112,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 90},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -6267,31 +6282,6 @@
             ]
           },
           {
-            "field": "51b2-306e-1021-d207",
-            "type": "increment",
-            "value": 10,
-            "conditionGroups": [
-              {
-                "type": "and",
-                "localConditionGroups": [
-                  {
-                    "field": "selections",
-                    "includeChildForces": true,
-                    "includeChildSelections": true,
-                    "repeats": 1,
-                    "scope": "parent",
-                    "type": "atLeast",
-                    "value": 2,
-                    "conditions": [
-                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
-                      {"childId": "d929-b22d-3040-9707", "childName": "Dominion Squad", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "affects": "self.entries.profiles.Unit",
             "comment": "Sanctified Orators Ld bonus",
             "field": "58d2-b879-49c7-43bc",
@@ -6311,6 +6301,31 @@
                     "shared": true,
                     "type": "atLeast",
                     "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {"childId": "d929-b22d-3040-9707", "childName": "Dominion Squad", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
+                    ]
                   }
                 ]
               }
@@ -6703,7 +6718,7 @@
           {"id": "5691-af4f-7707-9f4c", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 180},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7109,7 +7124,7 @@
                 "type": "upgrade",
                 "constraints": [{"id": "60ec-ed70-c549-5734", "field": "selections", "includeChildSelections": true, "scope": "roster", "shared": true, "type": "max", "value": 3}],
                 "costs": [
-                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
+                  {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
                   {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                   {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                   {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7747,7 +7762,7 @@
           {"id": "4dca-fe10-f922-466f", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 55},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 45},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8159,7 +8174,7 @@
           {"id": "21cd-ed67-5a92-d9c0", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 6}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8697,7 +8712,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": 1}]
           },
           {"name": "Stealth", "id": "5e0a-9249-9930-c986", "hidden": false, "targetId": "bec5-4288-34a6-ccfa", "type": "rule"},
-          {"name": "Leader", "id": "b69e-b3fd-82ea-3fec", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "b69e-b3fd-82ea-3fec", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "3ba6-a28e-c940-0339", "hidden": false, "targetId": "303d-9279-fbc6-520c", "type": "profile"}
         ],
         "modifiers": [
           {
@@ -8736,18 +8752,12 @@
             "characteristics": [{"name": "Description", "$text": "- This unit has Stealth.\n- Melee attacks that target this unit have ‑1 to hit rolls.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
-            "name": "Fiery Conviction",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "588a-b45-3f30-e6c8",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "If this model is on the battlefield at the start\nof your Command phase, you can choose one of the following:\n■ Discard 1 Miracle dice and gain 1CP.\n■ Take a Leadership test for this model, if that test is passed, gain 1CP.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "Leader",
@@ -9015,7 +9025,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 130,
+            "value": 140,
             "conditions": [{"childId": "model", "field": "selections", "scope": "3c3f-f02d-c05c-492a", "shared": true, "type": "atLeast", "value": 2}]
           },
           {
@@ -9521,7 +9531,7 @@
         ],
         "constraints": [{"id": "fb65-2f62-359d-6f48", "field": "selections", "includeChildSelections": false, "scope": "force", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 215},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 245},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -9568,7 +9578,8 @@
             "targetId": "b68a-5ded-65ac-98c",
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": 1}]
-          }
+          },
+          {"name": "Strategic Commander", "id": "8aaa-3982-458c-6545", "hidden": false, "targetId": "303d-9279-fbc6-520c", "type": "profile"}
         ],
         "profiles": [
           {
@@ -10321,7 +10332,7 @@
           {"id": "058f-2396-f552-2b29", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 165},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 185},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -10480,31 +10491,6 @@
             ]
           },
           {
-            "field": "51b2-306e-1021-d207",
-            "type": "increment",
-            "value": 10,
-            "conditionGroups": [
-              {
-                "type": "and",
-                "localConditionGroups": [
-                  {
-                    "field": "selections",
-                    "includeChildForces": true,
-                    "includeChildSelections": true,
-                    "repeats": 1,
-                    "scope": "parent",
-                    "type": "atLeast",
-                    "value": 2,
-                    "conditions": [
-                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
-                      {"childId": "e75d-a7ac-7fcc-d302", "childName": "Paragon Warsuits", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
-                    ]
-                  }
-                ]
-              }
-            ]
-          },
-          {
             "affects": "self.entries.profiles.Unit",
             "comment": "Sanctified Orators Ld bonus",
             "field": "58d2-b879-49c7-43bc",
@@ -10524,6 +10510,31 @@
                     "shared": true,
                     "type": "atLeast",
                     "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {"childId": "e75d-a7ac-7fcc-d302", "childName": "Paragon Warsuits", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
+                    ]
                   }
                 ]
               }
@@ -10783,7 +10794,7 @@
                     "categoryLinks": [{"name": "Damage Dx Weapon", "id": "92cc-d33e-2534-482c", "hidden": false, "primary": false, "targetId": "4986-bf86-beb4-13ac"}],
                     "constraints": [{"id": "643d-61fb-5a4-47d5", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}],
                     "costs": [
-                      {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
+                      {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5},
                       {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                       {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                       {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -11110,7 +11121,7 @@
                         "categoryLinks": [{"name": "Damage Dx Weapon", "id": "522b-4224-7007-b7b1", "hidden": false, "primary": false, "targetId": "4986-bf86-beb4-13ac"}],
                         "constraints": [{"id": "643d-61fb-5a4-47d5", "field": "selections", "scope": "parent", "shared": true, "type": "max", "value": 1}],
                         "costs": [
-                          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
+                          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 5},
                           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
                           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
                           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12392,7 +12403,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 140,
+            "value": 150,
             "conditions": [
               {
                 "childId": "model",
@@ -12443,6 +12454,31 @@
                     "shared": true,
                     "type": "atLeast",
                     "value": 1
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {"childId": "7d63-7b55-a632-6a10", "childName": "Repentia Squad", "field": "selections", "scope": "self", "shared": true, "type": "instanceOf", "value": 1}
+                    ]
                   }
                 ]
               }
@@ -13172,7 +13208,7 @@
         ],
         "constraints": [{"id": "1401-fc6b-e4f7-6137", "field": "selections", "includeChildSelections": false, "scope": "force", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 135},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 125},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -14815,7 +14851,7 @@
           {"id": "9916-d69e-14ca-09aa", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 6}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 75},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15161,7 +15197,7 @@
         ],
         "constraints": [{"id": "8b10-eae5-ce75-4a3a", "field": "selections", "includeChildSelections": false, "scope": "force", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 245},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 260},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -16641,9 +16677,16 @@
         "infoLinks": [
           {"name": "Acts of Faith", "id": "fee8-4d6e-860e-0c42", "hidden": false, "targetId": "7ef7-dca6-e2ea-ecc8", "type": "rule"},
           {"name": "Deep Strike", "id": "c0cc-38c1-6f8c-a17e", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
-          {"name": "Sacred Command", "id": "6180-19b4-15bc-d4fa", "hidden": false, "targetId": "e8c6-0df9-48c0-7c29", "type": "profile"},
+          {
+            "name": "Tactical Leader (Once per battle round, per army)",
+            "id": "6180-19b4-15bc-d4fa",
+            "hidden": false,
+            "targetId": "e8c6-0df9-48c0-7c29",
+            "type": "profile"
+          },
           {"name": "Condemnatory Psalms", "id": "90af-7fe6-5c73-7189", "hidden": false, "targetId": "fae1-d802-ca71-8a55", "type": "profile"},
-          {"name": "Leader", "id": "9d0c-235c-dc41-c696", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "9d0c-235c-dc41-c696", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "c0e3-1f85-e6b7-f08d", "hidden": false, "targetId": "303d-9279-fbc6-520c", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -19339,6 +19382,39 @@
                 ]
               }
             ]
+          },
+          {
+            "field": "51b2-306e-1021-d207",
+            "type": "increment",
+            "value": 10,
+            "conditionGroups": [
+              {
+                "type": "and",
+                "localConditionGroups": [
+                  {
+                    "field": "selections",
+                    "includeChildForces": true,
+                    "includeChildSelections": true,
+                    "repeats": 1,
+                    "scope": "parent",
+                    "type": "atLeast",
+                    "value": 2,
+                    "conditions": [
+                      {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
+                      {
+                        "childId": "e286-849d-8f74-75e6",
+                        "childName": "Celestian Insidiants",
+                        "field": "selections",
+                        "scope": "self",
+                        "shared": true,
+                        "type": "instanceOf",
+                        "value": 1
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
           }
         ],
         "profiles": [
@@ -21521,7 +21597,7 @@
         ],
         "constraints": [{"id": "fd70-48a0-faa0-f980", "field": "selections", "includeChildSelections": true, "scope": "roster", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 135},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 155},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -21548,7 +21624,8 @@
             "targetId": "9bf4-280f-bbe2-6fbb",
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "5+"}]
-          }
+          },
+          {"name": "Strategic Commander", "id": "f57c-a413-52e9-37a9", "hidden": false, "targetId": "303d-9279-fbc6-520c", "type": "profile"}
         ],
         "profiles": [
           {

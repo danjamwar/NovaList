@@ -4050,6 +4050,20 @@
           {"name": "InSv", "$text": "4+", "typeId": "55a7-5b54-c60d-11dc"},
           {"name": "Base", "$text": "40mm", "typeId": "nr-base-size"}
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "0793-4184-c161-9820",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
       }
     ],
     "sharedRules": [
@@ -4176,7 +4190,7 @@
                   {
                     "name": "Flow of Magic",
                     "id": "9fa6-3c29-04b1-b428",
-                    "description": "Certain areas of the battlefield are within your army’s Flow of Magic, as follows: \n- Your deployment zone is always within your army’s Flow of Magic.\n- At the start of any phase, if you control at least half of the objective markers within No Man’s Land, until the end of that phase, No Man’s Land is within your army’s Flow of Magic. \n- At the start of any phase, if you control at least half of the objective markers within your opponent’s deployment zone, until the end of that phase, your opponent’s deployment zone is within your army’s Flow of Magic. \n\n\nEach time a Thousand Sons model from your army makes a Psychic Attack, re‑roll a Wound roll of 1. If such a model is wholly within your army’s Flow of Magic, each time it makes a Psychic Attack, add 1 to the Wound roll instead.",
+                    "description": "Certain areas of the battlefield are within your army’s Flow of Magic, as follows: \n- Your deployment zone is always within your army’s Flow of Magic.\n- At the start of any phase, if you control at least half of the objective markers within No Man’s Land, until the end of that phase, No Man’s Land is within your army’s Flow of Magic. \n- At the start of any phase, if you control at least half of the objective markers within your opponent’s deployment zone, until the end of that phase, your opponent’s deployment zone is within your army’s Flow of Magic. \n\n\nEach time a Thousand Sons model from your army makes a Psychic Attack, re‑roll a Wound roll of 1. If a **THOUSAND SONS** model (excluding **VEHICLE** models) is wholly within your army’s Flow of Magic, each time it makes a Psychic Attack, add 1 to the Wound roll instead.",
                     "hidden": false
                   }
                 ]
@@ -4504,7 +4518,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -4539,7 +4553,8 @@
         "infoLinks": [
           {"name": "Leader", "id": "10a3-0a5d-6d3a-a57e", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
           {"name": "Mortal Sorcery (Aura)", "id": "da19-4ab4-da0e-ca3f", "hidden": false, "targetId": "a4ad-ef25-1ec4-4b1f", "type": "profile"},
-          {"name": "Cabal of Sorcerers", "id": "234d-4eb0-91dc-0351", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"}
+          {"name": "Cabal of Sorcerers", "id": "234d-4eb0-91dc-0351", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"},
+          {"name": "Strategic Commander", "id": "6a7b-e463-8f80-eb90", "hidden": false, "targetId": "0793-4184-c161-9820", "type": "profile"}
         ],
         "profiles": [
           {
@@ -7263,7 +7278,7 @@
           {"id": "2550-7bd9-fbd5-5301", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 185},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -7757,7 +7772,8 @@
         "infoLinks": [
           {"name": "Leader", "id": "af3a-f886-70a8-2d1a", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
           {"name": "Mortal Sorcery (Aura)", "id": "b15e-7433-b1b8-3b0e", "hidden": false, "targetId": "a4ad-ef25-1ec4-4b1f", "type": "profile"},
-          {"name": "Cabal of Sorcerers", "id": "4e9d-2d84-3ff4-9793", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"}
+          {"name": "Cabal of Sorcerers", "id": "4e9d-2d84-3ff4-9793", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"},
+          {"name": "Strategic Commander", "id": "7295-6803-14e7-21bf", "hidden": false, "targetId": "0793-4184-c161-9820", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -8334,7 +8350,7 @@
           {"id": "88aa-c2b4-f90c-c88a", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -8377,7 +8393,8 @@
         "infoLinks": [
           {"name": "Leader", "id": "3d03-c8aa-166f-b54e", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
           {"name": "Mortal Sorcery (Aura)", "id": "14ba-ebb6-ac1d-8f75", "hidden": false, "targetId": "a4ad-ef25-1ec4-4b1f", "type": "profile"},
-          {"name": "Cabal of Sorcerers", "id": "00a2-63de-f380-370a", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"}
+          {"name": "Cabal of Sorcerers", "id": "00a2-63de-f380-370a", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"},
+          {"name": "Strategic Commander", "id": "cea0-1ec9-ad77-9eea", "hidden": false, "targetId": "0793-4184-c161-9820", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -9482,7 +9499,7 @@
           {"id": "a002-b388-2f19-ccee", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 110},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -10374,7 +10391,7 @@
           {"id": "399c-d46e-0018-9ae7", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 175},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 160},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -10806,7 +10823,7 @@
           {"id": "f0fa-3fc7-9e09-d255", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -11373,7 +11390,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 455},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 440},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -11417,7 +11434,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D6"}]
           },
           {"name": "Mortal Sorcery (Aura)", "id": "b786-6994-219e-bc99", "hidden": false, "targetId": "a4ad-ef25-1ec4-4b1f", "type": "profile"},
-          {"name": "Cabal of Sorcerers", "id": "a996-9d16-8412-dde1", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"}
+          {"name": "Cabal of Sorcerers", "id": "a996-9d16-8412-dde1", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"},
+          {"name": "Strategic Commander", "id": "e673-694a-b6c0-27a5", "hidden": false, "targetId": "0793-4184-c161-9820", "type": "profile"}
         ],
         "profiles": [
           {
@@ -12697,7 +12715,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 115},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 105},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -12841,7 +12859,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "set",
-            "value": 210,
+            "value": 190,
             "conditions": [{"childId": "model", "field": "selections", "includeChildSelections": true, "scope": "5d3d-e13b-8b76-dad3", "shared": true, "type": "greaterThan", "value": 5}]
           },
           {
@@ -13573,7 +13591,7 @@
           {"id": "a37f-6ae4-30d9-33a1", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 200},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 190},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -14513,7 +14531,7 @@
           {"id": "6f4f-8d6f-0b1b-e76f", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 100},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 95},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15553,7 +15571,7 @@
           {"id": "0d7e-570e-919d-c886", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 170},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 185},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -15603,7 +15621,8 @@
             "modifiers": [{"field": "name", "type": "append", "value": "D3"}]
           },
           {"name": "Mortal Sorcery (Aura)", "id": "40e1-9d5a-82f7-e4be", "hidden": false, "targetId": "a4ad-ef25-1ec4-4b1f", "type": "profile"},
-          {"name": "Cabal of Sorcerers", "id": "c26e-f18a-b5e2-1f28", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"}
+          {"name": "Cabal of Sorcerers", "id": "c26e-f18a-b5e2-1f28", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"},
+          {"name": "Strategic Commander", "id": "45c4-e0c8-b69f-d0bc", "hidden": false, "targetId": "0793-4184-c161-9820", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -15792,7 +15811,7 @@
             "characteristics": [
               {
                 "name": "Description",
-                "$text": "While a friendly ^^**Thousand Sons Infantry^^** unit is within 6\" of this model, models in that unit have the Stealth ability.",
+                "$text": "While a friendly **THOUSAND SONS INFANTRY** unit is within 6\" of this unit, that unit is shrouded:\n- When an enemy unit is selected to shoot, friendly shrouded units more than 12\" from that enemy unit have **Stealth** until that enemy unit has shot.",
                 "typeId": "9b8f-694b-e5e-b573"
               }
             ]
@@ -16064,7 +16083,7 @@
           {"id": "c0f5-e0e4-9048-e319", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 170},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 160},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -16112,7 +16131,8 @@
           },
           {"name": "Mortal Sorcery (Aura)", "id": "c1fa-16e9-219d-9c5e", "hidden": false, "targetId": "a4ad-ef25-1ec4-4b1f", "type": "profile"},
           {"name": "Cabal of Sorcerers", "id": "46c9-c498-fcb4-a12b", "hidden": false, "targetId": "b280-6105-5358-ba2e", "type": "rule"},
-          {"name": "Deep Strike", "id": "9baf-7fd1-ecb4-adbc", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"}
+          {"name": "Deep Strike", "id": "9baf-7fd1-ecb4-adbc", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
+          {"name": "Strategic Commander", "id": "0c9c-79ea-cb30-d239", "hidden": false, "targetId": "0793-4184-c161-9820", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -16248,7 +16268,7 @@
           {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
-            "value": 10,
+            "value": 20,
             "conditionGroups": [
               {
                 "type": "and",
@@ -16260,7 +16280,7 @@
                     "repeats": 1,
                     "scope": "parent",
                     "type": "atLeast",
-                    "value": 1,
+                    "value": 2,
                     "conditions": [
                       {"childId": "any", "field": "selections", "scope": "self", "shared": true, "type": "before", "value": 1},
                       {
@@ -24281,7 +24301,7 @@
         "type": "upgrade",
         "categoryLinks": [{"name": "Damage Dx+0 Modifier", "id": "ea63-716c-0f1c-771f", "hidden": false, "primary": false, "targetId": "982b-de77-dd2d-d9bd"}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 10},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -24420,7 +24440,7 @@
               }
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -24544,7 +24564,7 @@
                 "characteristics": [
                   {
                     "name": "Description",
-                    "$text": "(Once per battle, per army) In your Command phase, if this unit is unengaged, you can use this ability. If you do: \n- Place this unit in strategic reserves. \n- This unit has Deep Strike until the start of your next Shooting phase. \n- This unit must make an ingress move in your next Movement phase (including in your first turn).",
+                    "$text": "**THOUSAND SONS** model only. (Once per battle, per army) In your Command phase, if this unit is unengaged, you can use this ability. If you do: \n- If this unit is on the battlefield, place this unit in strategic reserves. \n- This unit has Deep Strike until the start of your next Shooting phase. \n- This unit must make an ingress move in your next Movement phase (including in your first turn).",
                     "typeId": "9b8f-694b-e5e-b573"
                   }
                 ]
@@ -25221,7 +25241,7 @@
             ]
           },
           {
-            "name": "Diabolic Servant",
+            "name": "Diabolic Savant",
             "id": "5ccc-1a90-1727-663f",
             "comment": "Changehost",
             "hidden": false,
@@ -25242,7 +25262,7 @@
               }
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -25294,7 +25314,7 @@
             ],
             "profiles": [
               {
-                "name": "Diabolic Servant",
+                "name": "Diabolic Savant",
                 "id": "e4d0-035b-ed2c-24f2",
                 "hidden": false,
                 "typeId": "9cc3-6d83-4dd3-9b64",
@@ -26109,7 +26129,7 @@
               }
             ],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 15},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -26516,7 +26536,7 @@
             "type": "upgrade",
             "constraints": [{"id": "aa6b-870d-e09c-1fed", "field": "selections", "includeChildSelections": true, "scope": "roster", "shared": true, "type": "max", "value": 1}],
             "costs": [
-              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 20},
+              {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 30},
               {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
               {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
               {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},

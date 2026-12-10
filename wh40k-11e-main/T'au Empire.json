@@ -770,7 +770,7 @@
         "characteristics": [
           {
             "name": "Description",
-            "$text": "In your Shooting phase, this unit can select one **visible** enemy unit within 12\". That enemy unit is **prey‑marked**:\n- While a unit is **prey‑marked**, that unit has +3\" **detection range**.",
+            "$text": "In your Shooting phase, this unit can select one **visible** enemy unit within 24\". That enemy unit is **prey‑marked**:\n- While a unit is **prey‑marked**, that unit has +3\" **detection range**.",
             "typeId": "9b8f-694b-e5e-b573"
           }
         ]
@@ -785,10 +785,32 @@
         "characteristics": [
           {
             "name": "Description",
-            "$text": "When a friendly **KROOT/VESPID STINGWINGS** unit within 6\" of this unit has shot, those attacks do not prevent that unit from being **hidden**.",
+            "$text": "When a friendly **KROOT/VESPID STINGWINGS** unit within 9\" of this unit has shot, those attacks do not prevent that unit from being **hidden**.",
             "typeId": "9b8f-694b-e5e-b573"
           }
         ]
+      },
+      {
+        "name": "Strategic Commander",
+        "id": "1c49-1b49-feb2-7818",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [
+          {
+            "name": "Description",
+            "$text": "At the start of the battle round, if a model with this ability is your **WARLORD**, gain 1CP.",
+            "typeId": "9b8f-694b-e5e-b573"
+          }
+        ]
+      },
+      {
+        "name": "Tactical Leader (Once per battle round, per army)",
+        "id": "3ae9-5a31-34ed-ee21",
+        "hidden": false,
+        "typeId": "9cc3-6d83-4dd3-9b64",
+        "typeName": "Abilities",
+        "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
       }
     ],
     "sharedRules": [
@@ -1016,7 +1038,8 @@
           {"name": "Infiltrators", "id": "def6-ee0e-3340-cfd7", "hidden": false, "targetId": "c05d-f4c3-f091-4938", "type": "rule"},
           {"name": "Lone Operative", "id": "30b0-b00c-9536-d7e7", "hidden": false, "targetId": "a8a0-8fe7-898-e0f3", "type": "rule"},
           {"name": "Stealth", "id": "2bd0-da75-5958-6f3", "hidden": false, "targetId": "bec5-4288-34a6-ccfa", "type": "rule"},
-          {"name": "For The Greater Good", "id": "2a80-4ea2-fc93-5757", "hidden": false, "targetId": "eeb6-c42-48f7-cc21", "type": "rule"}
+          {"name": "For The Greater Good", "id": "2a80-4ea2-fc93-5757", "hidden": false, "targetId": "eeb6-c42-48f7-cc21", "type": "rule"},
+          {"name": "Strategic Commander", "id": "ec39-ad2a-c99a-786b", "hidden": false, "targetId": "1c49-1b49-feb2-7818", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -1321,7 +1344,8 @@
         "infoLinks": [
           {"name": "Deep Strike", "id": "9fdd-c9a3-b984-5cc1", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
           {"name": "For The Greater Good", "id": "e8c8-744b-8bcb-456f", "hidden": false, "targetId": "eeb6-c42-48f7-cc21", "type": "rule"},
-          {"name": "Leader", "id": "2863-ea2-577e-4133", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "2863-ea2-577e-4133", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "09ca-ef48-7c8f-c7ce", "hidden": false, "targetId": "1c49-1b49-feb2-7818", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -1485,18 +1509,12 @@
             ]
           },
           {
-            "name": "Puretide's Teachings",
+            "name": "Tactical Leader (Once per battle round, per army)",
             "id": "49a3-e55-9ec9-32fd",
             "hidden": false,
             "typeId": "9cc3-6d83-4dd3-9b64",
             "typeName": "Abilities",
-            "characteristics": [
-              {
-                "name": "Description",
-                "$text": "Once per battle round, one unit from your army with this ability can use it when its unit is targeted with a Stratagem. If it does, reduce the CP cost of that use of that Stratagem by 1CP.",
-                "typeId": "9b8f-694b-e5e-b573"
-              }
-            ]
+            "characteristics": [{"name": "Description", "$text": "When you target this unit with a core stratagem, that use is -1 CP.", "typeId": "9b8f-694b-e5e-b573"}]
           },
           {
             "name": "Commander Farsight",
@@ -2376,7 +2394,8 @@
         "infoLinks": [
           {"name": "Deep Strike", "id": "1bfe-9987-6e7c-2056", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
           {"name": "For The Greater Good", "id": "3488-60ca-b08c-1f5d", "hidden": false, "targetId": "eeb6-c42-48f7-cc21", "type": "rule"},
-          {"name": "Leader", "id": "efa8-13db-ca32-675", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"}
+          {"name": "Leader", "id": "efa8-13db-ca32-675", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
+          {"name": "Strategic Commander", "id": "b5ee-5119-7d42-f6d0", "hidden": false, "targetId": "1c49-1b49-feb2-7818", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -2971,7 +2990,8 @@
           {"name": "Deep Strike", "id": "f2a1-5438-f96f-f7e2", "hidden": false, "targetId": "7cb5-dd6b-dd87-ad3b", "type": "rule"},
           {"name": "For The Greater Good", "id": "15e6-7688-2047-a6bd", "hidden": false, "targetId": "eeb6-c42-48f7-cc21", "type": "rule"},
           {"name": "Leader", "id": "7755-9139-14a-51d4", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
-          {"name": "Assault", "id": "830c-d142-e571-4f24", "hidden": false, "targetId": "fc8a-8c24-bae9-cc1c", "type": "rule"}
+          {"name": "Assault", "id": "830c-d142-e571-4f24", "hidden": false, "targetId": "fc8a-8c24-bae9-cc1c", "type": "rule"},
+          {"name": "Strategic Commander", "id": "2c8b-bae5-9f0a-5f2b", "hidden": false, "targetId": "1c49-1b49-feb2-7818", "type": "profile"}
         ],
         "modifierGroups": [
           {
@@ -3495,7 +3515,7 @@
           {"id": "87ae-feba-8d76-aeb4", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "min", "value": 0},
           {"id": "8daa-9182-b595-95e3", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 50}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 40}],
         "entryLinks": [
           {"name": "Warlord", "id": "c4de-760c-da47-6d04", "hidden": false, "import": true, "sortIndex": 2, "targetId": "179c-d88a-d49b-48b9", "type": "selectionEntry"},
           {
@@ -3856,7 +3876,7 @@
           {"id": "585f-fd61-ea93-13ff", "field": "716d-91b7-d55a-1022", "includeChildSelections": true, "scope": "self", "shared": true, "type": "max", "value": 0},
           {"id": "5c4b-e309-4e8d-f02a", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
-        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 50}],
+        "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 40}],
         "entryLinks": [
           {"name": "Warlord", "id": "e607-ea06-cc7a-d91", "hidden": false, "import": true, "sortIndex": 2, "targetId": "179c-d88a-d49b-48b9", "type": "selectionEntry"},
           {
@@ -5422,7 +5442,7 @@
           }
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 70},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 65},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -10606,7 +10626,33 @@
             "modifiers": [{"field": "name", "type": "append", "value": "7\""}]
           },
           {"name": "For The Greater Good", "id": "d80a-bd90-4bf1-4a0d", "hidden": false, "targetId": "eeb6-c42-48f7-cc21", "type": "rule"},
-          {"name": "Ignores Cover", "id": "d7a3-2e12-182c-78f1", "hidden": false, "targetId": "4640-43e7-30b-215a", "type": "rule"}
+          {"name": "Ignores Cover", "id": "d7a3-2e12-182c-78f1", "hidden": false, "targetId": "4640-43e7-30b-215a", "type": "rule"},
+          {
+            "name": "Localised Stealth Projectors (Aura)",
+            "id": "2092-78bc-dc71-c7c9",
+            "hidden": false,
+            "targetId": "b2d8-1aa1-f125-d1ff",
+            "type": "profile",
+            "modifiers": [
+              {
+                "field": "hidden",
+                "type": "set",
+                "value": true,
+                "conditions": [
+                  {
+                    "childId": "97bc-1349-fb9d-c04f",
+                    "childName": "Auxiliary Cadre",
+                    "field": "selections",
+                    "includeChildSelections": true,
+                    "scope": "force",
+                    "shared": true,
+                    "type": "lessThan",
+                    "value": 1
+                  }
+                ]
+              }
+            ]
+          }
         ],
         "modifierGroups": [
           {
@@ -14025,7 +14071,7 @@
           {"id": "6cfb-0da8-0c9b-b7b4", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 190},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 180},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -14309,6 +14355,23 @@
         ],
         "modifiers": [
           {
+            "field": "6cfb-0da8-0c9b-b7b4",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 30,
@@ -14330,23 +14393,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "6cfb-0da8-0c9b-b7b4",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -14503,7 +14549,7 @@
                         ]
                       },
                       {
-                        "name": "➤ Ion accelerator - overcharge",
+                        "name": "➤ Ion accelerator - supercharge",
                         "id": "994d-2bc4-8b8b-37ba",
                         "hidden": false,
                         "typeId": "f77d-b953-8fa4-b762",
@@ -16195,7 +16241,8 @@
           {"name": "Fly", "id": "d71e-32e1-73d6-2859", "primary": false, "targetId": "c619-2086-bbcf-69c9"},
           {"name": "Razorshark Strike Fighter", "id": "5f34-836b-8e11-4f4", "primary": false, "targetId": "e8f5-87d8-7e02-89fd"},
           {"name": "Faction: T'au Empire", "id": "95ba-5ab-81a-90cd", "primary": false, "targetId": "3d58-2655-391e-ecc"},
-          {"name": "Non-Kroot", "id": "3f1b-9beb-1e24-4fcc", "hidden": false, "primary": false, "targetId": "4814-7b6d-aea6-4228"}
+          {"name": "Non-Kroot", "id": "3f1b-9beb-1e24-4fcc", "hidden": false, "primary": false, "targetId": "4814-7b6d-aea6-4228"},
+          {"name": "Frame", "id": "80d7-55e8-8ba0-8798", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"}
         ],
         "constraints": [
           {"id": "b7d9-1d62-6de0-477c", "field": "75bb-ded1-c86d-bdf0", "includeChildSelections": false, "scope": "self", "shared": true, "type": "max", "value": 3},
@@ -16686,7 +16733,8 @@
           {"name": "Fly", "id": "654f-f89d-572e-6154", "primary": false, "targetId": "c619-2086-bbcf-69c9"},
           {"name": "Sun Shark Bomber", "id": "365a-ce19-d951-c93c", "primary": false, "targetId": "cdb3-2eb9-88c7-56a7"},
           {"name": "Faction: T'au Empire", "id": "18d-ec1b-cef5-4bb2", "primary": false, "targetId": "3d58-2655-391e-ecc"},
-          {"name": "Non-Kroot", "id": "db25-b49f-2b53-9059", "hidden": false, "primary": false, "targetId": "4814-7b6d-aea6-4228"}
+          {"name": "Non-Kroot", "id": "db25-b49f-2b53-9059", "hidden": false, "primary": false, "targetId": "4814-7b6d-aea6-4228"},
+          {"name": "Frame", "id": "83c0-d991-1404-c379", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"}
         ],
         "constraints": [
           {"id": "4a65-5c0b-7f85-7269", "field": "75bb-ded1-c86d-bdf0", "includeChildSelections": false, "scope": "self", "shared": true, "type": "max", "value": 3},
@@ -17198,7 +17246,8 @@
           {"name": "Fly", "id": "dfa-c39e-8284-cdb9", "primary": false, "targetId": "c619-2086-bbcf-69c9"},
           {"name": "Tidewall Shieldline", "id": "43ce-9c06-75bc-a3c6", "primary": false, "targetId": "88d1-d0ab-d5a7-48f2"},
           {"name": "Faction: T'au Empire", "id": "d60e-19d8-bb8-7eb", "primary": false, "targetId": "3d58-2655-391e-ecc"},
-          {"name": "Non-Kroot", "id": "8d06-3eb6-4b0c-b08d", "hidden": false, "primary": false, "targetId": "4814-7b6d-aea6-4228"}
+          {"name": "Non-Kroot", "id": "8d06-3eb6-4b0c-b08d", "hidden": false, "primary": false, "targetId": "4814-7b6d-aea6-4228"},
+          {"name": "Frame", "id": "151d-3153-e22c-03bd", "hidden": false, "primary": false, "targetId": "b927-8eeb-7cc3-8dec"}
         ],
         "constraints": [{"id": "bc97-0721-27f1-aa4c", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}],
         "costs": [{"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 85}],
@@ -17666,7 +17715,7 @@
           {"id": "d96c-856c-6c8f-5b14", "field": "selections", "includeChildSelections": true, "scope": "force", "shared": true, "type": "max", "value": 3}
         ],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 375},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 360},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -17946,6 +17995,23 @@
         ],
         "modifiers": [
           {
+            "field": "d96c-856c-6c8f-5b14",
+            "type": "set",
+            "value": 2,
+            "conditions": [
+              {
+                "childId": "d62d-db22-4893-4bc0",
+                "childName": "1. Incursion (1000 Point limit)",
+                "field": "selections",
+                "includeChildSelections": true,
+                "scope": "roster",
+                "shared": true,
+                "type": "atLeast",
+                "value": 1
+              }
+            ]
+          },
+          {
             "field": "51b2-306e-1021-d207",
             "type": "increment",
             "value": 25,
@@ -17967,23 +18033,6 @@
                     ]
                   }
                 ]
-              }
-            ]
-          },
-          {
-            "field": "d96c-856c-6c8f-5b14",
-            "type": "set",
-            "value": 2,
-            "conditions": [
-              {
-                "childId": "d62d-db22-4893-4bc0",
-                "childName": "1. Incursion (1000 Point limit)",
-                "field": "selections",
-                "includeChildSelections": true,
-                "scope": "roster",
-                "shared": true,
-                "type": "atLeast",
-                "value": 1
               }
             ]
           }
@@ -30482,7 +30531,13 @@
             "type": "rule",
             "modifiers": [{"field": "name", "type": "append", "value": "7\""}]
           },
-          {"name": "War Leader", "id": "b7a2-94c8-3f5a-4fd1", "hidden": false, "targetId": "f42-3984-7ed8-157", "type": "profile"},
+          {
+            "name": "Tactical Leader (Once per battle round, per army)",
+            "id": "b7a2-94c8-3f5a-4fd1",
+            "hidden": false,
+            "targetId": "3ae9-5a31-34ed-ee21",
+            "type": "profile"
+          },
           {"name": "Stealth", "id": "3a8a-17d-391c-75a6", "hidden": false, "targetId": "bec5-4288-34a6-ccfa", "type": "rule"},
           {"name": "Leader", "id": "c9e0-691d-c09f-8e33", "hidden": false, "targetId": "b4dd-3e1f-41cb-218f", "type": "rule"},
           {
@@ -35300,7 +35355,7 @@
         ],
         "constraints": [{"id": "c2a0-d684-2b60-0e3f", "field": "selections", "scope": "roster", "shared": true, "type": "max", "value": 1}],
         "costs": [
-          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 240},
+          {"name": "pts", "typeId": "51b2-306e-1021-d207", "value": 250},
           {"name": "Crusade Points", "typeId": "b03b-c239-15a5-da55", "value": 0},
           {"name": "Crusade: Battle Honours", "typeId": "75bb-ded1-c86d-bdf0", "value": 0},
           {"name": "Crusade: Experience", "typeId": "a623-fe74-1d33-cddf", "value": 0},
@@ -39114,7 +39169,7 @@
               {
                 "name": "Integrated Command Structure",
                 "id": "eb32-1926-a607-c01c",
-                "description": "Friendly **KROOT/VESPID STINGWINGS** units have the Harnessed Alien Instincts ability.\n\nFriendly **GHOSTKEEL BATTLESUIT/STEALTH BATTLESUITS** units have the Localised Stealth Projectors (Aura) ability\n\nThis **detachment** has the **AUXILIARIES** tag and cannot be taken with another **AUXILIARIES detachment**.",
+                "description": "Friendly **KROOT/VESPID STINGWINGS** units have the Harnessed Alien Instincts ability.\n\nFriendly **GHOSTKEEL BATTLESUIT/PATHFINDER TEAM/STEALTH BATTLESUITS** units have the Localised Stealth Projectors (Aura) ability\n\nThis **detachment** has the **AUXILIARIES** tag and cannot be taken with another **AUXILIARIES detachment**.",
                 "hidden": false
               }
             ]
