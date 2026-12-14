@@ -55,6 +55,20 @@
     if (!out.length) out.push({ key: 'self', name: name(s), count: s.node.type === 'model' ? s.number : 1, w: wOf(s) });
     return out;
   }
+  // fraction of each model selection still alive, so the datasheet can count down / cross out their weapons
+  function aliveOf(u) {
+    const s = u.s, m = new Map(), st = (G.units[u.key] && G.units[u.key].m) || {};
+    const frac = (key, count) => { const lost = (st[key] || {}).lost || 0; return count ? Math.max(0, count - lost) / count : 1; };
+    const rec = (x, mult, path) => x.children.forEach((c, i) => {
+      if (c.node.type === 'model') m.set(c, frac(path + i + ':' + c.node.id, c.number * mult));
+      else if (c.children.some(y => y.node.type === 'model')) rec(c, c.number * mult, path + i + '.');
+    });
+    rec(s, 1, '');
+    if (!m.size) m.set(s, frac('self', s.node.type === 'model' ? s.number : 1));
+    return (x) => m.get(x);
+  }
+  // wounds section minimised on every unit (most players count wounds with dice); remembered on this device
+  let trkMin = false; try { trkMin = localStorage.getItem('olb.play.trkMin') === '1'; } catch (e) { /* ignore */ }
   const charNames = new Map();
   function charName(p, typeId) {
     if (!charNames.has(typeId)) {
@@ -156,8 +170,8 @@
       ? `<div class="pl-ro-note">👥 ${A.esc(G.opp.name)}'s army – second player on this device. Changes here are theirs.</div>`
       : `<div class="pl-ro-note">👁 ${A.esc(G.opp.name)}'s army – updates live as they track it. <span class="opp-list-btns"><button class="btn xs" data-act="pl-oppsave" title="Add a copy of their list to your saved lists">💾 Save to my lists</button><button class="btn xs" data-act="pl-oppcopy" title="Copy their list as text">📋 Copy as text</button></span></div>`;
     const detailPart = oppOn
-      ? `${G.ended ? endBannerHtml() : ''}<div class="${oppCls}">${oppNote}${withOpp(() => { const ocs = cards(); if (oppSel && !ocs.some(c => c.key === oppSel)) oppSel = null; if (!oppSel && ocs.length) oppSel = ocs[0].key; return (OPP.local ? remindersHtml() + reservesHtml(ocs) + bsStepHtml(ocs) : '') + (oppTab === 'army' ? armyHtml() : detailHtml(ocs.find(c => c.key === oppSel))); })}</div>`
-      : `${G.ended ? endBannerHtml() : ''}${remindersHtml()}${reservesHtml(cs)}${bsStepHtml(cs)}${tab === 'army' ? armyHtml() : detailHtml(cs.find(c => c.key === sel))}`;
+      ? `${G.ended ? endBannerHtml() : ''}<div class="${oppCls}">${oppNote}${withOpp(() => { const ocs = cards(); if (oppSel && !ocs.some(c => c.key === oppSel)) oppSel = null; if (!oppSel && ocs.length) oppSel = ocs[0].key; const mid = OPP.local ? remindersHtml() + reservesHtml(ocs) : ''; return (OPP.local ? bsStepHtml(ocs) : '') + (oppTab === 'army' ? mid + armyHtml() : detailHtml(ocs.find(c => c.key === oppSel), mid)); })}</div>`
+      : `${G.ended ? endBannerHtml() : ''}${bsStepHtml(cs)}${(() => { const mid = remindersHtml() + reservesHtml(cs); return tab === 'army' ? mid + armyHtml() : detailHtml(cs.find(c => c.key === sel), mid); })()}`;
     $('#main').innerHTML = `<div class="play">
       ${scoreboard()}
       <div class="pl-body">
@@ -222,27 +236,39 @@
   function markChips(key) {
     const m = (G.units[key] || {}).marks || {};
     const on = [];
-    if (m.bs) on.push('<span class="mk bad">Battle-shocked</span>');
-    TURN_MARKS.forEach(([k, l]) => { if (m[k]) on.push(`<span class="mk">${l}</span>`); });
+    const now = actNow();
+    if (m.bs) on.push('<span class="mk bad">⚠ Battle-shocked</span>');
+    TURN_MARKS.forEach(([k, l]) => { if (m[k]) on.push(`<span class="mk done ${now && now.mark === k ? 'now' : ''}">✓ ${l}</span>`); });
     return on.join('');
+  }
+  // the phase where each unit is activated in turn: Shooting (your turn) and Fight (both turns)
+  function actNow() {
+    if (!G || G.ended || RO || !G.begun) return null;
+    if (G.phase === 2 && G.turn === 'me') return { mark: 'shot', verb: 'shoot', done: 'Shot' };
+    if (G.phase === 4) return { mark: 'fought', verb: 'fight', done: 'Fought' };
+    return null;
   }
   function listHtml(cs) {
     const alive = [], dead = [], reserve = [];
     // embarked units are listed straight after their transport
     const order = [];
     cs.filter(c => !embIn(c.key) || !cs.some(x => x.key === embIn(c.key))).forEach(c => { order.push(c); cs.filter(x => embIn(x.key) === c.key).forEach(x => order.push(x)); });
+    const now = actNow(); let toAct = 0;
     order.forEach(c => {
       const sts = c.members.map(status);
       const allDead = sts.every(x => x.dead);
       const emb = embIn(c.key);
-      const html = `<div class="pl-card ${c.key === (RO ? oppSel : sel) && (RO ? oppTab : tab) === 'unit' ? 'sel' : ''} ${allDead ? 'dead' : ''} ${emb && !allDead ? 'embarked' : ''}" data-act="pl-sel" data-k="${A.esc(c.key)}">
+      const acted = now && !allDead && !offTable(c.key) ? !!(((G.units[c.members[0].key] || {}).marks || {})[now.mark]) : null;
+      if (acted === false) toAct++;
+      const html = `<div class="pl-card ${c.key === (RO ? oppSel : sel) && (RO ? oppTab : tab) === 'unit' ? 'sel' : ''} ${allDead ? 'dead' : ''} ${emb && !allDead ? 'embarked' : ''} ${acted ? 'acted' : ''}" data-act="pl-sel" data-k="${A.esc(c.key)}">
         <div class="pc-name">${c.members.map((u, i) => `${i ? '<span class="muted"> + </span>' : ''}${A.esc(name(u.s))}`).join('')}</div>
         <div class="pc-stat">${c.members.map((u, i) => { const st = sts[i]; return `<span class="pc-m ${st.dead ? 'dead' : st.half ? 'half' : ''}">${st.single ? `${st.wNow}/${st.wStart} W` : `${st.alive}/${st.start} models`}${st.dead ? ' – destroyed' : st.half ? ' – half-strength or less' : ''}</span>`; }).join('')}</div>
         <div class="pc-marks">${!allDead && c.members.some(u => damagedNow(u)) ? '<span class="mk dmg">Damaged</span>' : ''}${emb && !allDead ? `<span class="mk emb">🚚 Embarked${cardByKey(emb) ? ' in ' + cardName(cardByKey(emb)) : ''}</span>` : ''}${inResSelf(c.key) && !emb && !allDead ? '<span class="mk res">In reserves</span>' : ''}${!allDead && isTransport(c) && embarkedIn(c.key).length ? `<span class="mk emb">🚚 ${embarkedIn(c.key).length} embarked</span>` : ''}${markChips(c.members[0].key)}</div>
       </div>`;
       (allDead ? dead : inRes(c.key) ? reserve : alive).push(html);
     });
-    return `<button class="pl-army ${(RO ? oppTab : tab) === 'army' ? 'sel' : ''}" data-act="pl-army">📜 Army &amp; detachment rules</button>
+    const actLine = now ? `<div class="pl-toact ${toAct ? '' : 'all'}">${toAct ? `<b>${toAct}</b> unit${toAct === 1 ? '' : 's'} still to ${now.verb}` : `✓ Every unit has ${now.verb === 'shoot' ? 'shot' : 'fought'}`}<span class="muted small"> · mark each one ${now.done} when it's done</span></div>` : '';
+    return `<button class="pl-army ${(RO ? oppTab : tab) === 'army' ? 'sel' : ''}" data-act="pl-army">📜 Army &amp; detachment rules</button>${actLine}
       ${alive.join('')}${reserve.length ? `<div class="pl-dead-h">In strategic reserves</div>${reserve.join('')}` : ''}${dead.length ? `<div class="pl-dead-h">Destroyed</div>${dead.join('')}` : ''}`;
   }
   function trackerHtml(u, idx, c) {
@@ -260,21 +286,28 @@
     }).join('');
     const marks = (G.units[u.key] || {}).marks || {};
     const once = onceAbilities(u); const used = (G.units[u.key] || {}).once || {};
-    return `<div class="trk-box"><div class="trk-head"><b>${A.esc(name(u.s))}</b>
+    return `<div class="trk-box ${trkMin ? 'min' : ''}"><div class="trk-head"><b>${A.esc(name(u.s))}</b>
+        ${trkMin ? `<span class="trk-sum">${st.single ? `${st.wNow}/${st.wStart} W` : `${st.alive}/${st.start} models`}</span>` : ''}
         <span class="${st.dead ? 'bad' : st.half ? 'warn' : 'muted'}">${st.dead ? 'Destroyed' : st.half ? 'At or below half-strength' : 'Above half-strength'}</span>
         ${(() => { const d = damagedNow(u); return d ? `<span class="mk dmg" title="${A.esc(d.text)}">Damaged (${d.lo}-${d.hi} W)</span>` : ''; })()}
+        <button class="btn sm trk-toggle" data-act="pl-trkmin" title="${trkMin ? 'Show the wound and model counters' : 'Hide the wound and model counters on every unit (count wounds with dice instead)'}">${trkMin ? '▸ Show wounds' : '▾ Hide wounds'}</button>
         ${st.dead ? '' : `<button class="btn sm danger" data-act="pl-destroy" data-k="${A.esc(u.key)}">Destroyed</button>`}</div>
-      ${rows}
+      ${trkMin ? '' : rows}
       ${idx || st.dead || RO ? '' : locationHtml(c ? c.key : u.key, c ? c.members : [u])}
       ${idx ? '' : `<div class="mk-row">${c && c.members.length > 1 ? '<span class="muted small">Whole unit:</span>' : ''}<button class="mkb ${marks.bs ? 'on bad' : ''}" data-act="pl-mark" data-k="${A.esc(u.key)}" data-m="bs">Battle-shocked</button>
         ${TURN_MARKS.map(([k, l]) => `<button class="mkb ${marks[k] ? 'on' : ''}" data-act="pl-mark" data-k="${A.esc(u.key)}" data-m="${k}">${l}</button>`).join('')}</div>`}
       ${once.length ? `<div class="mk-row"><span class="muted small">Once per battle:</span>${once.map(n => `<button class="mkb once ${used[n] ? 'used' : ''}" data-act="pl-once" data-k="${A.esc(u.key)}" data-n="${A.esc(n)}">${used[n] ? '✓ ' : ''}${A.esc(n)}</button>`).join('')}</div>` : ''}
     </div>`;
   }
-  function detailHtml(c) {
-    if (!c) return '<p class="muted">No units in this list.</p>';
-    return `${c.members.map((u, i) => trackerHtml(u, i, c)).join('')}
-      ${c.members.map(u => A.renderDatasheet(u.s, { damaged: damagedNow(u) })).join('')}`;
+  // the chosen unit's controls come first, then the phase panels (mid), then its datasheet
+  function detailHtml(c, mid) {
+    if (!c) return (mid || '') + '<p class="muted">No units in this list.</p>';
+    // Shooting / Fight phase: that phase's weapons straight under the unit's controls (the full datasheet is still below)
+    const wt = G.phase === 2 && (RO || G.turn === 'me') ? 'Ranged Weapons' : G.phase === 4 ? 'Melee Weapons' : null;
+    const quick = wt && !G.ended && !c.members.every(u => status(u).dead) && !offTable(c.key)
+      ? c.members.map(u => A.renderDatasheet(u.s, { damaged: damagedNow(u), aliveOf: aliveOf(u), only: [wt] })).join('') : '';
+    return `${c.members.map((u, i) => trackerHtml(u, i, c)).join('')}${quick}${mid || ''}
+      ${c.members.map(u => A.renderDatasheet(u.s, { damaged: damagedNow(u), aliveOf: aliveOf(u) })).join('')}`;
   }
 
   // ------------------------------------------------------------------ "Damaged" brackets
@@ -373,6 +406,9 @@
   // ------------------------------------------------------------------ phase reminders
   // Abilities and rules whose text mentions a phase, grouped so each shows once with the units that have it.
   let remCache = null, remOpen = true;
+  const rememberPanel = (k, v) => { try { localStorage.setItem('olb.play.' + k, v ? '1' : '0'); } catch (e) { /* ignore */ } };
+  const panelPref = (k) => { try { return localStorage.getItem('olb.play.' + k) !== '0'; } catch (e) { return true; } };
+  remOpen = panelPref('remOpen');
   const remExpanded = new Set();
   const STAT_TYPES = ['Unit', 'Ranged Weapons', 'Melee Weapons', 'Transport'];
   function splitSentences(text) { return String(text || '').replace(/ /g, ' ').replace(/\*\*|\^\^/g, '').replace(/\s*\n+\s*/g, ' ').split(/(?<=[.!?:])\s+(?=[A-Z■•(])/); }
@@ -613,7 +649,7 @@
     return `<div class="pl-res"><div class="rem-top"><b>🛬 ${mine ? 'Arriving from strategic reserves' : 'Rapid Ingress'}</b><span class="muted">&nbsp;· ${res.length} unit${res.length === 1 ? '' : 's'} in reserves</span></div>
       <div class="rem-list"><ul class="res-notes">${notes.map(n => `<li>${n}</li>`).join('')}</ul>${rows}</div></div>`;
   }
-  let resOpen = true;
+  let resOpen = panelPref('resOpen');
 
   // ------------------------------------------------------------------ score history by battle round
   let scoresOpen = false;
@@ -788,10 +824,11 @@
         break;
       case 'pl-livescores': G.live.manual = false; save(); onLive(Live.info().data); break;
       case 'pl-wound-chart': woundOpen = true; render(); break;
+      case 'pl-trkmin': trkMin = !trkMin; try { localStorage.setItem('olb.play.trkMin', trkMin ? '1' : '0'); } catch (e) { /* ignore */ } render(); break;
       case 'pl-more': menuOpen = !menuOpen; renderTop(); break;
       case 'pl-scoretoggle': scoreOpen = !scoreOpen; render(); break;
-      case 'pl-remtoggle': remOpen = !remOpen; render(); break;
-      case 'pl-restoggle': resOpen = !resOpen; render(); break;
+      case 'pl-remtoggle': remOpen = !remOpen; rememberPanel('remOpen', remOpen); render(); break;
+      case 'pl-restoggle': resOpen = !resOpen; rememberPanel('resOpen', resOpen); render(); break;
       case 'pl-rem': if (remExpanded.has(k)) remExpanded.delete(k); else remExpanded.add(k); render(); break;
       case 'pl-wound-close': if (ev.target.closest('[data-act]') === el && (el.classList.contains('icon') || ev.target === el)) { woundOpen = false; render(); } break;
       case 'pl-wr-box': break;

@@ -1194,8 +1194,11 @@
   }
 
   // ---------------------------------------------------------------- profiles / rules
-  function collectInfo(s, recursive) {
+  // aliveOf (optional, play mode): sel -> fraction of those models still alive; weapon profiles then get an
+  // `alive` count next to `count` (e.g. 7 of 10 bolters left).
+  function collectInfo(s, recursive, aliveOf) {
     const cat = rosterOf(s).catalog;
+    let ratio = 1;
     const profiles = [], rules = [], seenP = new Set(), seenR = new Set();
     const eff = isSel(s) ? computeEffects(rosterOf(s)) : null;
     const addProfile = (p, ctx, count) => {
@@ -1214,9 +1217,9 @@
         ann = st.ann.slice();
       }
       const key = p.typeId + '|' + e.name + '|' + JSON.stringify(chars) + '|' + ann.join(',');
-      if (seenP.has(key)) { const ex = profiles.find(x => x.key === key); if (ex) ex.count += count; return; }
+      if (seenP.has(key)) { const ex = profiles.find(x => x.key === key); if (ex) { ex.count += count; ex.alive += count * ratio; } return; }
       seenP.add(key);
-      profiles.push({ key, typeId: p.typeId, typeName: p.typeName || (cat.profileTypes.get(p.typeId) || {}).name, name: e.name, chars, base: e.chars, count, ann, changed });
+      profiles.push({ key, typeId: p.typeId, typeName: p.typeName || (cat.profileTypes.get(p.typeId) || {}).name, name: e.name, chars, base: e.chars, count, alive: count * ratio, ann, changed });
     };
     const addRule = (rl, ctx, overrideObj) => {
       if (!rl) return;
@@ -1242,9 +1245,12 @@
       else if (l.type === 'rule') addRule(t, ctx, l);
       else if (l.type === 'infoGroup') addInfoGroup(t, ctx);
     };
-    const visit = (x, mult) => {
+    const visit = (x, mult, r0) => {
       const n = x.node;
       const cnt = mult * x.number;
+      const f = aliveOf ? aliveOf(x) : undefined;
+      const r = (r0 === undefined ? 1 : r0) * (f === undefined ? 1 : f);
+      ratio = r;
       (n.profiles || []).forEach(p => addProfile(p, x, cnt));
       (n.rules || []).forEach(r => addRule(r, x));
       (n.infoGroups || []).forEach(g => addInfoGroup(g, x));
@@ -1255,7 +1261,7 @@
         else if (t.description !== undefined) addRule(t, x);
         else addInfoGroup(t, x);
       });
-      if (recursive) x.children.forEach(c => visit(c, cnt));
+      if (recursive) x.children.forEach(c => visit(c, cnt, r));
     };
     visit(s, 1 / (s.number || 1));
     // Keywords given by something else (a Leader's "weapons have [LETHAL HITS]", an enhancement, a detachment

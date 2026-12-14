@@ -985,14 +985,22 @@
     opts = opts || {};
     const R = (s.force && s.force.roster) || S.roster;   // the unit's own army (in play mode it can be the opponent's)
     const cat = R.catalog;
-    const { profiles, rules } = E.collectInfo(s, true);
+    const { profiles, rules } = E.collectInfo(s, true, opts.aliveOf);
     if (opts.allWeapons) profiles.push(...optionWeapons(s, profiles));
     const e = E.ev(s);
     const byType = new Map();
     profiles.forEach(p => { const k = p.typeName || 'Other'; if (!byType.has(k)) byType.set(k, []); byType.get(k).push(p); });
     const typeOrder = ['Unit', 'Ranged Weapons', 'Melee Weapons'];
     const keys = [...byType.keys()].sort((a, b) => { const ia = typeOrder.indexOf(a), ib = typeOrder.indexOf(b); return (ia < 0 ? (a === 'Abilities' ? 90 : 50) : ia) - (ib < 0 ? (b === 'Abilities' ? 90 : 50) : ib); });
-    let html = `<div class="sheet"><div class="sheet-title">${esc(s.customName || e.name)}<span class="cost">${E.totalCost(s, pts())} pts</span></div>`;
+    // opts.only: just these profile types (play mode's weapons-for-this-phase card)
+    if (opts.only) {
+      const ks = keys.filter(k => opts.only.includes(k));
+      if (!ks.length) return '';
+      keys.splice(0, keys.length, ...ks);
+    }
+    let html = opts.only
+      ? `<div class="sheet quick"><div class="sheet-title">${esc(s.customName || e.name)} <span class="muted small">– ${esc(opts.only.join(', '))}</span></div>`
+      : `<div class="sheet"><div class="sheet-title">${esc(s.customName || e.name)}<span class="cost">${E.totalCost(s, pts())} pts</span></div>`;
     const D = opts.damaged || null;   // play mode: the unit is damaged ("bracketed")
     if (D) {
       const parts = [D.hit ? `−${D.hit} to Hit rolls` : '', D.oc ? `OC −${D.oc}` : '', D.halveA ? 'Attacks halved' : ''].filter(Boolean);
@@ -1006,9 +1014,10 @@
         html += `<div class="sheet-sec"><h4>${esc(k)}</h4>${list.map(p => `<div class="ability"><b>${esc(p.name)}:</b>${(p.ann || []).map(a => ` <span class="ann">${esc(a)}</span>`).join('')} ${fmt(Object.values(p.chars).join(' '))}</div>`).join('')}</div>`;
       } else {
         html += `<div class="sheet-sec"><h4>${esc(k)}</h4><div class="tbl-wrap"><table><thead><tr><th></th>${cols.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
-          ${list.map(p => `<tr${p.opt ? ' class="opt-w" title="Not in the default loadout – the unit can take it as an option"' : ''}><td class="pname">${esc(p.name)}${p.opt ? ' <span class="opt-tag">option</span>' : ''}${p.count > 1 && k !== 'Unit' ? ` <span class="muted">×${Math.round(p.count)}</span>` : ''}${(p.ann || []).map(a => ` <span class="ann" title="Changed by ${esc(a)}">${esc(a)}</span>`).join('')}</td>${cols.map(c => D ? dmgCellHtml(p, c, k, D) : cellHtml(p, c)).join('')}</tr>`).join('')}</tbody></table></div></div>`;
+          ${list.map(p => { const al = opts.aliveOf && p.alive !== undefined ? Math.round(p.alive) : null, gone = al !== null && al <= 0, fewer = al !== null && !gone && al < Math.round(p.count); return `<tr${p.opt ? ' class="opt-w" title="Not in the default loadout – the unit can take it as an option"' : gone ? ' class="w-dead" title="Every model with this has been destroyed"' : ''}><td class="pname">${esc(p.name)}${p.opt ? ' <span class="opt-tag">option</span>' : ''}${fewer && k !== 'Unit' ? ` <span class="w-left" title="${al} of ${Math.round(p.count)} left">×${al} <span class="muted">of ${Math.round(p.count)}</span></span>` : p.count > 1 && k !== 'Unit' ? ` <span class="muted">×${Math.round(p.count)}</span>` : ''}${(p.ann || []).map(a => ` <span class="ann" title="Changed by ${esc(a)}">${esc(a)}</span>`).join('')}</td>${cols.map(c => D ? dmgCellHtml(p, c, k, D) : cellHtml(p, c)).join('')}</tr>`; }).join('')}</tbody></table></div></div>`;
       }
     }
+    if (opts.only) return html + '</div>';
     if (profiles.some(p => (p.changed || []).length)) html += `<div class="sheet-sec muted small">Values in <span class="modded-key">gold</span> are changed by abilities, wargear, enhancements, attached characters or your detachment.</div>`;
     if (rules.length) {
       const from = (r) => r.added ? ` title="Given by ${esc(r.from && r.from.length ? r.from.join(', ') : 'an ability, enhancement, attached character or your detachment')}"` : '';

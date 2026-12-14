@@ -260,6 +260,13 @@ textarea.export { width: 100%; height: 50vh; font-family: Consolas, monospace; f
 .pc-marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
 .mk { font-size: 11px; background: var(--sel); border-radius: 99px; padding: 1px 7px; }
 .mk.bad { background: #5a2f2c; color: #ffcbc7; }
+.mk.done { color: #a9b3c7; }
+.mk.done.now { background: #3a3220; color: #f0d79a; }
+.pl-card.acted { opacity: .55; }
+.pl-card.acted.sel { opacity: .8; }
+.pl-toact { font-size: 13px; padding: 7px 10px; margin-bottom: 7px; border-radius: 8px; background: #3a3220; color: #f0d79a; }
+.pl-toact.all { background: #1f3b2e; color: #a7e8c3; }
+.pl-toact .muted { color: inherit; opacity: .7; }
 .pl-dead-h { margin: 14px 0 6px; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
 .trk-box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; background: var(--panel); }
 .trk-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; font-size: 15px; }
@@ -552,5 +559,33 @@ td.dmg, td.modded, td[title^="Changed"], .fd-icon, .ann, .mk[title], .dp-cost, .
 .pv-foot { position: sticky; bottom: -18px; background: var(--panel); padding: 10px 0 2px; margin-top: 10px; border-top: 1px solid var(--line); }
 .sheet tr.opt-w td { opacity: .72; }
 .sheet tr.opt-w td.pname { font-style: italic; }
+.sheet tr.w-dead td { text-decoration: line-through; opacity: .45; }
+.sheet .w-left { color: #f0c46a; font-weight: 600; }
+.trk-head .trk-sum { font-variant-numeric: tabular-nums; }
+.trk-toggle { margin-left: auto; }
+.trk-head .trk-toggle + .btn { margin-left: 0; }
+.trk-box.min .trk-head { margin-bottom: 0; }
 .opt-tag { font-size: 10.5px; font-style: normal; font-weight: 600; letter-spacing: .02em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; margin-left: 4px; vertical-align: 1px; }
 .pv-note { margin: -4px 0 8px; }
+
+@media (max-width: 600px) { .pl-list .pl-toact { width: 120px; white-space: normal; margin: 0; } .pl-toact .muted { display: none; } }
+
+/* play mode: this phase's weapons under the unit's controls */
+.sheet.quick { margin-bottom: 12px; }
+.sheet.quick .sheet-sec h4 { display: none; }
+/* tablets: the same one-line scoreboard as phones (tap it for the full one) */
+@media (min-width: 601px) and (max-width: 1000px) {
+  .pl-score { display: flex; flex-direction: column; padding: 6px 10px; }
+  .pl-mini { display: flex; align-items: center; gap: 8px; }
+  .pl-mini .mini-side { display: flex; flex-direction: column; align-items: center; min-width: 64px; font-size: 12px; color: var(--muted); padding: 2px 6px; border-radius: 6px; border: 1px solid transparent; }
+  .pl-mini .mini-side b { font-size: 20px; color: var(--accent2); line-height: 1.1; }
+  .pl-mini .mini-side small { font-size: 11px; }
+  .pl-mini .mini-side.active { border-color: var(--accent); }
+  .pl-mini .mini-mid { flex: 1; text-align: center; font-size: 13px; color: var(--muted); line-height: 1.25; cursor: pointer; }
+  .pl-mini .mini-mid b { color: var(--text); font-size: 15px; }
+  .pl-score > .side, .pl-score > .pl-round { display: none; }
+  .pl-score.open > .side, .pl-score.open > .pl-round { display: flex; margin-top: 8px; }
+  .pl-score.open > .side { flex-direction: column; }
+  body.playing .tb-hide-phone { display: none !important; }
+  body.playing .tb-more { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; font-size: 18px; }
+}
