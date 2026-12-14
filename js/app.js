@@ -785,9 +785,34 @@
   }
 
   // Detachment / configuration rules and enhancements taken, for the summary panel and printout
+  // The army's own rules (e.g. Nurgle's Gift, Acts of Faith, Oath of Moment) aren't a selection: the data links
+  // them onto every unit. Count them as army rules when at least half the army's units have them and they
+  // aren't core rules from the game system (Deep Strike, Pistol…).
+  function factionRuleItems(r) {
+    const sys = r.catalog && r.catalog.sys;
+    const core = new Set(((sys && sys.sharedRules) || []).map(x => x.name.toLowerCase().trim()));
+    const units = [];
+    r.forces.forEach(f => f.children.filter(s => !isCfg(s)).forEach(s => units.push(s)));
+    if (!units.length) return [];
+    const seen = new Map();
+    units.forEach(s => {
+      const names = new Set();
+      E.collectInfo(s, true).rules.forEach(rl => {
+        const k = rl.name.toLowerCase().trim();
+        if (core.has(k) || names.has(k) || [...core].some(c => k.startsWith(c + ' '))) return;   // "Deadly Demise D3" is core too
+        names.add(k);
+        const x = seen.get(k) || { name: rl.name, text: rl.description, n: 0 };
+        x.n++; seen.set(k, x);
+      });
+    });
+    const need = Math.max(Math.min(units.length, 2), Math.ceil(units.length / 2));
+    return [...seen.values()].filter(x => x.n >= need && x.text).map(x => ({ name: x.name, text: x.text }));
+  }
   function armyRulesHtml(r) {
     let html = '';
     const blocks = [];
+    let armyBlock = null;
+    try { const fr = factionRuleItems(r); if (fr.length) blocks.push(armyBlock = { title: 'Army rule' + (fr.length > 1 ? 's' : ''), icons: '', items: fr }); } catch (e) { /* ignore */ }
     for (const f of r.forces) {
       for (const s of f.children.filter(isCfg)) {
         if (s.node.name === SHOWHIDE) continue;
@@ -796,6 +821,13 @@
           if (items.length) { const dp = dpLabel(E.ev(c)); blocks.push({ title: `${E.ev(s).name}: ${E.ev(c).name}${dp ? ` (${dp})` : ''}`, icons: fdIcons(E.ev(c)), items }); }
         }
       }
+    }
+    // a detachment rule the data also links onto units is shown once, with the detachment
+    if (armyBlock) {
+      const det = new Set(blocks.filter(b => b !== armyBlock).flatMap(b => b.items.map(i => (i.name || '').toLowerCase().trim())));
+      armyBlock.items = armyBlock.items.filter(i => !det.has(i.name.toLowerCase().trim()));
+      if (!armyBlock.items.length) blocks.splice(blocks.indexOf(armyBlock), 1);
+      else armyBlock.title = 'Army rule' + (armyBlock.items.length > 1 ? 's' : '');
     }
     if (blocks.length) html += `<div class="army-rules"><h3>Army &amp; detachment rules</h3>${blocks.map(b => `<div class="ar-block"><h4>${esc(b.title)}${b.icons || ''}</h4>${itemsHtml(b.items)}</div>`).join('')}</div>`;
     const enh = [];
