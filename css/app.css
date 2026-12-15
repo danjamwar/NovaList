@@ -626,7 +626,7 @@ td.dmg, td.modded, td[title^="Changed"], .fd-icon, .ann, .mk[title], .dp-cost, .
   .wcard .wc-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
   .wcard .wc-s small { color: var(--muted); font-size: 11px; margin-right: 3px; }
   .wcard .wc-kw { font-size: 13px; color: #c9d5ff; margin-top: 2px; }
-  .wcard span.modded, .wcard span[title^="Changed"] { color: var(--accent2); font-weight: 700; }
+  .wcard span.modded { color: var(--accent2); font-weight: 700; }
   .wcard span.dmg { color: #ff8f86; font-weight: 700; }
   .wcard.w-dead { text-decoration: line-through; opacity: .45; }
   .wcard.opt-w { opacity: .72; font-style: italic; }
