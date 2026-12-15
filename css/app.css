@@ -631,3 +631,17 @@ td.dmg, td.modded, td[title^="Changed"], .fd-icon, .ann, .mk[title], .dp-cost, .
   .wcard.w-dead { text-decoration: line-through; opacity: .45; }
   .wcard.opt-w { opacity: .72; font-style: italic; }
 }
+@media (max-width: 600px) {
+  /* full scoreboard opened from the one-line bar: scroll it away with the page instead of covering it */
+  .pl-score.open { position: static; }
+  .pl-score .pl-mini { order: -2; }
+  /* pop-ups fit the screen and scroll */
+  .pl-endbox { max-height: calc(100dvh - 24px); overflow: auto; padding: 16px 14px; }
+  .st-table { font-size: 12.5px; }
+  .st-table th, .st-table td { padding: 5px 3px; }
+  .st-box { width: 98vw; padding: 14px 8px; }
+  .st-long { display: none; }
+  .st-table { font-size: 12px; }
+  /* strategic reserves heading: points on their own line */
+  .pl-res .rem-top { flex-wrap: wrap; }
+}

@@ -170,8 +170,8 @@
       ? `<div class="pl-ro-note">👥 ${A.esc(G.opp.name)}'s army – second player on this device. Changes here are theirs.</div>`
       : `<div class="pl-ro-note">👁 ${A.esc(G.opp.name)}'s army – updates live as they track it. <span class="opp-list-btns"><button class="btn xs" data-act="pl-oppsave" title="Add a copy of their list to your saved lists">💾 Save to my lists</button><button class="btn xs" data-act="pl-oppcopy" title="Copy their list as text">📋 Copy as text</button></span></div>`;
     const detailPart = oppOn
-      ? `${G.ended ? endBannerHtml() : ''}<div class="${oppCls}">${oppNote}${withOpp(() => { const ocs = cards(); if (oppSel && !ocs.some(c => c.key === oppSel)) oppSel = null; if (!oppSel && ocs.length) oppSel = ocs[0].key; const mid = OPP.local ? remindersHtml() + reservesHtml(ocs) : ''; return (OPP.local ? bsStepHtml(ocs) : '') + (oppTab === 'army' ? mid + armyHtml() : detailHtml(ocs.find(c => c.key === oppSel), mid)); })}</div>`
-      : `${G.ended ? endBannerHtml() : ''}${bsStepHtml(cs)}${(() => { const mid = remindersHtml() + reservesHtml(cs); return tab === 'army' ? mid + armyHtml() : detailHtml(cs.find(c => c.key === sel), mid); })()}`;
+      ? `${G.ended ? endBannerHtml() : ''}<div class="${oppCls}">${oppNote}${withOpp(() => { const ocs = cards(); if (oppSel && !ocs.some(c => c.key === oppSel)) oppSel = null; if (!oppSel && ocs.length) oppSel = ocs[0].key; const mid = OPP.local ? remindersHtml() + reservesHtml(ocs) : ''; return (OPP.local ? bsStepHtml(ocs) : '') + (oppTab === 'army' ? armyHtml() + mid : detailHtml(ocs.find(c => c.key === oppSel), mid)); })}</div>`
+      : `${G.ended ? endBannerHtml() : ''}${bsStepHtml(cs)}${(() => { const mid = remindersHtml() + reservesHtml(cs); return tab === 'army' ? armyHtml() + mid : detailHtml(cs.find(c => c.key === sel), mid); })()}`;
     $('#main').innerHTML = `<div class="play">
       ${scoreboard()}
       <div class="pl-body">
@@ -723,7 +723,7 @@
     }).join('');
     return `<table class="st-table">
       <tr><th></th><th colspan="3">You</th><th colspan="3">${name}</th><th></th></tr>
-      <tr class="st-sub"><th></th><th>Pri</th><th>Sec</th><th>Total</th><th>Pri</th><th>Sec</th><th>Total</th><th>Running score</th></tr>
+      <tr class="st-sub"><th></th><th>Pri</th><th>Sec</th><th>Total</th><th>Pri</th><th>Sec</th><th>Total</th><th>Running<span class="st-long"> score</span></th></tr>
       ${body}
       <tr class="st-final"><td class="st-l">Total</td><td>${G.me.pri}</td><td>${G.me.sec}</td><td class="st-tot">${G.me.pri + G.me.sec}</td><td>${G.opp.pri}</td><td>${G.opp.sec}</td><td class="st-tot">${G.opp.pri + G.opp.sec}</td><td></td></tr>
     </table>`;
