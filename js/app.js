@@ -1045,8 +1045,27 @@
       if (cols.length === 1 || k === 'Abilities') {
         html += `<div class="sheet-sec"><h4>${esc(k)}</h4>${list.map(p => `<div class="ability"><b>${esc(p.name)}:</b>${(p.ann || []).map(a => ` <span class="ann">${esc(a)}</span>`).join('')} ${fmt(Object.values(p.chars).join(' '))}</div>`).join('')}</div>`;
       } else {
-        html += `<div class="sheet-sec"><h4>${esc(k)}</h4><div class="tbl-wrap"><table><thead><tr><th></th>${cols.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
-          ${list.map(p => { const al = opts.aliveOf && p.alive !== undefined ? Math.round(p.alive) : null, gone = al !== null && al <= 0, fewer = al !== null && !gone && al < Math.round(p.count); return `<tr${p.opt ? ' class="opt-w" title="Not in the default loadout – the unit can take it as an option"' : gone ? ' class="w-dead" title="Every model with this has been destroyed"' : ''}><td class="pname">${esc(p.name)}${p.opt ? ' <span class="opt-tag">option</span>' : ''}${fewer && k !== 'Unit' ? ` <span class="w-left" title="${al} of ${Math.round(p.count)} left">×${al} <span class="muted">of ${Math.round(p.count)}</span></span>` : p.count > 1 && k !== 'Unit' ? ` <span class="muted">×${Math.round(p.count)}</span>` : ''}${(p.ann || []).map(a => ` <span class="ann" title="Changed by ${esc(a)}">${esc(a)}</span>`).join('')}</td>${cols.map(c => D ? dmgCellHtml(p, c, k, D) : cellHtml(p, c)).join('')}</tr>`; }).join('')}</tbody></table></div></div>`;
+        // each row's name cell (count left, struck out when every model with it is gone)
+        const rowInfo = (p) => {
+          const al = opts.aliveOf && p.alive !== undefined ? Math.round(p.alive) : null, gone = al !== null && al <= 0, fewer = al !== null && !gone && al < Math.round(p.count);
+          const cls = p.opt ? ' class="opt-w" title="Not in the default loadout – the unit can take it as an option"' : gone ? ' class="w-dead" title="Every model with this has been destroyed"' : '';
+          const nameH = `${esc(p.name)}${p.opt ? ' <span class="opt-tag">option</span>' : ''}${fewer && k !== 'Unit' ? ` <span class="w-left" title="${al} of ${Math.round(p.count)} left">×${al} <span class="muted">of ${Math.round(p.count)}</span></span>` : p.count > 1 && k !== 'Unit' ? ` <span class="muted">×${Math.round(p.count)}</span>` : ''}${(p.ann || []).map(a => ` <span class="ann" title="Changed by ${esc(a)}">${esc(a)}</span>`).join('')}`;
+          return { cls, nameH, gone };
+        };
+        const cell = (p, c) => D ? dmgCellHtml(p, c, k, D) : cellHtml(p, c);
+        const isW = /Weapons/.test(k);
+        html += `<div class="sheet-sec"><h4>${esc(k)}</h4><div class="tbl-wrap${isW ? ' wt' : ''}"><table><thead><tr><th></th>${cols.map(c => `<th>${esc(c.name)}</th>`).join('')}</tr></thead><tbody>
+          ${list.map(p => { const r = rowInfo(p); return `<tr${r.cls}><td class="pname">${r.nameH}</td>${cols.map(c => cell(p, c)).join('')}</tr>`; }).join('')}</tbody></table></div>`;
+        // phones: weapons as compact cards instead of a table that scrolls sideways
+        if (isW) {
+          const span = (h) => h.replace(/^<td\b([^>]*)>/, '<span$1>').replace(/<\/td>$/, '</span>');
+          html += `<div class="wcards">${list.map(p => { const r = rowInfo(p);
+            const kw = cols.find(c => /keyword/i.test(c.name || '')), kwv = kw ? String(p.chars[kw.id] || '').trim() : '';
+            return `<div class="wcard ${p.opt ? 'opt-w' : r.gone ? 'w-dead' : ''}"><div class="wc-name">${r.nameH}</div>
+              <div class="wc-stats">${cols.filter(c => c !== kw).map(c => `<span class="wc-s"><small>${esc(c.name)}</small>${span(cell(p, c))}</span>`).join('')}</div>
+              ${kw && kwv && kwv !== '-' ? `<div class="wc-kw">${span(cell(p, kw))}</div>` : ''}</div>`; }).join('')}</div>`;
+        }
+        html += '</div>';
       }
     }
     if (opts.only) return html + '</div>';

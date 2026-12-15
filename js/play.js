@@ -177,9 +177,48 @@
       <div class="pl-body">
         <aside class="pl-list">${sideTabs}${listPart}</aside>
         <section class="pl-detail">${detailPart}</section>
-      </div>${G.ended && G.showEnd ? endModalHtml() : ''}${woundOpen ? woundHtml() : ''}${scoresOpen ? scoresHtml() : ''}</div>`;
+      </div>${bottomBar()}${G.ended && G.showEnd ? endModalHtml() : ''}${woundOpen ? woundHtml() : ''}${scoresOpen ? scoresHtml() : ''}</div>`;
     Object.keys(keep).forEach(k => { const el = $(k); if (el) el.scrollTop = keep[k]; });
   }
+  // ---- phones: thumb-reach bar (previous / next unit, Next phase) and swiping between units
+  function orderedKeys(cs) {
+    const order = [];
+    cs.filter(c => !embIn(c.key) || !cs.some(x => x.key === embIn(c.key))).forEach(c => { order.push(c); cs.filter(x => embIn(x.key) === c.key).forEach(x => order.push(x)); });
+    const a = [], r = [], d = [];
+    order.forEach(c => (cardDead(c) ? d : inRes(c.key) ? r : a).push(c.key));
+    return a.concat(r, d);
+  }
+  const oppView = () => view === 'opp' && OPP && OPP.roster;
+  function bottomBar() {
+    let label = '', n = 0, i = -1;
+    const look = () => { const ks = orderedKeys(cards()); n = ks.length; const cur = oppView() ? oppSel : sel; i = ks.indexOf(cur); const c = cardByKey(cur); label = (oppView() ? oppTab : tab) === 'army' ? '📜 Army rules' : c ? cardName(c) : ''; };
+    if (oppView()) withOpp(look); else look();
+    const next = G.ended ? '<button class="btn primary" data-act="pl-endshow">🏁</button>' : `<button class="btn primary pb-next" data-act="pl-next">${lastPhaseOfGame() ? 'End 🏁' : 'Next ▸'}</button>`;
+    return `<div class="pl-bottom"><button class="btn" data-act="pl-step" data-d="-1" ${n > 1 ? '' : 'disabled'} title="Previous unit">◀</button>
+      <span class="pb-name">${label}${i >= 0 ? `<small>${i + 1} / ${n}</small>` : ''}</span>
+      <button class="btn" data-act="pl-step" data-d="1" ${n > 1 ? '' : 'disabled'} title="Next unit">▶</button>${next}</div>`;
+  }
+  function stepUnit(d) {
+    const pick = (cur) => { const ks = orderedKeys(cards()); if (!ks.length) return cur; const i = ks.indexOf(cur); return ks[i < 0 ? 0 : (i + d + ks.length) % ks.length]; };
+    if (oppView()) { withOpp(() => { oppSel = pick(oppSel); }); oppTab = 'unit'; }
+    else { sel = pick(sel); tab = 'unit'; }
+    render();
+    const det = $('.pl-detail'); if (det) { det.scrollTop = 0; const m = $('#main'); if (m && getComputedStyle(det).overflowY === 'visible') { const sc = document.querySelector('.pl-score'); m.scrollTop = Math.max(0, det.offsetTop - (sc ? sc.offsetHeight : 0)); } }
+  }
+  let swipe = null;
+  document.addEventListener('touchstart', (ev) => {
+    swipe = null;
+    if (!G || window.innerWidth > 600 || ev.touches.length !== 1) return;
+    const t = ev.target;
+    if (!t.closest || !t.closest('.pl-detail') || t.closest('.tbl-wrap, .pips, input, select, textarea, .pl-endmodal')) return;
+    swipe = { x: ev.touches[0].clientX, y: ev.touches[0].clientY, t: Date.now() };
+  }, { passive: true });
+  document.addEventListener('touchend', (ev) => {
+    if (!swipe || !G) return;
+    const p = ev.changedTouches[0], dx = p.clientX - swipe.x, dy = p.clientY - swipe.y, quick = Date.now() - swipe.t < 700;
+    swipe = null;
+    if (quick && Math.abs(dx) > 70 && Math.abs(dy) < 50) stepUnit(dx < 0 ? 1 : -1);
+  }, { passive: true });
   function renderTop() {
     const r = roster();
     $('#topbar-roster').innerHTML = `<span class="pill play-pill">▶ PLAY<span class="tb-long-phone"> MODE</span></span><span class="pl-title tb-hide-phone">${A.esc(r.name)}</span>
@@ -261,14 +300,14 @@
       const acted = now && !allDead && !offTable(c.key) ? !!(((G.units[c.members[0].key] || {}).marks || {})[now.mark]) : null;
       if (acted === false) toAct++;
       const html = `<div class="pl-card ${c.key === (RO ? oppSel : sel) && (RO ? oppTab : tab) === 'unit' ? 'sel' : ''} ${allDead ? 'dead' : ''} ${emb && !allDead ? 'embarked' : ''} ${acted ? 'acted' : ''}" data-act="pl-sel" data-k="${A.esc(c.key)}">
-        <div class="pc-name">${c.members.map((u, i) => `${i ? '<span class="muted"> + </span>' : ''}${A.esc(name(u.s))}`).join('')}</div>
-        <div class="pc-stat">${c.members.map((u, i) => { const st = sts[i]; return `<span class="pc-m ${st.dead ? 'dead' : st.half ? 'half' : ''}">${st.single ? `${st.wNow}/${st.wStart} W` : `${st.alive}/${st.start} models`}${st.dead ? ' – destroyed' : st.half ? ' – half-strength or less' : ''}</span>`; }).join('')}</div>
+        <div class="pc-name"><span class="pc-dot ${allDead ? 'dead' : (((G.units[c.members[0].key] || {}).marks || {}).bs) ? 'bs' : sts.some(x => x.half) ? 'half' : ''}"></span>${c.members.map((u, i) => `${i ? '<span class="muted"> + </span>' : ''}${A.esc(name(u.s))}`).join('')}</div>
+        <div class="pc-stat">${c.members.map((u, i) => { const st = sts[i]; return `<span class="pc-m ${st.dead ? 'dead' : st.half ? 'half' : ''}">${st.single ? `${st.wNow}/${st.wStart} W` : `${st.alive}/${st.start} models`}<span class="pc-suf">${st.dead ? ' – destroyed' : st.half ? ' – half-strength or less' : ''}</span></span>`; }).join('')}</div>
         <div class="pc-marks">${!allDead && c.members.some(u => damagedNow(u)) ? '<span class="mk dmg">Damaged</span>' : ''}${emb && !allDead ? `<span class="mk emb">🚚 Embarked${cardByKey(emb) ? ' in ' + cardName(cardByKey(emb)) : ''}</span>` : ''}${inResSelf(c.key) && !emb && !allDead ? '<span class="mk res">In reserves</span>' : ''}${!allDead && isTransport(c) && embarkedIn(c.key).length ? `<span class="mk emb">🚚 ${embarkedIn(c.key).length} embarked</span>` : ''}${markChips(c.members[0].key)}</div>
       </div>`;
       (allDead ? dead : inRes(c.key) ? reserve : alive).push(html);
     });
     const actLine = now ? `<div class="pl-toact ${toAct ? '' : 'all'}">${toAct ? `<b>${toAct}</b> unit${toAct === 1 ? '' : 's'} still to ${now.verb}` : `✓ Every unit has ${now.verb === 'shoot' ? 'shot' : 'fought'}`}<span class="muted small"> · mark each one ${now.done} when it's done</span></div>` : '';
-    return `<button class="pl-army ${(RO ? oppTab : tab) === 'army' ? 'sel' : ''}" data-act="pl-army">📜 Army &amp; detachment rules</button>${actLine}
+    return `<button class="pl-army ${(RO ? oppTab : tab) === 'army' ? 'sel' : ''}" data-act="pl-army" title="Army &amp; detachment rules">📜<span class="pa-txt"> Army &amp; detachment rules</span></button>${actLine}
       ${alive.join('')}${reserve.length ? `<div class="pl-dead-h">In strategic reserves</div>${reserve.join('')}` : ''}${dead.length ? `<div class="pl-dead-h">Destroyed</div>${dead.join('')}` : ''}`;
   }
   function trackerHtml(u, idx, c) {
@@ -295,7 +334,7 @@
       ${trkMin ? '' : rows}
       ${idx || st.dead || RO ? '' : locationHtml(c ? c.key : u.key, c ? c.members : [u])}
       ${idx ? '' : `<div class="mk-row">${c && c.members.length > 1 ? '<span class="muted small">Whole unit:</span>' : ''}<button class="mkb ${marks.bs ? 'on bad' : ''}" data-act="pl-mark" data-k="${A.esc(u.key)}" data-m="bs">Battle-shocked</button>
-        ${TURN_MARKS.map(([k, l]) => `<button class="mkb ${marks[k] ? 'on' : ''}" data-act="pl-mark" data-k="${A.esc(u.key)}" data-m="${k}">${l}</button>`).join('')}</div>`}
+        ${TURN_MARKS.map(([k, l]) => `<button class="mkb ${marks[k] ? 'on' : ''}" data-act="pl-mark" data-k="${A.esc(u.key)}" data-m="${k}">${l}</button>`).join('')}${(() => { const ck = c ? c.key : u.key; return !st.dead && !RO && G.begun && !inResSelf(ck) && !embIn(ck) ? `<button class="mkb loc-mini" data-act="pl-res" data-k="${A.esc(ck)}" data-v="1" title="Put this unit into strategic reserves">🛬 To reserves</button>` : ''; })()}</div>`}
       ${once.length ? `<div class="mk-row"><span class="muted small">Once per battle:</span>${once.map(n => `<button class="mkb once ${used[n] ? 'used' : ''}" data-act="pl-once" data-k="${A.esc(u.key)}" data-n="${A.esc(n)}">${used[n] ? '✓ ' : ''}${A.esc(n)}</button>`).join('')}</div>` : ''}
     </div>`;
   }
@@ -603,7 +642,7 @@
       <span class="mk emb">🚚 Embarked in ${t ? cardName(t) : 'a transport'}${t && inResSelf(emb) ? ' (in strategic reserves)' : ''}</span>
       ${t && cardDead(t) ? '<span class="bad small">Its transport is destroyed – disembark this unit.</span>' : ''}
       <button class="btn sm" data-act="pl-disembark" data-k="${A.esc(key)}">Disembark</button></div>`;
-    return `${transportInfo}<div class="mk-row"><span class="muted small">${members.length > 1 ? 'Whole unit:' : 'Location:'}</span>
+    return `${transportInfo}<div class="mk-row loc-row ${G.begun && !on ? 'loc-quiet' : ''}"><span class="muted small">${members.length > 1 ? 'Whole unit:' : 'Location:'}</span>
       <button class="mkb ${on ? '' : 'on'}" data-act="pl-res" data-k="${A.esc(key)}" data-v="0">On the battlefield</button>
       <button class="mkb ${on ? 'on res' : ''}" data-act="pl-res" data-k="${A.esc(key)}" data-v="1">In strategic reserves</button>
       ${embarkSelect(key)}
@@ -848,6 +887,7 @@
         const lv = G.live, lc = G.local; history = []; G = blank(); if (lv) G.live = lv; if (lc) { G.local = lc; G.opp.name = OPP.roster.name; } initReserves(); localClock('set'); syncLocal(); save(); if (lv) { Live.pushState(stateOf()); pushClock('reset'); } render(); } break;
       case 'pl-sel': sel = k; tab = 'unit'; render(); $('.pl-detail').scrollTop = 0; break;
       case 'pl-army': tab = 'army'; render(); break;
+      case 'pl-step': stepUnit(Number(el.dataset.d) || 1); break;
       case 'pl-add': change(() => {
         const side = el.dataset.side, f = el.dataset.f, s = G[side];
         const before = s[f]; s[f] = Math.max(0, s[f] + Number(el.dataset.n));

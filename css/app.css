@@ -589,3 +589,45 @@ td.dmg, td.modded, td[title^="Changed"], .fd-icon, .ann, .mk[title], .dp-cost, .
   body.playing .tb-hide-phone { display: none !important; }
   body.playing .tb-more { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; font-size: 18px; }
 }
+@media (max-width: 600px) { .trk-head { flex-wrap: wrap; gap: 6px 10px; } .trk-head .trk-toggle { margin-left: auto; } }
+
+/* ---- phones: easier one-handed play ---- */
+.pl-bottom, .wcards, .pc-dot, .loc-mini { display: none; }
+@media (max-width: 600px) {
+  /* thumb-reach bar: previous / next unit and Next phase */
+  .pl-bottom { display: flex; align-items: center; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #101216; border-top: 1px solid var(--line); }
+  .pl-bottom .btn { padding: 10px 14px; font-size: 16px; }
+  .pl-bottom .pb-name { flex: 1; min-width: 0; text-align: center; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2; }
+  .pl-bottom .pb-name small { display: block; font-weight: 400; color: var(--muted); font-size: 11px; }
+  .pl-mini [data-act=pl-next], .pl-mini [data-act=pl-endshow] { display: none; }
+  .pl-detail { padding-bottom: 90px; }
+  /* slimmer unit row */
+  .pl-list { padding: 6px; gap: 6px; }
+  .pl-list .pl-card { width: auto; max-width: 170px; padding: 6px 10px; }
+  .pl-list .pc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
+  .pl-list .pc-stat { font-size: 12px; margin-top: 0; }
+  .pl-list .pc-suf, .pl-list .pc-marks { display: none; }
+  .pl-list .pl-army { width: auto; padding: 6px 12px; font-size: 20px; }
+  .pa-txt { display: none; }
+  .pl-list .pl-toact { width: 96px; font-size: 12px; padding: 6px 8px; }
+  .pc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; background: #3fa66b; }
+  .pc-dot.half { background: #f0c46a; } .pc-dot.bs { background: #e0574f; } .pc-dot.dead { background: #666; }
+  /* location only while deploying (or when in reserves); a small button otherwise */
+  .loc-row.loc-quiet { display: none; }
+  .loc-mini { display: inline-flex; }
+  /* nothing to test: no notice */
+  .bs-step.none { display: none; }
+  /* weapons as cards */
+  .sheet .tbl-wrap.wt { display: none; }
+  .wcards { display: block; }
+  .wcard { padding: 7px 0; border-top: 1px solid #262a35; }
+  .wcard:first-child { border-top: none; }
+  .wcard .wc-name { font-weight: 700; }
+  .wcard .wc-stats { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .wcard .wc-s small { color: var(--muted); font-size: 11px; margin-right: 3px; }
+  .wcard .wc-kw { font-size: 13px; color: #c9d5ff; margin-top: 2px; }
+  .wcard span.modded, .wcard span[title^="Changed"] { color: var(--accent2); font-weight: 700; }
+  .wcard span.dmg { color: #ff8f86; font-weight: 700; }
+  .wcard.w-dead { text-decoration: line-through; opacity: .45; }
+  .wcard.opt-w { opacity: .72; font-style: italic; }
+}
